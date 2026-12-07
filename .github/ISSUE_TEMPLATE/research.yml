@@ -1,0 +1,40 @@
+{
+  "name": "Technical research",
+  "description": "Investigate an engineering question with source-backed findings",
+  "title": "[Research] ",
+  "body": [
+    {
+      "type": "textarea",
+      "id": "question",
+      "attributes": {
+        "label": "Question and scope",
+        "description": "Decision needed, non-goals, base revision and relevant paths"
+      },
+      "validations": {
+        "required": true
+      }
+    },
+    {
+      "type": "textarea",
+      "id": "evidence",
+      "attributes": {
+        "label": "Existing evidence and sources",
+        "description": "Prior research, source revisions, references and licensing constraints"
+      },
+      "validations": {
+        "required": true
+      }
+    },
+    {
+      "type": "textarea",
+      "id": "criteria",
+      "attributes": {
+        "label": "Deliverables and validation",
+        "description": "Alternatives, evidence classes, acceptance criteria and stop conditions"
+      },
+      "validations": {
+        "required": true
+      }
+    }
+  ]
+}

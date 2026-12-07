@@ -1,0 +1,40 @@
+{
+  "name": "Defect investigation",
+  "description": "Record a reproducible defect without assuming its cause",
+  "title": "[Bug] ",
+  "body": [
+    {
+      "type": "textarea",
+      "id": "observed",
+      "attributes": {
+        "label": "Observed vs expected behavior",
+        "description": "Revision, platform, reproduction steps, exact symptoms"
+      },
+      "validations": {
+        "required": true
+      }
+    },
+    {
+      "type": "textarea",
+      "id": "evidence",
+      "attributes": {
+        "label": "Evidence and environment",
+        "description": "Sanitized logs, dependency versions, artifact digests, prior baseline"
+      },
+      "validations": {
+        "required": true
+      }
+    },
+    {
+      "type": "textarea",
+      "id": "criteria",
+      "attributes": {
+        "label": "Investigation and acceptance criteria",
+        "description": "Scope, independent oracle, tests, risks and stop conditions"
+      },
+      "validations": {
+        "required": true
+      }
+    }
+  ]
+}
