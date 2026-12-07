@@ -1,0 +1,45 @@
+# Local game inputs and extracted/generated game data
+*.iso
+*.bin
+*.cue
+*.chd
+*.elf
+*.vpk
+*.self
+*.suprx
+*.skprx
+disc-cache/
+disc_cache/
+retail/
+game-assets/
+extracted/
+roms/
+
+# Build products and local tooling
+build/
+build-*/
+out/
+dist/
+CMakeFiles/
+CMakeCache.txt
+compile_commands.json
+*.o
+*.a
+*.so
+*.dylib
+*.dll
+*.exe
+*.zip
+*.7z
+*.tar.gz
+__pycache__/
+.venv/
+.DS_Store
+.idea/
+
+# Local secrets
+.env
+.env.*
+!.env.example
+*.pem
+*.key
