@@ -19,7 +19,7 @@ Allocate by task risk, tool access, demonstrated model capability and cost. Loca
 
 1. Read AGENTS.md, PROJECT_STATUS.md, ROADMAP.md and the relevant research index. Inspect actual refs, files and dependency availability; report discrepancies.
 2. Define a GitHub issue with objective, scope, base revision, evidence, allowed paths, constraints and acceptance criteria. Use a task spec for complex work. One issue is the canonical task record; avoid duplicating long prompts.
-3. Research original sources at pinned revisions. Separate observations, hypotheses and decisions. Store eligible summaries in research/ and index them. Escalate significant design choices to an ADR.
+3. Apply [ENGINEERING_POLICY.md](ENGINEERING_POLICY.md) before substantial implementation: check prior work, existing solutions and standards, compare reuse/adaptation/custom approaches, and establish evidence-based acceptance criteria. Research original sources at pinned revisions. Separate observations, hypotheses and decisions. Store eligible summaries in research/ and index them. Escalate significant design choices to an ADR.
 4. Assign an agent a bounded scope, a known workspace/branch, explicit permissions, validation commands and stop conditions. The human or configured local tooling launches the agent; an issue is not automatic execution.
 5. Agent implements locally, runs tests and returns a structured handoff. Push only approved eligible changes. No agent should merge its own work without owner authorization.
 6. Reviewer examines diff, source evidence, regressions, provenance and remaining risks. Verify exact head and base before owner-approved merge.

@@ -14,7 +14,7 @@ For each source: author/project, URL or local authorized reference, date/version
 Separate verified source facts, observed test results, hypotheses, and unknowns. State evidence class and limitations. Map findings to actual project paths and revisions.
 
 ## Alternatives and trade-offs
-Correctness, compatibility, performance, complexity, reproducibility and risk.
+Compare the simplest baseline, existing maintained solutions, adaptation and custom work when relevant. Record search scope, version-specific evidence, correctness, compatibility, licensing/provenance, security, performance, complexity, reproducibility, total resource cost and maintenance risk. Explain why custom implementation is justified if selected. Keep the depth proportionate.
 
 ## Recommendation
 Explain evidence, counterevidence, uncertainty, and whether an ADR or owner decision is required.

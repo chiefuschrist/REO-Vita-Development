@@ -16,6 +16,10 @@ Applies to humans and automated agents. See [AGENTS.md](AGENTS.md) for project-s
 
 Inspect every newly reachable commit/blob, not just the tip. Stage explicit reviewed paths. Never upload retail inputs, generated proprietary code, unreviewed archives, restricted dependencies, raw sensitive logs or credentials. Preserve required upstream notices and source provenance. Do not assume a private repo or gitignore establishes redistribution rights. Use sanitized summaries and digests of archived evidence. Do not grant a project-wide license without owner approval.
 
+## Research and reuse
+
+Follow [ENGINEERING_POLICY.md](ENGINEERING_POLICY.md) for consequential changes. Record the alternatives considered, evidence and rationale for any custom implementation; keep routine work proportionate. Research does not authorize new dependencies, disclosure, paid calls or scope escalation.
+
 ## Validation
 
 Record base and candidate revisions, environment, dependency hashes, commands, expected and actual results, and evidence paths. Classify tests as source inspection, host, native build/package, emulator, physical device, integrated runtime or gameplay. A successful characterization can confirm a defect, not fix it. Unavailable tests are blocked, not passed. Preserve prior baselines and avoid changing test oracles to hide failures.

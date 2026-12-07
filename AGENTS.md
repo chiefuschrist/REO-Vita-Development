@@ -27,6 +27,8 @@
 
 ## Research-driven development
 
+- Follow [ENGINEERING_POLICY.md](ENGINEERING_POLICY.md): research and reuse before substantial implementation, verify alternatives against project requirements, challenge inefficient approaches proactively and keep research proportionate. This applies even when the owner does not explicitly request research.
+
 - Investigate the relevant original runtime implementation, callers and existing tests before significant changes. Define evidence-based acceptance criteria before implementation.
 - Research relevant Vita ports, recompilation projects, technical documentation and established solutions. Compare viable approaches and their compatibility, complexity and validation trade-offs. Prioritize resolving open technical questions before implementation.
 - Preserve substantial findings, exact source references, alternatives and architectural decisions in the repository. Cross-check decisions against original evidence throughout development and periodically audit earlier implementations when new evidence emerges.
