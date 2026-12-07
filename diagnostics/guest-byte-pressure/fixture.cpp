@@ -1,3 +1,6 @@
+// SPDX-License-Identifier: GPL-3.0-only
+// Modified 2026-12-05 from the REO 1.0.21-rc1 guest pacing fixture.
+// Exercises byte-pressure control, release, and cancellation. See NOTICE.md.
 // Characterization of the existing hard byte wait, NOT a deadlock fix.
 #include "ps2_runtime.h"
 #include "ps2_runtime_macros.h"

@@ -28,6 +28,10 @@ if(VITA)
   configure_file("${runtime}/include/ps2_runtime.h" "${headers}/ps2_runtime.h" COPYONLY)
   execute_process(COMMAND patch -p1 -i "${CMAKE_CURRENT_SOURCE_DIR}/context-alignment.patch"
     WORKING_DIRECTORY "${CMAKE_CURRENT_BINARY_DIR}" COMMAND_ERROR_IS_FATAL ANY)
+  file(READ "${headers}/ps2_runtime.h" patched_context)
+  file(WRITE "${headers}/ps2_runtime.h"
+    "// Modified 2026-12-05 for Vita: explicit alignment on the VU0 vector bank and R member.\n// GPLv3 under the pinned PS2Recomp license. See LICENSES/GPL-3.0-PS2Recomp.md.\n${patched_context}")
+
   target_include_directories(worker PRIVATE "${neon}")
   target_compile_definitions(worker PRIVATE USE_SSE2NEON=1)
   target_compile_options(worker PRIVATE -pthread -mfpu=neon)
