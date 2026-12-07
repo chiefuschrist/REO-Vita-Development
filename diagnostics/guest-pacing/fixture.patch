@@ -1,0 +1,115 @@
+--- fixture.cpp
++++ fixture.cpp
+@@ -9,6 +9,7 @@
+ #include <cstring>
+ #include <thread>
+ 
++void pacingCheckpoint(const char*, ...);
+ void ps2GsMarkVsync();
+ void ps2GsSetDispatchTestGate(bool);
+ bool ps2GsDispatchTestGateWaiting() noexcept;
+@@ -27,6 +28,7 @@
+ void fail(const char* what) {
+     ++failures;
+     std::printf("FAIL %s\n", what);
++    pacingCheckpoint("FAIL %s\n", what);
+ }
+ void dma(uint32_t channel, uint32_t, uint32_t, uint32_t, const uint8_t*, void* user) {
+     if (channel != 0x1000A000)
+@@ -36,11 +38,13 @@
+     rt->gs().writeRegister(0x01, 0x8000ff00); // Green, third pixel.
+     rt->gs().writeRegister(0x05, 2u * 16u);
+     if (backedgeMode) {
+-        // write8 owns an outer scope and writeIORegister a recursive scope.
+-        // This query has real debt and a gated worker: an unguarded wait would
+-        // release CPU inside DMA and deadlock an IRQ's subsequent IO read.
+-        if (ps2IoRegLockDepth() < 2u)
+-            fail("recursive byte-DMA IO scope not tracked");
++        // The pinned write8 releases its merge scope before writeIORegister.
++        // The DMA callback runs under exactly the latter scope. Verify that
++        // ownership is tracked and the backedge cannot wait under that lock.
++        const unsigned ioDepth = ps2IoRegLockDepth();
++        std::printf("DMA_IO_DEPTH actual=%u expected=1\n", ioDepth);
++        if (ioDepth != 1u)
++            fail("byte-DMA callback IO ownership differs from pinned runtime");
+         const unsigned beforeIrq = irqCalls.load(), beforeOther = observerCalls.load();
+         (void)rt->shouldPreemptGuestExecution();
+         if (irqCalls.load() != beforeIrq || observerCalls.load() != beforeOther)
+@@ -142,7 +146,7 @@
+     rt->Store32(ram, ctx, 0x1000A020, 1);
+     rt->Store32(ram, ctx, 0x1000A010, 0x20000);
+     if (backedgeMode)
+-        rt->Store8(ram, ctx, 0x1000A001, 1); // Nested IO lock / DMA callback.
++        rt->Store8(ram, ctx, 0x1000A001, 1); // Deferred byte merge / DMA callback.
+     else
+         rt->Store32(ram, ctx, 0x1000A000, 0x100);
+     if (callbackInside.load())
+@@ -191,7 +195,7 @@
+     ctx->pc = 0;
+ }
+ } // namespace
+-int main(int argc, char** argv) {
++int runFixture(int argc, char** argv) {
+     backedgeMode = argc > 1 && std::strcmp(argv[1], "--backedge") == 0;
+     _putenv_s("REO_HEADLESS", "1");
+     _putenv_s("REO_GS_THREAD", "1");
+@@ -210,9 +214,16 @@
+         observerCalls = 0;
+         irqCalls = 0;
+         stopWhileBlocked = pass == 1;
+-        PS2Runtime rt;
+-        if (!rt.initialize("dispatcher pacing fixture"))
++        pacingCheckpoint("SESSION %u before constructor\n", pass);
++        auto owner = std::make_unique<PS2Runtime>();
++        pacingCheckpoint("SESSION %u constructor complete\n", pass);
++        PS2Runtime& rt = *owner;
++        pacingCheckpoint("SESSION %u before initialize\n", pass);
++        if (!rt.initialize("dispatcher pacing fixture")) {
++            pacingCheckpoint("FAIL SESSION %u initialize\n", pass);
+             return 2;
++        }
++        pacingCheckpoint("SESSION %u initialized\n", pass);
+         PS2Memory::HwBridgeCallbacks bridge{};
+         bridge.onDmaStart = dma;
+         bridge.user = &rt;
+@@ -241,6 +252,16 @@
+             if (backedgeMode &&
+                 (!callbackQueryDone.load() || !nestedEntered.load() || nestedBodyRan.load()))
+                 fail("nested callee failed to block in place after guarded DMA");
++            // Require a new completed IRQ MMIO read inside the gated interval.
++            const unsigned before = irqCalls.load();
++            while (std::chrono::steady_clock::now() < deadline && irqCalls.load() == before)
++                std::this_thread::sleep_for(std::chrono::milliseconds(1));
++            const unsigned after = irqCalls.load();
++            std::printf("GATED pass=%u irq_before=%u irq_after=%u observer=%u gate=%u main=%u producer=%u\n",
++                pass, before, after, observerCalls.load(), unsigned(ps2GsDispatchTestGateWaiting()),
++                unsigned(mainSubmitted.load()), unsigned(producerSubmitted.load()));
++            if (after == before || !ps2GsDispatchTestGateWaiting() || mainResumed || producerResumed)
++                fail("no verified IRQ progress during producer backpressure");
+             if (stopWhileBlocked) {
+                 rt.requestStop();
+                 return;
+@@ -253,10 +274,15 @@
+                 fail("main/guest boundary failed to resume");
+             rt.requestStop();
+         });
++        pacingCheckpoint("SESSION %u entering run\n", pass);
+         rt.run();
++        pacingCheckpoint("SESSION %u run returned\n", pass);
+         coordinator.join();
++        pacingCheckpoint("SESSION %u coordinator joined\n", pass);
+         if (stopWhileBlocked && (mainResumed.load() || producerResumed.load()))
+             fail("stop resumed cancelled guest work");
++        pacingCheckpoint("SESSION %u stop=%u irq=%u other_guest=%u main_resumed=%u producer_resumed=%u nested_body=%u failures=%u\n",
++            pass, unsigned(stopWhileBlocked), irqCalls.load(), observerCalls.load(), unsigned(mainResumed.load()), unsigned(producerResumed.load()), unsigned(nestedBodyRan.load()), failures.load());
+         std::printf("dispatcher pacing mode=%u pass=%u stop=%u irq=%u other_guest=%u "
+                     "main_resumed=%u producer_resumed=%u nested_body=%u failures=%u\n",
+                     backedgeMode ? 2u : 1u, pass, unsigned(stopWhileBlocked), irqCalls.load(),
+@@ -264,6 +290,7 @@
+                     unsigned(producerResumed.load()), unsigned(nestedBodyRan.load()),
+                     failures.load());
+     }
++    pacingCheckpoint("dispatcher pacing: %s (%u failures)\n", failures.load() ? "FAIL" : "PASS", failures.load());
+     std::printf("dispatcher pacing: %s (%u failures)\n", failures.load() ? "FAIL" : "PASS",
+                 failures.load());
+     return failures.load() ? 1 : 0;

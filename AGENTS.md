@@ -1,18 +1,39 @@
-# Agent instructions
+# REO Vita engineering requirements
 
-## Objective
-Investigate a reproducible native PS Vita port of Resident Evil Outbreak File #2 using independently developed code and legally usable dependencies. Treat retail game data as local-only.
+- Target PS Vita 1000, ARMv7-A Cortex-A9 with NEON.
+- Maintain compatibility with standard three-core Vita configurations.
+- Treat CapUnlocker fourth-core acceleration as optional and provide a safe three-core fallback.
+- Prioritize functional correctness and compatibility before performance optimization.
+- Maintain immutable historical and hardware-validated baselines.
+- Verify original source evidence before changing runtime behavior.
+- Distinguish source findings, host tests, native compilation, physical hardware results and actual gameplay validation.
+- Never change expected test results merely to make failing tests pass.
+- Preserve upstream licenses and dependency provenance.
+- Avoid unnecessary rewrites, dependencies and architectural changes.
+- Document every substantive compatibility patch.
+- Keep proprietary retail game inputs and generated retail game material local and excluded from Git.
+- Never modify Vita firmware, plugins, CPU clock settings or device storage without explicit authorization.
+- Report failures, uncertainty and incomplete validation transparently.
 
-## Development rules
-- Read PROJECT_STATUS.md and ROADMAP.md before beginning. Verify the actual checked-out revision and local files; documentation is not evidence of successful builds.
-- Preserve the latest verified baseline. Use a separate branch for each scoped change; avoid broad rewrites.
-- Never commit retail disc images, extracted game assets, proprietary executables, credentials, generated retail recompilation outputs, or material without verified redistribution rights. Keep game inputs and derived proprietary material outside the repository. Review staged files and license provenance before committing. A private repository does not waive these requirements.
-- Do not force-push, discard uncommitted work, overwrite a verified baseline, or fabricate test results.
-- Record commands, toolchain versions, build identifiers, first actionable errors, and test outcomes. Distinguish host builds, Vita builds, emulator runs and physical hardware validation.
-- Diagnose existing compilation/runtime failures before changing architecture. Prefer minimal, reversible changes with regression tests where feasible.
-- Keep Windows/WSL and macOS instructions explicit. Document dependencies and exact upstream revisions.
-- Update PROJECT_STATUS.md after a verified milestone; include next action, unresolved blockers and evidence locations. Do not include secrets or copyrighted raw data in logs.
-- Use local AI for bounded tasks and Codex for complex integration/review when appropriate; independently validate generated code.
+## Development and continuity
 
-## Current boundary
-This repository is being initialized. Do not assume it already contains the local Codex project or its build history. Migration requires an inventory and identification of the authoritative revision.
+- Use the matching, hash-verified REO and patched PS2Recomp sources. Keep reference trees separate from candidates, pin dependency versions and record reproducible configure, build and validation commands.
+- Use independent test oracles where possible. Record source analysis, synthetic host results, native compilation/linking, physical diagnostics, integrated runtime execution and genuine gameplay separately. Measure representative workloads before making performance claims or assigning runtime workers.
+- Review the stock result first. Verify requested affinity and actual CPU IDs. An optional fourth-core comparison requires owner approval, the same workload and clocks, and consideration of system contention.
+- Work independently on reversible local implementation and testing. Involve the owner for physical tests, significant architecture trade-offs, destructive actions, permissions, purchases and unrecoverable inputs. Obtain explicit authorization before publishing or pushing.
+- Update PROJECT_STATUS.md, ROADMAP.md, patch and dependency records and the evidence index at milestones. Retain raw failures and record discrepancies. Keep validated releases immutable and make experimental changes in separate working candidates.
+- Give the owner the exact VPK path, version, digest, installation and test steps, expected behavior, and instructions to preserve complete or partial logs before relaunch.
+- Use proportionate reasoning and tools. Explain any materially beneficial setting change, how to apply it and when to revert. Consider independent review for high-risk integration work.
+
+## Research-driven development
+
+- Investigate the relevant original runtime implementation, callers and existing tests before significant changes. Define evidence-based acceptance criteria before implementation.
+- Research relevant Vita ports, recompilation projects, technical documentation and established solutions. Compare viable approaches and their compatibility, complexity and validation trade-offs. Prioritize resolving open technical questions before implementation.
+- Preserve substantial findings, exact source references, alternatives and architectural decisions in the repository. Cross-check decisions against original evidence throughout development and periodically audit earlier implementations when new evidence emerges.
+- Continue independently within the authorized scope. Proactively recommend reasoning-effort, model or tool changes when they would materially improve the work.
+
+## Repository workflow
+
+- Read PROJECT_STATUS.md and ROADMAP.md before changing the project, then verify the actual revision and evidence.
+- Keep scoped work on separate branches. Review staged paths and license provenance. Preserve existing history and use regular pushes only after explicit authorization.
+- Record exact commands and distinguish macOS, Windows/WSL, emulator and physical Vita results. Keep credentials and copyrighted raw data out of logs and commits.

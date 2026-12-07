@@ -1,11 +1,47 @@
-# Local game inputs and extracted/generated game data
+.DS_Store
+build/
+build-*/
+cmake-build-*/
+CMakeFiles/
+CMakeCache.txt
+*.obj
+*.velf
+*.vpk
+# Preserve local archives and the original imported dependency checkout on disk.
+*.zip
+*.7z
+*.tar
+*.tar.*
+*.tgz
+**/third_party/*/
+# Put retail media, extracted assets, overlays and generated retail source here.
+/local/
+/game-inputs/
+/generated-retail/
 *.iso
+*.cso
+/upstream/reference/
+/imports/**/build-vita/
 *.bin
+
+# Local development, disc sidecars and standalone build products.
+/.env
+/.env.*
+*.pem
+*.key
 *.cue
 *.chd
 *.elf
-*.vpk
 *.self
+*.o
+*.a
+*.map
+*.dSYM/
+/output_overlay/
+/output_ovl/
+/local_source_catalogues/
+
+# Additional GitHub baseline exclusions
 *.suprx
 *.skprx
 disc-cache/
@@ -14,32 +50,16 @@ retail/
 game-assets/
 extracted/
 roms/
-
-# Build products and local tooling
-build/
-build-*/
 out/
 dist/
-CMakeFiles/
-CMakeCache.txt
 compile_commands.json
-*.o
-*.a
 *.so
 *.dylib
 *.dll
 *.exe
-*.zip
-*.7z
 *.tar.gz
 __pycache__/
 .venv/
-.DS_Store
 .idea/
-
-# Local secrets
 .env
 .env.*
-!.env.example
-*.pem
-*.key
