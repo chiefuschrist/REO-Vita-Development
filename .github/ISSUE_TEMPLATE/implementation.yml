@@ -1,0 +1,51 @@
+{
+  "name": "Implementation task",
+  "description": "Specify a scoped change with verifiable acceptance criteria",
+  "title": "[Implementation] ",
+  "body": [
+    {
+      "type": "textarea",
+      "id": "objective",
+      "attributes": {
+        "label": "Objective and non-goals",
+        "description": "Issue/spec revision, workspace, base commit, assigned role"
+      },
+      "validations": {
+        "required": true
+      }
+    },
+    {
+      "type": "textarea",
+      "id": "scope",
+      "attributes": {
+        "label": "Allowed changes and constraints",
+        "description": "Paths, protected interfaces, dependencies, publication limits"
+      },
+      "validations": {
+        "required": true
+      }
+    },
+    {
+      "type": "textarea",
+      "id": "criteria",
+      "attributes": {
+        "label": "Acceptance criteria and test plan",
+        "description": "Commands, oracles, expected results and evidence class"
+      },
+      "validations": {
+        "required": true
+      }
+    },
+    {
+      "type": "textarea",
+      "id": "gates",
+      "attributes": {
+        "label": "Approval and stop conditions",
+        "description": "Local scope, separately authorized actions, escalation conditions"
+      },
+      "validations": {
+        "required": true
+      }
+    }
+  ]
+}
