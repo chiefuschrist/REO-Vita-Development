@@ -57,3 +57,4 @@ migration/SHA256SUMS	63bfec40955e6f57ab8dddaf2f309a451f436ccf	64d656942cec2c40e1
 patches/sse2neon/README.md	63bfec40955e6f57ab8dddaf2f309a451f436ccf	824fdf5940692f981dc4903293d6521e9547260e	SHA-1 candidate a3157a5; see notices for upstream identities
 patches/sse2neon/v1.8.0-vita-allocator.patch	63bfec40955e6f57ab8dddaf2f309a451f436ccf	9b62822b9c8b4ce5e15bb8e19c92b0b795473ed9	SHA-1 candidate a3157a5; see notices for upstream identities
 upstream/README.md	63bfec40955e6f57ab8dddaf2f309a451f436ccf	37b30e68a5ca7eaa23795c70ff1217683dea4ebd	SHA-1 candidate a3157a5; see notices for upstream identities
+EVIDENCE-SUMMARIES.md			Sanitized summaries of seventeen SHA-1 evidence files; exact input digests in document
