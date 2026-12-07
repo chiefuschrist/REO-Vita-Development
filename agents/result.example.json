@@ -1,0 +1,43 @@
+{
+  "schema_version": "1.0",
+  "task_id": "example-readonly-01",
+  "spec_ref": "ILLUSTRATIVE ONLY; replace with pinned issue/spec reference",
+  "base_commit": "ad56121bb4e86a861965d5059200f33c5a014b49511842ec1a0c3d91d2ff6589",
+  "candidate_commit": null,
+  "outcome": "blocked",
+  "agent": {
+    "role": "source reviewer",
+    "model": null,
+    "client": null
+  },
+  "changed_paths": [],
+  "checks": [
+    {
+      "command": "Inspect pinned source",
+      "environment": "not established",
+      "evidence_class": "source_inspection",
+      "status": "not_run",
+      "observed": "Illustrative record; no real task was executed.",
+      "evidence_ref": null
+    }
+  ],
+  "acceptance": [
+    {
+      "id": "A1",
+      "status": "not_run",
+      "evidence_ref": null
+    }
+  ],
+  "blockers": [
+    "Example is not an authorized assignment."
+  ],
+  "risks": [],
+  "next_action": "Provide an actual pinned task and verified workspace.",
+  "publication": {
+    "push_authorized": false,
+    "merge_authorized": false,
+    "uploaded": false,
+    "disposition": "No changes"
+  },
+  "requested_owner_action": null
+}

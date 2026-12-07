@@ -1,0 +1,63 @@
+{
+  "schema_version": "1.0",
+  "task_id": "example-readonly-01",
+  "repository": "chiefuschrist/REO-Vita",
+  "spec_ref": "ILLUSTRATIVE ONLY; replace with pinned issue/spec reference",
+  "base_commit": "ad56121bb4e86a861965d5059200f33c5a014b49511842ec1a0c3d91d2ff6589",
+  "workspace": "shared_clone",
+  "branch": "research/example-thread-review",
+  "objective": "Map the standalone C++ Threads diagnostic assertions to its host build configuration.",
+  "non_goals": [
+    "No implementation changes",
+    "No Vita hardware validation"
+  ],
+  "risk": "low",
+  "context": [
+    "AGENTS.md",
+    "diagnostics/cpp-threads/CMakeLists.txt",
+    "diagnostics/cpp-threads/probe.cpp",
+    "CI.md"
+  ],
+  "allowed_paths": [],
+  "protected_paths": [
+    "**"
+  ],
+  "required_capabilities": [
+    "read_files",
+    "read_git"
+  ],
+  "acceptance": [
+    {
+      "id": "A1",
+      "expected": "Identify four assertions, source locations and host-only limitations."
+    }
+  ],
+  "validation": [
+    {
+      "kind": "source_inspection",
+      "command": "Inspect the two pinned diagnostic files; report findings with source references.",
+      "prerequisites": [
+        "Verified checkout"
+      ],
+      "expected": "Four assertion mappings",
+      "timeout_seconds": 300
+    }
+  ],
+  "permissions": {
+    "read": true,
+    "edit": false,
+    "execute_commands": false,
+    "network": false,
+    "push": false,
+    "merge": false,
+    "paid_calls": false,
+    "external_disclosure": false,
+    "hardware_changes": false
+  },
+  "stop_conditions": [
+    "Base or spec mismatch",
+    "Missing files",
+    "Scope escalation",
+    "Two materially unsuccessful attempts"
+  ]
+}

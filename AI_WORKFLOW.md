@@ -42,4 +42,8 @@ If issue access is unavailable, the operator supplies the issue text and pinned 
 
 ## Context and resource policy
 
-Load only relevant files first, not the entire repository or archived data. Use short scoped prompts, targeted diffs and summaries with immutable references. Preserve exact errors and reproducible commands. Avoid repeating research by checking the index. Keep model/runtime settings and benchmark results in the separate AI environment project; never put secrets in Git. No automatic routing, paid-service calls, or CI is established by this document.
+Load only relevant files first, not the entire repository or archived data. Use short scoped prompts, targeted diffs and summaries with immutable references. Preserve exact errors and reproducible commands. Avoid repeating research by checking the index. Keep model/runtime settings and benchmark results in the separate AI environment project; never put secrets in Git. No automatic routing or paid-service calls are established by this document. See [CI.md](CI.md) for the independent host checks.
+
+## Portable integration
+
+Use [agents/CONTRACT.md](agents/CONTRACT.md) for versioned task and result records, capability checks, escalation and context boundaries. The [task](agents/task.example.json) and [result](agents/result.example.json) examples are illustrative, not live assignments or test evidence. See [REUSE.md](REUSE.md) for applying the infrastructure to another repository.
