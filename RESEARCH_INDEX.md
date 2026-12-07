@@ -9,7 +9,8 @@ Canonical entry point for reusable research. Use [research/TEMPLATE.md](research
 | Guest IRQ and pacing | diagnostics/guest-pacing/, diagnostics/runtime-memory/, diagnostics/guest-byte-pressure/ | Stock 00.17 characterization; actual byte-pressure stalls |
 | ARM ABI and NEON | [SSE2NEON patch record](patches/sse2neon/README.md), imported headers, alignment patches | Integrated ABI coverage |
 | Recompilation and dependencies | [Upstream identities](upstream/README.md), [provenance](PROVENANCE.tsv) | Runtime linkage, VU coverage and reproducibility |
-| Hardware rendering / retail | [Roadmap](ROADMAP.md) | Native GPU completion/readback, integrated boot and gameplay |
+| H3 native GPU | [Source review and stock validation specification](research/h3-native-gpu.md) | Native implementation, package verification and physical draw, completion and readback |
+| Later hardware rendering / retail | [Roadmap](ROADMAP.md) | Ordered GS integration, integrated boot and gameplay |
 
 The 00.17 host result is characterization of a bounded stall, not a fix. Several diagnostics are incomplete in GitHub and must be researched/tested in the preserved local workspace. Consult publication decisions before moving any evidence.
 
