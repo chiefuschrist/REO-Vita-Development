@@ -2,6 +2,10 @@
 
 Engineering diagnostics and evidence for native PS Vita bring-up targeting a stock Vita 1000, ARMv7-A and NEON. See [project status](PROJECT_STATUS.md), [roadmap](ROADMAP.md), and [third-party notices](NOTICE.md).
 
+## Shared development repository
+
+The private SHA-1 [REO-Vita-Development](https://github.com/chiefuschrist/REO-Vita-Development) repository is the designated shared development destination after owner-approved cutover. See [migration record](migration/SHA1-CUTOVER.md) for history, active issues and validation. The original SHA-256 repository remains a historical record, and the full private runtime workspace is separate. Do not push development to the historical repository after cutover.
+
 ## Clean build
 
 Use CMake, a C++ compiler on an x86 host, and the installed VitaSDK for ARM builds. To build and run the standalone host C++ threading diagnostic:

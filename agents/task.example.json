@@ -1,9 +1,9 @@
 {
   "schema_version": "1.0",
   "task_id": "example-readonly-01",
-  "repository": "chiefuschrist/REO-Vita",
+  "repository": "chiefuschrist/REO-Vita-Development",
   "spec_ref": "ILLUSTRATIVE ONLY; replace with pinned issue/spec reference",
-  "base_commit": "ad56121bb4e86a861965d5059200f33c5a014b49511842ec1a0c3d91d2ff6589",
+  "base_commit": "b873dfc623c8b244d8045b0d33bbd8b7b64723c3",
   "workspace": "shared_clone",
   "branch": "research/example-thread-review",
   "objective": "Map the standalone C++ Threads diagnostic assertions to its host build configuration.",
