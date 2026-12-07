@@ -1,6 +1,6 @@
 # Automation V1
 
-The Host checks V1 workflow runs on pull requests targeting main, pushes to main, and manual dispatch. It uses one Ubuntu hosted job, a five-minute timeout, read-only repository permission, no persisted checkout credentials and no custom secrets, caches, artifact uploads, self-hosted runners or paid AI APIs. The official checkout v7 commit is pinned for SHA-256 compatibility (see https://github.com/actions/checkout/issues/1843 and https://github.com/actions/checkout).
+The Host checks V1 workflow runs on pull requests targeting main, pushes to main, and manual dispatch. It uses one Ubuntu hosted job, a five-minute timeout, read-only repository permission, no persisted checkout credentials and no custom secrets, caches, artifact uploads, self-hosted runners or paid AI APIs. The official checkout v7 commit remains pinned from the original SHA-256 environment for continuity (see https://github.com/actions/checkout/issues/1843 and https://github.com/actions/checkout).
 
 Checks:
 - Python standard-library unit tests of the screening helpers.

@@ -37,7 +37,7 @@ For each check report exact command or inspection, environment/toolchain, eviden
 - Local-first for low-risk, bounded edits, tests, documentation, dependency mapping and log triage **after** the model/client is qualified for those capabilities. Read-only source investigation is a useful initial task.
 - Escalate to a stronger implementation agent for complex concurrency, ABI, multi-module integration, toolchain failures or repeated incorrect attempts. Research and independent review may be handled separately.
 - High-risk changes require an explicit research-backed plan, independent review and owner decision where appropriate. Do not assign physical testing to an agent without device access and approval.
-- Verify workspace identity, clean or preserved local state, current base and spec, available tools/dependencies, repository visibility and allowed paths. A SHA-1 private workspace cannot be merged blindly into a SHA-256 shared clone.
+- Verify workspace identity, clean or preserved local state, current base and spec, available tools/dependencies, repository visibility and allowed paths. The shared development destination is SHA-1; see [migration record](../migration/SHA1-CUTOVER.md). Verify actual repository identity, object format and ancestry even when both workspaces use SHA-1. Never merge the full private runtime workspace blindly into the reduced shared snapshot.
 - Set a bounded work budget before starting (task scope, attempt limit, time/usage ceiling when applicable). As a proposed V1 default, stop after two materially unsuccessful implementation attempts or one unresolved scope/permission violation. Do not automatically invoke a paid model or upload evidence on escalation.
 
 ## Context transfer and review
