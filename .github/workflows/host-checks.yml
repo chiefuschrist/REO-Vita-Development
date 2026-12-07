@@ -1,0 +1,61 @@
+name: Host checks V1
+
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: host-checks-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  host-checks:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - name: Checkout exact event revision
+        # v7 includes SHA-256 repository checkout support.
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Verify screening helpers
+        run: python3 -m unittest discover -s scripts -p 'test_repo_checks.py' -v
+      - name: Screen tracked trees and documentation
+        env:
+          PR_BASE: ${{ github.event.pull_request.base.sha }}
+          PUSH_BEFORE: ${{ github.event.before }}
+        run: |
+          set -eu
+          base=""
+          if [ "$GITHUB_EVENT_NAME" = pull_request ]; then
+            base="$PR_BASE"
+          elif [ "$GITHUB_EVENT_NAME" = push ]; then
+            base="$PUSH_BEFORE"
+          fi
+          if [ -n "$base" ] && ! printf '%s' "$base" | grep -Eq '^0+$'; then
+            python3 scripts/repo_checks.py --base "$base"
+          else
+            python3 scripts/repo_checks.py
+          fi
+      - name: Configure and compile standalone C++ Threads
+        run: |
+          cmake -S diagnostics/cpp-threads -B build/ci-cpp-threads -DCMAKE_BUILD_TYPE=Release
+          cmake --build build/ci-cpp-threads --parallel 2
+      - name: Run host diagnostic three times
+        shell: bash
+        run: |
+          set -euo pipefail
+          for run in 1 2 3; do
+            log="$(mktemp)"
+            timeout 30s build/ci-cpp-threads/reo_cpp_threads | tee "$log"
+            grep -Fx 'RESULT 4/4 passed' "$log"
+            if grep -q '^FAIL ' "$log"; then exit 1; fi
+            rm -f "$log"
+          done
