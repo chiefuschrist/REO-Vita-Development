@@ -1,6 +1,6 @@
-# Project status · 2026-12-05
+# Project status · 2026-12-07
 
-Target reported by the project owner: Vita 1000, firmware 3.74. The latest stock hardware diagnostic is REO GS Worker 00.11. Its stock software GS component run passed all ten checks, including the pre-stop drain observation. Gameplay and the integrated runtime remain unvalidated.
+Target reported by the project owner: Vita 1000, firmware 3.74. The last stock GS worker run was 00.11 and passed 10/10. The latest stock runtime fixture is 00.15, following the 00.14 guest-pacing run. Stock 00.17 guest byte-pressure characterization is pending. Retail runtime execution and gameplay remain unvalidated.
 
 | Stage | Evidence level | Result |
 |---|---|---|
@@ -11,30 +11,30 @@ Target reported by the project owner: Vita 1000, firmware 3.74. The latest stock
 | GS Worker 00.10 | Owner-reported stock Vita component run | 9/9 reported. FIFO, drain, cancellation, join and new-session checks passed. The supplied package omitted the tenth check. |
 | GS Worker 00.11 | Owner-reported stock Vita component run | 10/10 passed, including the 30 ms pre-stop drain observation followed by cancellation, join and restart. |
 
-See the evidence index, H2 successful build transcript, H1 dependency record, and [next decisions](ROADMAP.md).
+See the [evidence summaries](EVIDENCE-SUMMARIES.md), [H1 dependency record](patches/sse2neon/README.md), and [roadmap](ROADMAP.md).
 
 ## Takeover checkpoint
 
 Both original archives are recovered. Their digests, the seven nested stage manifests and the archived H0/H1 packages match the recorded identities. The present H2 stock candidate is version 00.08, SHA-256 `ad953c9b10331004b42b656878099483e41c8342cf20816a1f875c0d67fc467f`. Fresh Mac host runs passed 32/32 and 43/43 in Release and under ASan/UBSan after a private logging variable rename. The stock hardware log confirms the H2 three-core path. Integrated runtime, GPU rendering and gameplay remain open.
 
-Stock test and log collection · [Source recovery](upstream/README.md) · Takeover evidence
+[Source recovery](upstream/README.md) · [Archived test records](EVIDENCE-SUMMARIES.md)
 
 ## Repository layout
 
 | Path | Role |
 |---|---|
-| imports/ | Immutable expanded releases, nested historical ZIPs, host and hardware records, and locally built artifacts. Keep them in place. |
+| imports/ | Selected historical source headers and manifests. Complete releases and raw results are in the private archive. |
 | upstream/ | Verified original archive identities and provenance. |
 | diagnostics/ | Active diagnostic work after review. Historical source stays under imports/. |
 | port/ | Future integrated Vita runtime work using the recovered matching sources. |
 | patches/ | Reviewable dependency changes with base revisions and validation. |
-| evidence/ | Indexed validation records and selected transcripts retained outside disposable builds. |
+| EVIDENCE-SUMMARIES.md | Archived evidence identities and reviewed summaries. |
 | build/ | Local generated outputs. |
 | local/ | Private retail inputs and generated retail material, excluded from Git. |
 
 ## First local Git baseline
 
-The initial local baseline commit is `63bfec4` (94 files). Its path list is in `build/initial-baseline.paths` for local review. It covers project instructions, active diagnostics, documentation, raw engineering evidence, patch records, migration manifests and the reviewed text members of the three diagnostic imports. Keep the release ZIPs, extracted upstream trees, local dependency checkout, build products and retail inputs on disk outside the commit.
+The initial local baseline commit is `63bfec4` (94 files). Its path list is preserved in the local workspace. It covers project instructions, active diagnostics, documentation, raw engineering evidence, patch records, migration manifests and the reviewed text members of the three diagnostic imports. Keep the release ZIPs, extracted upstream trees, local dependency checkout, build products and retail inputs on disk outside the commit.
 
 ## Stock C++ threading checkpoint
 
@@ -42,13 +42,13 @@ The C++ threading diagnostic passed 20 Mac Release runs and a sanitizer run. The
 
 ## GS worker component checkpoint
 
-The recovered software GS queue passed 10/10 on the Mac across 20 Release runs and three ASan/UBSan runs. The stock 00.10 log passes nine of the ten planned checks; the packaged binary omits the pre-stop parked-target observation. The build required explicit R5900Context member alignment to restore the source-defined ABI. The candidate retains the runtime worker and queue implementation. The stock 00.11 log completes all ten checks. Guest dispatcher integration and gameplay remain open.
+The recovered software GS queue passed 10/10 on the Mac across 20 Release runs and three ASan/UBSan runs. The stock 00.10 log passes nine of the ten planned checks; the packaged binary omits the pre-stop parked-target observation. The build required explicit R5900Context member alignment to restore the source-defined ABI. The candidate retains the runtime worker and queue implementation. The stock 00.11 log completes all ten checks. Later runtime fixture results are recorded below.
 
 ## Recovered development after GS Worker 00.11
 
-- Stock 00.14 guest pacing records gated IRQ progress, cancellation and restart with zero failures. The matching VPK digest remains unresolved. Stock trace
-- Stock 00.15 records gated IRQ progress in three sessions and clean return. See the physical log and memory audit.
-- The 00.16 queue budget and 00.17 guest byte-pressure diagnostics characterize queue admission. Five final 00.17 host runs passed 46 characterization assertions each. In saturated observations, IRQ and unrelated guest progress stalled during the observation window. The next hardware check is to reproduce the byte-pressure experiment and record the exact VPK digest and result. Queue budget · Byte-pressure research
+- Stock 00.14 guest pacing records gated IRQ progress, cancellation and restart with zero failures. The matching VPK digest remains unresolved.
+- Stock 00.15 records gated IRQ progress in three sessions and clean return. The raw log and memory audit are preserved locally.
+- The 00.16 queue budget and 00.17 guest byte-pressure diagnostics characterize queue admission. Five final 00.17 host runs passed 46 characterization assertions each. In saturated observations, IRQ and unrelated guest progress stalled during the observation window. The next hardware check is to reproduce the byte-pressure experiment and record the exact VPK digest and result.
 
 Earlier Windows/WSL and Mac compilation stalls recorded in GitHub's initialization status were historical reports. Future diagnosis should use a current build transcript. Gameplay validation remains open.
 

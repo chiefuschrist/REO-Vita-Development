@@ -1,3 +1,6 @@
+License: GPLv3, as supplied with the pinned PS2Recomp source. See LICENSES/GPL-3.0-PS2Recomp.md.
+Modified 2026-12-05: align two VU0 members to preserve the source-defined ARM context layout.
+
 --- a/include/ps2_runtime.h
 +++ b/include/ps2_runtime.h
 @@ -68,12 +68,12 @@

@@ -1,3 +1,6 @@
+License: GPL-3.0-only for the modified REO fixture. Retain applicable upstream MIT attribution. See LICENSES/.
+Modified 2026-12-05: adapt the upstream GS dispatcher pacing fixture for local validation and instrumentation.
+
 --- fixture.cpp
 +++ fixture.cpp
 @@ -9,6 +9,7 @@
