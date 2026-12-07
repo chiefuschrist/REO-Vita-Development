@@ -1,20 +1,55 @@
-# Project status
+# Project status · 2026-12-05
 
-Status: repository initialization; existing development has not been imported or independently verified here.
+Target reported by the project owner: Vita 1000, firmware 3.74. The latest stock hardware diagnostic is REO GS Worker 00.11. Its stock software GS component run passed all ten checks, including the pre-stop drain observation. Gameplay and the integrated runtime remain unvalidated.
 
-## Previously reported development (historical, pending migration verification)
-- Target: Resident Evil Outbreak File #2, NTSC-U, SLUS-20984, reported version 1.05.
-- P0.8B Retail Integration package was previously downloaded on macOS.
-- Earlier work included PS2 recompilation tooling, retail preflight, guest pacing diagnostics and VPK generation.
-- A Windows/WSL compilation reportedly stopped at 87%; an earlier macOS build was stopped at about 36%. These are historical observations, not proof of the present failure or current build status.
-- Earlier linker issue involved SceThreadmgr_stub; later guest-pacing changes were discussed. Confirm current applicability from the actual source and logs.
+| Stage | Evidence level | Result |
+|---|---|---|
+| P0.6D / H0 | Archived host comparison and owner-reported physical run with log | 4,575,494 host comparisons with zero failures against the software reference. Physical rendering-state arithmetic smoke passed 12/12. GPU rendering remains open. |
+| P0.7A / H1 | Archived host and hardware logs | Physical CPU/ARM NEON diagnostic passed 38/38 with checksum 7456b674. Sequential 32 and 64 MiB allocations passed. The ABI size line printed literal zu fields. |
+| P0.7B / H2 | Host simulations, native Release package and physical stock log | Simulated stock 32/32 and optional fourth core 43/43. After removing the unavailable explicit thread stub, the active diagnostic linked and produced a verified VPK. Stock hardware passed 32/32 with verified affinity on cores 0–2. |
+| C++ Threads 00.09 | Owner-reported stock Vita run with native diagnostic log | Two live workers completed 32 generations and joined. The timed wait returned after 20,338 µs and reacquired the mutex. |
+| GS Worker 00.10 | Owner-reported stock Vita component run | 9/9 reported. FIFO, drain, cancellation, join and new-session checks passed. The supplied package omitted the tenth check. |
+| GS Worker 00.11 | Owner-reported stock Vita component run | 10/10 passed, including the 30 ms pre-stop drain observation followed by cancellation, join and restart. |
 
-## Verified in this repository
-- Private repository initialized; project coordination files are being established.
-- No imported source, successful build, or hardware test is asserted.
+See the evidence index, H2 successful build transcript, H1 dependency record, and [next decisions](ROADMAP.md).
 
-## Next action
-Locate the current Codex workspace and identify its Git status, branch, commit, recent changes, dependency revisions and latest build evidence. Inventory files and classify them by redistribution rights before staging anything. Preserve uncommitted changes and local-only game data. Then reconcile with this repository and establish a reproducible baseline.
+## Takeover checkpoint
 
-## Evidence policy
-Use commit SHAs, sanitized log excerpts, test commands and results. Record platform and distinguish reported history from independently reproduced outcomes.
+Both original archives are recovered. Their digests, the seven nested stage manifests and the archived H0/H1 packages match the recorded identities. The present H2 stock candidate is version 00.08, SHA-256 `ad953c9b10331004b42b656878099483e41c8342cf20816a1f875c0d67fc467f`. Fresh Mac host runs passed 32/32 and 43/43 in Release and under ASan/UBSan after a private logging variable rename. The stock hardware log confirms the H2 three-core path. Integrated runtime, GPU rendering and gameplay remain open.
+
+Stock test and log collection · [Source recovery](upstream/README.md) · Takeover evidence
+
+## Repository layout
+
+| Path | Role |
+|---|---|
+| imports/ | Immutable expanded releases, nested historical ZIPs, host and hardware records, and locally built artifacts. Keep them in place. |
+| upstream/ | Verified original archive identities and provenance. |
+| diagnostics/ | Active diagnostic work after review. Historical source stays under imports/. |
+| port/ | Future integrated Vita runtime work using the recovered matching sources. |
+| patches/ | Reviewable dependency changes with base revisions and validation. |
+| evidence/ | Indexed validation records and selected transcripts retained outside disposable builds. |
+| build/ | Local generated outputs. |
+| local/ | Private retail inputs and generated retail material, excluded from Git. |
+
+## First local Git baseline
+
+The initial local baseline commit is `63bfec4` (94 files). Its path list is in `build/initial-baseline.paths` for local review. It covers project instructions, active diagnostics, documentation, raw engineering evidence, patch records, migration manifests and the reviewed text members of the three diagnostic imports. Keep the release ZIPs, extracted upstream trees, local dependency checkout, build products and retail inputs on disk outside the commit.
+
+## Stock C++ threading checkpoint
+
+The C++ threading diagnostic passed 20 Mac Release runs and a sanitizer run. The stock ARM target linked with the SDK pthread implementation and produced a verified VPK. The physical stock log passed all four checks. Runtime integration remains open.
+
+## GS worker component checkpoint
+
+The recovered software GS queue passed 10/10 on the Mac across 20 Release runs and three ASan/UBSan runs. The stock 00.10 log passes nine of the ten planned checks; the packaged binary omits the pre-stop parked-target observation. The build required explicit R5900Context member alignment to restore the source-defined ABI. The candidate retains the runtime worker and queue implementation. The stock 00.11 log completes all ten checks. Guest dispatcher integration and gameplay remain open.
+
+## Recovered development after GS Worker 00.11
+
+- Stock 00.14 guest pacing records gated IRQ progress, cancellation and restart with zero failures. The matching VPK digest remains unresolved. Stock trace
+- Stock 00.15 records gated IRQ progress in three sessions and clean return. See the physical log and memory audit.
+- The 00.16 queue budget and 00.17 guest byte-pressure diagnostics characterize queue admission. Five final 00.17 host runs passed 46 characterization assertions each. In saturated observations, IRQ and unrelated guest progress stalled during the observation window. The next hardware check is to reproduce the byte-pressure experiment and record the exact VPK digest and result. Queue budget · Byte-pressure research
+
+Earlier Windows/WSL and Mac compilation stalls recorded in GitHub's initialization status were historical reports. Future diagnosis should use a current build transcript. Gameplay validation remains open.
+
+The snapshot carries evidence summaries. Raw stock logs and build transcripts are preserved in the local archive. No new physical tests were conducted for migration.

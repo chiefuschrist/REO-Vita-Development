@@ -1,0 +1,17 @@
+--- a/include/ps2_runtime.h
++++ b/include/ps2_runtime.h
+@@ -68,12 +68,12 @@
+     uint32_t sa;         // Shift amount register
+ 
+     // VU0 registers (when used in macro mode)
+-    __m128 vu0_vf[32];        // VU0 vector float registers
++    alignas(16) __m128 vu0_vf[32];        // VU0 vector float registers
+     uint16_t vi[16];          // VU0 vector integer registers
+     float vu0_q;              // VU0 Q register (quotient)
+     float vu0_p;              // VU0 P register (EFU result)
+     float vu0_i;              // VU0 I register (integer value)
+-    __m128 vu0_r;             // VU0 R register
++    alignas(16) __m128 vu0_r;             // VU0 R register
+     __m128 vu0_acc;           // VU0 ACC accumulator register
+     uint16_t vu0_status;      // VU0 status register
+     uint32_t vu0_mac_flags;   // VU0 MAC flags

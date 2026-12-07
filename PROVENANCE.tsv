@@ -1,0 +1,60 @@
+path	last_SHA1_change	SHA1_blob	origin
+.gitignore	a3157a5cec7f67001cf6d2bcbcb6a22079c058e2	38e3ef6828e85426dc22fe3ad39386d5eb8ab1de	SHA-1 candidate a3157a5; see notices for upstream identities
+AGENTS.md	a3157a5cec7f67001cf6d2bcbcb6a22079c058e2	f30ce2c3bc3e9eaa7a5f5d37e4394a98ad8f91ce	SHA-1 candidate a3157a5; see notices for upstream identities
+LICENSES/GPL-3.0-PS2Recomp.md			Exact release license or snapshot-generated record; see NOTICE.md
+LICENSES/GPL-3.0-REO.txt			Exact release license or snapshot-generated record; see NOTICE.md
+LICENSES/REO-upstream-MIT.txt			Exact release license or snapshot-generated record; see NOTICE.md
+LICENSES/SSE2NEON-MIT.txt			Exact release license or snapshot-generated record; see NOTICE.md
+NOTICE.md			Exact release license or snapshot-generated record; see NOTICE.md
+PROJECT_STATUS.md	a3157a5cec7f67001cf6d2bcbcb6a22079c058e2	a34586cfe5c65a709142bf2f83765232e787e4cc	SHA-1 candidate a3157a5; see notices for upstream identities
+PROVENANCE.tsv			Exact release license or snapshot-generated record; see NOTICE.md
+PUBLICATION-DECISIONS.tsv			Exact release license or snapshot-generated record; see NOTICE.md
+README.md	a3157a5cec7f67001cf6d2bcbcb6a22079c058e2	52f0ee733e43eb3d6240eb0c33798b2f0e494f31	SHA-1 candidate a3157a5; see notices for upstream identities
+ROADMAP.md	a3157a5cec7f67001cf6d2bcbcb6a22079c058e2	97e7425883644ddd573da5b3990abbccd724f420	SHA-1 candidate a3157a5; see notices for upstream identities
+diagnostics/cpp-threads/CMakeLists.txt	d75b5e33eaa283f3e07f247f7a03ad2946cf6305	89857e7fdc4f426305e717af524eca264569f23b	SHA-1 candidate a3157a5; see notices for upstream identities
+diagnostics/cpp-threads/probe.cpp	d75b5e33eaa283f3e07f247f7a03ad2946cf6305	2a3d4cdf6599151a0a756dbd3e8c4af22ac8226d	SHA-1 candidate a3157a5; see notices for upstream identities
+diagnostics/gs-queue-budget/context-alignment.patch	082721ef135401894d8b77afc7d633748fbf30d6	8810a5cca7e97d272a644157b1c4e5e0a02101cc	SHA-1 candidate a3157a5; see notices for upstream identities
+diagnostics/gs-worker/CMakeLists.txt	61364262a05aa0bef3cabe93dc2dbb4b2bf030c2	c22fa6c6cda3ca648279aa0d66da5c71a96c720b	SHA-1 candidate a3157a5; see notices for upstream identities
+diagnostics/gs-worker/boundaries.cpp	61364262a05aa0bef3cabe93dc2dbb4b2bf030c2	18a2ce618071aab88ea18654e5f0b17ef313c61c	SHA-1 candidate a3157a5; see notices for upstream identities
+diagnostics/gs-worker/context-alignment.patch	61364262a05aa0bef3cabe93dc2dbb4b2bf030c2	8810a5cca7e97d272a644157b1c4e5e0a02101cc	SHA-1 candidate a3157a5; see notices for upstream identities
+diagnostics/gs-worker/probe.cpp	61364262a05aa0bef3cabe93dc2dbb4b2bf030c2	d0b7971e2284ae21391f7f12edd6eb643425765e	SHA-1 candidate a3157a5; see notices for upstream identities
+diagnostics/guest-byte-pressure/context-alignment.patch	90a0963b96ca32c3d0c440a7a8ead2179eb1849c	8810a5cca7e97d272a644157b1c4e5e0a02101cc	SHA-1 candidate a3157a5; see notices for upstream identities
+diagnostics/guest-byte-pressure/fixture.cpp	90a0963b96ca32c3d0c440a7a8ead2179eb1849c	46376519304603e9eba8e54076c610d65474d6aa	SHA-1 candidate a3157a5; see notices for upstream identities
+diagnostics/guest-pacing/fixture.patch	79ae8664e0968e22be8faf4d1f7565d70a9f8dc6	cc8fdbe75798665c1d3b605ad6682b61730b52a2	SHA-1 candidate a3157a5; see notices for upstream identities
+diagnostics/runtime-memory/fixture.patch	0e911a3496ad6f433a3c399f956fcef240f6e543	a0383a85820f4f4874107795ae0cb65eeb1d1d5c	SHA-1 candidate a3157a5; see notices for upstream identities
+imports/REO-Vita-P0.7A/PS2Recomp-LICENSE	63bfec40955e6f57ab8dddaf2f309a451f436ccf	2536827362dafa8e563ae4d9276be74c8eead302	SHA-1 candidate a3157a5; see notices for upstream identities
+imports/REO-Vita-P0.7A/runtime-include/ThreadNaming.h	63bfec40955e6f57ab8dddaf2f309a451f436ccf	6dbebd2f29d8ce17ce21b41301204ae6f5cbfb7c	SHA-1 candidate a3157a5; see notices for upstream identities
+imports/REO-Vita-P0.7A/runtime-include/game_overrides.h	63bfec40955e6f57ab8dddaf2f309a451f436ccf	3ab99659cdd500da1e96a3e85c91321afdab6e9e	SHA-1 candidate a3157a5; see notices for upstream identities
+imports/REO-Vita-P0.7A/runtime-include/games_database.h	63bfec40955e6f57ab8dddaf2f309a451f436ccf	5119b479ce7e98de36cb34935632de0648014816	SHA-1 candidate a3157a5; see notices for upstream identities
+imports/REO-Vita-P0.7A/runtime-include/ps2_call_list.h	63bfec40955e6f57ab8dddaf2f309a451f436ccf	5a282dd97f59fd0df169a14a2cd2ef1ac5ffc700	SHA-1 candidate a3157a5; see notices for upstream identities
+imports/REO-Vita-P0.7A/runtime-include/ps2_debug_panel.h	63bfec40955e6f57ab8dddaf2f309a451f436ccf	5d162749fd8e8a3a5272d2959172b83b713198b2	SHA-1 candidate a3157a5; see notices for upstream identities
+imports/REO-Vita-P0.7A/runtime-include/ps2_fpu_convert.h	63bfec40955e6f57ab8dddaf2f309a451f436ccf	6d38783b674e80a827a8c19b84f5e2548feb3e3b	SHA-1 candidate a3157a5; see notices for upstream identities
+imports/REO-Vita-P0.7A/runtime-include/ps2_host_backend.h	63bfec40955e6f57ab8dddaf2f309a451f436ccf	d22940f0f4e722116ad9334d8b84eab060a0c560	SHA-1 candidate a3157a5; see notices for upstream identities
+imports/REO-Vita-P0.7A/runtime-include/ps2_log.h	63bfec40955e6f57ab8dddaf2f309a451f436ccf	6f6747c3d3b2327e7a97d094b77bf9e3a3f8d01e	SHA-1 candidate a3157a5; see notices for upstream identities
+imports/REO-Vita-P0.7A/runtime-include/ps2_plain_access_begin.hpp	63bfec40955e6f57ab8dddaf2f309a451f436ccf	df94f7a7b2202c5a517ba803790160ad56070c24	SHA-1 candidate a3157a5; see notices for upstream identities
+imports/REO-Vita-P0.7A/runtime-include/ps2_plain_access_end.hpp	63bfec40955e6f57ab8dddaf2f309a451f436ccf	8bdd563100a7c8537beec10b51ff39e79e366cf3	SHA-1 candidate a3157a5; see notices for upstream identities
+imports/REO-Vita-P0.7A/runtime-include/ps2_runtime.h	63bfec40955e6f57ab8dddaf2f309a451f436ccf	90ac03f41f61590bb6d2b13e5b55bea64718527b	SHA-1 candidate a3157a5; see notices for upstream identities
+imports/REO-Vita-P0.7A/runtime-include/ps2_runtime_calls.h	63bfec40955e6f57ab8dddaf2f309a451f436ccf	b5e0b30d1fc3345bf8ff521363db4143b9cf45e5	SHA-1 candidate a3157a5; see notices for upstream identities
+imports/REO-Vita-P0.7A/runtime-include/ps2_runtime_macros.h	63bfec40955e6f57ab8dddaf2f309a451f436ccf	6c34d065daa800846a990362c36f232abd208592	SHA-1 candidate a3157a5; see notices for upstream identities
+imports/REO-Vita-P0.7A/runtime-include/ps2_stubs.h	63bfec40955e6f57ab8dddaf2f309a451f436ccf	ce1ac97124a3a48d2cabdabf9478f03f836626d6	SHA-1 candidate a3157a5; see notices for upstream identities
+imports/REO-Vita-P0.7A/runtime-include/ps2_syscalls.h	63bfec40955e6f57ab8dddaf2f309a451f436ccf	9feb2dcb3cfc8b80a8e10576160504e660cffac5	SHA-1 candidate a3157a5; see notices for upstream identities
+imports/REO-Vita-P0.7A/runtime-include/register_functions.h	63bfec40955e6f57ab8dddaf2f309a451f436ccf	4da7f470c485b51b76a086e71185610f3dfffa09	SHA-1 candidate a3157a5; see notices for upstream identities
+imports/REO-Vita-P0.7A/runtime-include/runtime/ps2_audio.h	63bfec40955e6f57ab8dddaf2f309a451f436ccf	8c8b1d0107d3307198efbdee9681395b936157ba	SHA-1 candidate a3157a5; see notices for upstream identities
+imports/REO-Vita-P0.7A/runtime-include/runtime/ps2_gif_arbiter.h	63bfec40955e6f57ab8dddaf2f309a451f436ccf	61cc26ce27a077ad17f595f46ccbf1a6c8656751	SHA-1 candidate a3157a5; see notices for upstream identities
+imports/REO-Vita-P0.7A/runtime-include/runtime/ps2_gs_common.h	63bfec40955e6f57ab8dddaf2f309a451f436ccf	965520e12f0071320df22515bcc695f09ad69820	SHA-1 candidate a3157a5; see notices for upstream identities
+imports/REO-Vita-P0.7A/runtime-include/runtime/ps2_gs_gpu.h	63bfec40955e6f57ab8dddaf2f309a451f436ccf	cc03a5990f1c8ebfdf64a95450a7589e8e0665a9	SHA-1 candidate a3157a5; see notices for upstream identities
+imports/REO-Vita-P0.7A/runtime-include/runtime/ps2_gs_psmct16.h	63bfec40955e6f57ab8dddaf2f309a451f436ccf	7f72cb9a2afef9d136f1ed19ad0cdb071e7c22c9	SHA-1 candidate a3157a5; see notices for upstream identities
+imports/REO-Vita-P0.7A/runtime-include/runtime/ps2_gs_psmct32.h	63bfec40955e6f57ab8dddaf2f309a451f436ccf	5d46ede6b967ac0879ea143a5ba9bf8fa89a99a7	SHA-1 candidate a3157a5; see notices for upstream identities
+imports/REO-Vita-P0.7A/runtime-include/runtime/ps2_gs_psmt4.h	63bfec40955e6f57ab8dddaf2f309a451f436ccf	58122810e43def31c23443f0d9de8973cb39071e	SHA-1 candidate a3157a5; see notices for upstream identities
+imports/REO-Vita-P0.7A/runtime-include/runtime/ps2_gs_psmt8.h	63bfec40955e6f57ab8dddaf2f309a451f436ccf	9e3eb227da9a625890825c94b772e55af59acef0	SHA-1 candidate a3157a5; see notices for upstream identities
+imports/REO-Vita-P0.7A/runtime-include/runtime/ps2_gs_rasterizer.h	63bfec40955e6f57ab8dddaf2f309a451f436ccf	8401cafa1c8a68a28ca1f054245eb00afe03322a	SHA-1 candidate a3157a5; see notices for upstream identities
+imports/REO-Vita-P0.7A/runtime-include/runtime/ps2_iop.h	63bfec40955e6f57ab8dddaf2f309a451f436ccf	6dcb2976eadd162cb6978c1ca5555d87f6175482	SHA-1 candidate a3157a5; see notices for upstream identities
+imports/REO-Vita-P0.7A/runtime-include/runtime/ps2_iop_audio.h	63bfec40955e6f57ab8dddaf2f309a451f436ccf	3c3aa742d2c2df5ab5e13e276be60dae5dfdd2fe	SHA-1 candidate a3157a5; see notices for upstream identities
+imports/REO-Vita-P0.7A/runtime-include/runtime/ps2_memory.h	63bfec40955e6f57ab8dddaf2f309a451f436ccf	c0d8bf029c0353536f5e9d2863fa75ef764e457f	SHA-1 candidate a3157a5; see notices for upstream identities
+imports/REO-Vita-P0.7A/runtime-include/runtime/ps2_pad.h	63bfec40955e6f57ab8dddaf2f309a451f436ccf	09f5ce872e5fb030dc87beb86e2823a6cfdeb934	SHA-1 candidate a3157a5; see notices for upstream identities
+imports/REO-Vita-P0.7A/runtime-include/runtime/ps2_vu1.h	63bfec40955e6f57ab8dddaf2f309a451f436ccf	58373a5785ddbec86c14609b46b3d564599626e3	SHA-1 candidate a3157a5; see notices for upstream identities
+migration/SHA256SUMS	63bfec40955e6f57ab8dddaf2f309a451f436ccf	64d656942cec2c40e196853836ba600b7272533c	SHA-1 candidate a3157a5; see notices for upstream identities
+patches/sse2neon/README.md	63bfec40955e6f57ab8dddaf2f309a451f436ccf	824fdf5940692f981dc4903293d6521e9547260e	SHA-1 candidate a3157a5; see notices for upstream identities
+patches/sse2neon/v1.8.0-vita-allocator.patch	63bfec40955e6f57ab8dddaf2f309a451f436ccf	9b62822b9c8b4ce5e15bb8e19c92b0b795473ed9	SHA-1 candidate a3157a5; see notices for upstream identities
+upstream/README.md	63bfec40955e6f57ab8dddaf2f309a451f436ccf	37b30e68a5ca7eaa23795c70ff1217683dea4ebd	SHA-1 candidate a3157a5; see notices for upstream identities
+EVIDENCE-SUMMARIES.md			Sanitized summaries of seventeen SHA-1 evidence files; exact input digests in document
