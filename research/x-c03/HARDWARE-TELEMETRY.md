@@ -1,0 +1,11 @@
+# R02B — physical telemetry
+Status: observed physical log analysis; not controlled scheduler A/B. Date: 2026-12-09. Raw logs local-only; archive/member identities in manifest. Recomputed admission windows and sleep/contended/pacing deltas during checkpoint. Use first nonzero and last admittedSimulationSteps619d30 samples; subtract counters, divide by elapsed microseconds. For other cumulative counters use closest preceding record at each endpoint; not simultaneous snapshots.
+
+| Run | Admission window us (first,last) | Counter first,last | Admissions/s | Sleep site counts (G2,G4,other2) | Contended calls |
+|---|---|---|---:|---|---:|
+| XB02 00.17 Test18B | 433161751,588413523 | 2,51 | 0.315616 | 1438,797,49,21 | 12868 |
+| XC01 00.01 Test01A | 433035605,518200406 | 2,29 | 0.317032 | 765,397,26,13 | 7008 |
+| XC01 00.02 side | 323265405,468558758 | 1,66 | 0.447371 | 1610,941,66,27 | 12844 |
+
+Test18A GPU qualification is not gameplay. Separately uploaded XC01 00.01 side test is not archived Test01A; exclude from gameplay comparison. Sleep-site deltas from sleepRA, not aggregate SleepThread count. Other2 = 0x1B36D8 / 0x185B20; another site unchanged, overflow zero. G2/G4 ~96–97% of recorded sleep-site increments, NOT 96–97% of scheduler CPU cost or blocking. No detailed per-thread [hot] metrics in three retail comparison logs. 00.01 contended elapsed delta 237033622 us /7008 = 33.82 ms mean; 00.02 side 426533439 us /12844 = 33.21 ms. Timers overlap across threads and include dependency waits. Pacing deltas 43.207259s /155.251772s, 23.133604s /85.164801s, 54.335369s /145.293353s respectively. Not exclusive critical path. Admissions/sec not FPS; +41.1% observed side-run throughput difference cannot be attributed to code or clocks.
+Owner reports 00.02 CPU sprites and external plugin OC. Internal reports 333 MHz CPU, later 111 MHz GPU and unavailable frequency requests do not establish physical clocks. Treat effective clocks as unverified. Original 00.02 reference absent. Document external settings, reported clocks and independent verification, matched scene/workload, same renderer and affinity, same run windows, baseline repeat variability, real blocking vs queued wake counts, timing perturbation. Do not modify plugins or clock settings without owner approval.

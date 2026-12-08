@@ -1,0 +1,11 @@
+# ADR: X-C03 native and hybrid scheduling
+Status: proposed; 2026-12-09. Owner approval of research checkpoint only, not retail implementation. Research: [X-C03](../research/x-c03/README.md). Parent b0e3db1a5210b3939ef9d9cd9fa4963a68f906cd.
+
+## Options
+A keep native reference; B optimize native admission with same semantics; C selected contexts on one dedicated SceFiber carrier; D inline/migrating carriers; E all-guest coroutine executor. B lower change surface; C introduces context/ABI risk; D explicit host identity conflict; E broad rewrite. ICO and Celosia useful patterns, no measured isolated speedup transferable. Prefer A control, B independent optimization, C only after qualification; defer D/E. One guest scheduling authority across backends, no duplicated policy. Initial group 4 only as compatibility experiment; group 2 later contingent on callbacks and synchronization. No changes to renderer, generated game or clocks to isolate scheduler variable.
+
+## Mandatory invariants
+S01 one guest execution owner; S02 preserve strictly higher-priority preemption; S03 no unqualified equal-priority slicing; S04 early wake accounting; S05 independent sleep/suspension; S06 exact syscall return semantics; S07 release guest ownership before park; S08 no incompatible host lock held at switch; S09 preserve nested continuations; S10 context-local identity/TLS/instrumentation; S11 exception unwind within context; S12 preserve GPU-retained context lifetime; S13 independent IRQ/DMA/native worker progress; S14 cancel blocked contexts and clean restart.
+
+## Validation and rollback
+First R04 independent platform qualification; native reference stays immutable. Subsequent retail audit must establish callback closure, source/object provenance, thread priorities, external wait handling and stack budget. Select backend at startup, fail closed before conversion on unsupported ABI/eligibility; never silently migrate live context to native on failure. Compare same scene, clocks, affinity, renderer and workload. Record actual blocking vs token consumption, handoffs, retries, CPU time, wake latency, memory, admission rate and audio/game correctness. Reject changes that fail any correctness oracle or cannot preserve cancellation/ownership. No guaranteed speedup or acceptance threshold invented before repeat variability measured.

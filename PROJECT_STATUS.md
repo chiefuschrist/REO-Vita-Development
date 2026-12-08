@@ -53,3 +53,6 @@ The recovered software GS queue passed 10/10 on the Mac across 20 Release runs a
 Earlier Windows/WSL and Mac compilation stalls recorded in GitHub's initialization status were historical reports. Future diagnosis should use a current build transcript. Gameplay validation remains open.
 
 The snapshot carries evidence summaries. Raw stock logs and build transcripts are preserved in the local archive. No new physical tests were conducted for migration.
+
+## X-C03 research-only checkpoint · 2026-12-09
+See [X-C03 research](research/x-c03/README.md) for separate experimental observations and proposed R04 qualification. This does not change main production validation status or any runtime source. Experimental physical evidence is not proof of main retail validation. No implementation or hardware changes in this checkpoint.

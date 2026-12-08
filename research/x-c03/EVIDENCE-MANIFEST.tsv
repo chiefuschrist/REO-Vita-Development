@@ -1,0 +1,18 @@
+id	artifact	sha256	disposition	verification_and_scope
+E01	ICO-Scheduling-Research.zip	33ded19242a8df9e3e857eddf17c8fbd347cba044799c893f36ca18a9dba84fd	local-only	CRC pass; original static research and restricted artifacts
+E02	ICO-Vita.vpk	914c12cb2b7bea934ce3864266e7be97eee2805f4dedc489bbda47a636a3e504	local-only	Original binary digest
+E03	X-C03-R02-Census.zip	1954ea9ddc5a41688d577357321f2fe60d2a9aff321ea52348353df17420173e	local-only	CRC pass; source census
+E03a	ps2_runtime_vita.cpp	0a48954f5db318cbef83f76e5fd4d8b8996f89e10b27df445be669dd12be41eb	local-only	Collected source hash; X-B02 00.07 recipe
+E03b	Thread.cpp	07fcd7f5e1d267fdc224996cc95c38510786b06afabcc569db926ef246d239e2	local-only	Collected source hash; X-B02 00.07 recipe
+E03c	Sync.cpp	34b71796fcb47af5636de07a3951d2bcb8c7eb631340d4195ba1c0e7da41bed5	local-only	Collected source hash; X-B02 00.07 recipe
+E03d	Interrupt.cpp	484b6c890fd5bd97470315e05ed68a125b3804da02d4c6528b1f28fdf188328d	local-only	Collected source hash; X-B02 00.07 recipe
+E04	REO-checkpoint-hardware-evidence(1).zip	695814692712c831895edbb21588dc4a111de5a053f90aafe18700c17a221afc	local-only	CRC and three member fingerprints pass; upload suffix may differ on disk
+E04a	XB02-00.17-Test18A-qualification.txt	786aee55de59cf026ec130ea5f8e5909cd278d90ac78f3f8376537a5f3fa1f50	local-only	GPU qualification
+E04b	XB02-00.17-Test18B-retail.txt	c8f9fa8d9ede93c94219fb9bbd87c3fe2bb1bac66772ccc34c36937cb5308cd0	local-only	Retail log
+E04c	XC01-00.01-Test01A-retail.txt	69a3dca62ff61721969a7431a14567ca0c6e3dff63602112f07d7dc5fd71dd0d	local-only	Retail log
+E05	retail-xc01-00.01(1).txt	2fb9e5c1a3058f6c61d8a171935c9e433dc5fc214bdc2cdff09b20a645b9f85e	local-only	Separate side test
+E06	retail-xc01-00.02(1).txt	29ae9fe2ca8578f2ace6890899b20b1703716a6b99a17522dcef69a8b5a8e8c1	local-only	CPU sprites external OC side test; effective clocks unknown
+E07	X-C03-R02C-CRI-Evidence.zip	1e673c6d84393c874c7c5bcda4e28ea06aa7c72d37a6d08d1f93a8778ed8daa3	local-only	CRC pass; helpers and path census
+E08	X-C03-CRI-Existing-Research.zip	b94625c8f1fa5b5dab7f1b74ee83d739d115bd8e61d6e2931c106ecc0559c62d	local-only	CRC pass; historical File #1 notebooks
+E09	X-C03-File2-CRI-Functions.txt	98c0f14b6f27717dc9b3c076dced0c9b7f5ff7090eb4f047b6cd20fd78db7c57	local-only	Generated excerpts; not complete source
+E10	X-C03-CRI-Dependencies.zip	fe6e6c43d9f09f487039d968309763caa3143b73f89787b8ca3df4ca9da3d541	local-only	CRC pass; 18/18 source fingerprints match manifest

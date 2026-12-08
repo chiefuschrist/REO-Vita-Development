@@ -14,3 +14,6 @@ Canonical entry point for reusable research. Use [research/TEMPLATE.md](research
 The 00.17 host result is characterization of a bounded stall, not a fix. Several diagnostics are incomplete in GitHub and must be researched/tested in the preserved local workspace. Consult publication decisions before moving any evidence.
 
 Add new research records under research/ with a descriptive topic name, date, status, revision and a link here. Mark superseded records rather than silently deleting them.
+
+## Experimental research (isolated from production)
+- [X-C03 scheduler checkpoint](research/x-c03/README.md) — ICO/Celosia comparison, Outbreak CRI/runtime and physical telemetry. [Proposed ADR](decisions/X-C03-SCHEDULER.md); [next R04 task](tasks/X-C03-R04-QUALIFICATION.md). Source/physical evidence distinguished; no scheduler implementation or qualified fiber result yet.

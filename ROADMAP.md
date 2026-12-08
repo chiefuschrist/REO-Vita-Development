@@ -7,3 +7,6 @@
 5. Use locally verified executable and overlays for extracted-data boot and gameplay validation. Capture representative GS/VU workloads before choosing optimization or core placement.
 
 6. H3 should establish native GPU draw, completion and readback before H4 connects the ordered GS path. H5 requires an integrated runtime initialization record. H6 requires verified File #2 input, game execution and separately documented gameplay. Restore the P0.5 launcher validation path after extracted-data boot.
+
+## Parallel experimental scheduler research
+[X-C03](research/x-c03/README.md): R01/R02 static and telemetry findings checkpointed; [R03 ADR](decisions/X-C03-SCHEDULER.md) proposed; [R04](tasks/X-C03-R04-QUALIFICATION.md) read-only platform qualification research next. Independent probe and retail integration require later approval; main H3–H6 roadmap unchanged.
