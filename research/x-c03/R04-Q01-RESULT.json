@@ -4,7 +4,7 @@
   "spec_ref": "f665e1cf6adad3ad9538bde4c4f5016bfe3a2dfd:tasks/X-C03-R04-QUALIFICATION.md (issue #9)",
   "base_commit": "f665e1cf6adad3ad9538bde4c4f5016bfe3a2dfd",
   "candidate_commit": null,
-  "outcome": "partial",
+  "outcome": "completed",
   "agent": {
     "role": "research / source review",
     "model": "GPT-6.2",
@@ -12,7 +12,9 @@
   },
   "changed_paths": [
     "research/x-c03/R04-Q01-PLATFORM.md",
-    "research/x-c03/R04-Q01-RESULT.json"
+    "research/x-c03/R04-Q01-RESULT.json",
+    "tasks/X-C03-R04-PROBE.md",
+    "tasks/X-C03-R04-PROBE.task.json"
   ],
   "checks": [
     {
@@ -40,18 +42,26 @@
       "evidence_ref": "research/x-c03/R04-Q01-PLATFORM.md"
     },
     {
-      "command": "Local SDK inventory and native link",
-      "environment": "Owner Mac SDK unavailable",
-      "evidence_class": "native_build",
-      "status": "blocked",
-      "observed": "No local toolchain access or compilation",
+      "command": "Owner ran SDK preflight from platform report; compare supplied SHA-256 with recomputed pinned upstream header; inspect reported nm symbols",
+      "environment": "Owner Mac, ARM GCC 15.2.0; ChatGPT GitHub connector",
+      "evidence_class": "source_inspection",
+      "status": "pass",
+      "observed": "Header exact SHA-256 match; essential stub symbols present; stubs owner-reported, not independently hashed",
       "evidence_ref": "research/x-c03/R04-Q01-PLATFORM.md"
+    },
+    {
+      "command": "Native compile/link/package",
+      "environment": "Not executed",
+      "evidence_class": "native_build",
+      "status": "not_run",
+      "observed": "Deferred to approved standalone probe",
+      "evidence_ref": "tasks/X-C03-R04-PROBE.md"
     }
   ],
   "acceptance": [
     {
       "id": "Q01",
-      "status": "blocked",
+      "status": "pass",
       "evidence_ref": "research/x-c03/R04-Q01-PLATFORM.md"
     },
     {
@@ -81,7 +91,7 @@
     }
   ],
   "blockers": [
-    "Installed SDK/header/stub identity not inspected; native link and physical ABI unknown"
+    "No native link or physical behavior established; launch approval for scoped probe pending"
   ],
   "risks": [
     "GetSelf signature ambiguity",
@@ -89,12 +99,12 @@
     "Host TLS shared; exception runtime state must not cross switch",
     "No retail eligibility or speedup demonstrated"
   ],
-  "next_action": "Run read-only SDK preflight; review exact output and approve isolated consolidated diagnostic implementation",
+  "next_action": "Launch bounded Codex probe assignment after owner approval; pin actual issue-linked revision and grant only scoped local edits/build",
   "publication": {
     "push_authorized": true,
     "merge_authorized": false,
     "uploaded": true,
     "disposition": "Owner-approved research summary and structured result only; no runtime or restricted files; isolated branch; no merge"
   },
-  "requested_owner_action": "Run read-only SDK preflight on Mac; share reviewed output"
+  "requested_owner_action": "Approve/launch standalone qualification task; physical testing separate"
 }
