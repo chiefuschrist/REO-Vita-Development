@@ -1,0 +1,42 @@
+{
+ "base": "X-B02/upstream/reference/reo-1.0.21-rc1/reo-1.0.21-rc1/recomp/overrides/native_geometry/reo_vu_native_geometry.cpp",
+ "baseSHA256": "4e879e07c11dc72de3b79d51f18bf96b68996e835e40eaf922deb1724bd525d0",
+ "sha256": "729d03e8015385653c8a8bca65370e883bace5e69bc17d1fe386afc64dc9ae0b",
+ "edits": [
+  [
+   0,
+   0,
+   "#include \"model_bridge.h\"\n#include \"mesh_metrics.h\"\n#include <psp2/kernel/processmgr.h>\n"
+  ],
+  [
+   35,
+   35,
+   "    unsigned begin=uint16_t(invocation.state.vi[4])&1023;\n    struct Sample{uint64_t start=sceKernelGetProcessTimeWide();~Sample(){++xc::loops[1];xc::loopUs[1]+=sceKernelGetProcessTimeWide()-start;}} sample;\n"
+  ],
+  [
+   50,
+   51,
+   "        {++xc::declined[1];return {};}\n    if(xcNative() && result.vertices && result.vertices<=(1024-begin)/3 && xc::bridge.publish(invocation.data+begin*16,result.vertices))++xc::published[1];\n"
+  ],
+  [
+   68,
+   68,
+   "    unsigned begin=uint16_t(invocation.state.vi[4])&1023;\n    struct Sample{uint64_t start=sceKernelGetProcessTimeWide();~Sample(){++xc::loops[2];xc::loopUs[2]+=sceKernelGetProcessTimeWide()-start;}} sample;\n"
+  ],
+  [
+   83,
+   84,
+   "        {++xc::declined[2];return {};}\n    if(xcNative() && result.vertices && result.vertices<=(1024-begin)/3 && xc::bridge.publish(invocation.data+begin*16,result.vertices))++xc::published[2];\n"
+  ],
+  [
+   90,
+   90,
+   "    unsigned begin=uint16_t(invocation.state.vi[4])&1023;\n    struct Sample{uint64_t start=sceKernelGetProcessTimeWide();~Sample(){++xc::loops[0];xc::loopUs[0]+=sceKernelGetProcessTimeWide()-start;}} sample;\n"
+  ],
+  [
+   94,
+   95,
+   "        {++xc::declined[0];return {};}\n    if(xcNative() && result.vertices && result.vertices<=(1024-begin)/3 && xc::bridge.publish(invocation.data+begin*16,result.vertices))++xc::published[0];\n"
+  ]
+ ]
+}

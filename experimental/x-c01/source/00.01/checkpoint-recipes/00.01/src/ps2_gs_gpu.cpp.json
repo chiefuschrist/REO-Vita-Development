@@ -1,0 +1,17 @@
+{
+ "base": "X-B02/00.17/src/ps2_gs_gpu.cpp",
+ "baseSHA256": "39b88e46786649867b53e49c1c913d986c23aa6171dcef38b3757060ff687e56",
+ "sha256": "04c0c084300261f27fbda9741962296931800bd52d2bc32f2dfd7f87d6505014",
+ "edits": [
+  [
+   2,
+   2,
+   "#include \"model_bridge.h\"\n#include \"mesh_metrics.h\"\n"
+  ],
+  [
+   2797,
+   2797,
+   "        // At the ordered consumer boundary material/CLUT/PRIM are current.\n        // A rejected tag has consumed no vertex bytes and enters the existing decoder.\n        if(xcNative() && xbGpuFirst() && nloop && !publicationProbeEnabled()){\n            bool layout=xc::meshLayout(tagHi,nreg,flg);\n            bool triangle=m_prim.type==GS_PRIM_TRIANGLE || m_prim.type==GS_PRIM_TRISTRIP || m_prim.type==GS_PRIM_TRIFAN;\n            if(layout && triangle && m_vtxCount>=0 && m_vtxCount<3 && nloop<=(sizeBytes-offset)/48){\n                const bool xyzf=((tagHi>>8)&15)==4;\n                static xc::Prepared prepared[256]; // GS owner is the sole reader and writer of this scratch.\n                const bool handed=xbIsGsWorker() && xc::bridge.take(data+offset,nloop,prepared);\n                if(handed)++xc::matched;else ++xc::missed;\n                struct SourceScope{~SourceScope(){xcDrawSource=0;}} sourceScope;\n                xcDrawSource=handed?2:1;\n                unsigned emitted=0;\n                XbTimer timer(Raster);\n                for(unsigned i=0;i<nloop;++i,offset+=48){\n                    if(ps2GsWorkerStopRequested())return;\n                    auto& v=m_vtxQueue[m_vtxCount];\n                    bool draw=handed?prepared[i].apply(xyzf,m_curFog,m_curU,m_curV,v):xc::unpackVertex(data+offset,xyzf,m_curFog,m_curU,m_curV,v);\n                    m_curS=v.s;m_curT=v.t;m_curQ=v.q;m_curR=v.r;m_curG=v.g;m_curB=v.b;m_curA=v.a;\n                    ++m_vtxIndex;\n                    if(++m_vtxCount<3)continue;\n                    if(draw){\n                        ++emitted;\n                        extern bool xcAppendMeshTriangle(GS*,const GSContext&,const GSPrimReg&,const GSVertex*);\n                        if(emitted==1 || !xcAppendMeshTriangle(this,activeContext(),m_prim,m_vtxQueue))\n                            m_rasterizer.drawPrimitive(this);\n                    }\n                    if(m_prim.type==GS_PRIM_TRIANGLE)m_vtxCount=0;\n                    else{if(m_prim.type==GS_PRIM_TRISTRIP)m_vtxQueue[0]=m_vtxQueue[1];\n                         m_vtxQueue[1]=m_vtxQueue[2];m_vtxCount=2;}\n                }\n                g_gsPrimitivesDrawn.fetch_add(emitted,std::memory_order_relaxed);\n                ++xc::streams;xc::vertices+=nloop;xc::submitted+=emitted;continue;\n            }\n            ++xc::genericTags;if(!layout)++xc::layoutFallback;else ++xc::shapeFallback;\n        }\n"
+  ]
+ ]
+}

@@ -1,0 +1,1 @@
+PASS 210 expanded-index comparisons, flat/Gouraud, full-key rejection, immutable lifetime, 64-slot saturation and streaming fallback; 127 immutable hits.

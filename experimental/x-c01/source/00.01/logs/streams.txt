@@ -1,0 +1,1 @@
+PASS 144 ordered mesh streams against original packed-register and vertex-kick implementation; list/strip/fan, ADC, split queues, prepared and unmatched vertices.

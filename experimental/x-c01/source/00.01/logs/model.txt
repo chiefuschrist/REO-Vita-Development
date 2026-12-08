@@ -1,0 +1,2 @@
+accepted static/rigid/multi=12/12/12 poseHit=16 projectionHit=8
+PASS all VU state, 16 KiB RAM, exits and pair counts against original kernels; changed geometry/matrix and unrelated memory; vertex broker and strided attribute streams

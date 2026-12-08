@@ -1,0 +1,32 @@
+{
+ "base": "X-B02/00.17/src/ps2_gs_rasterizer.cpp",
+ "baseSHA256": "456920a2eb5bce93b5e02c5d3e7782938fd8ea7f33c9855f810102a58b1d920c",
+ "sha256": "54b574e98fb8734a9de6dced30f6823e4daeb65af42fe769735859be9fbeefa4",
+ "edits": [
+  [
+   0,
+   0,
+   "#include \"mesh_metrics.h\"\n"
+  ],
+  [
+   65,
+   65,
+   "    thread_local uint8_t meshOrigin[192]{};\n"
+  ],
+  [
+   1206,
+   1206,
+   "static bool xcCull(const GSContext& ctx,const GSVertex* v){\n        {\n            if(((ctx.test&(1u<<16)) && !((ctx.test>>17)&3)) ||\n               ((ctx.test&1) && !((ctx.test>>1)&7) && !((ctx.test>>12)&3))){++noRaster[0];return true;}\n            \n            const float ox=ctx.xyoffset.ofx>>4,oy=ctx.xyoffset.ofy>>4;\n            float ax=v[0].x-ox,ay=v[0].y-oy,bx=v[1].x-ox,by=v[1].y-oy,cx=v[2].x-ox,cy=v[2].y-oy;\n            if(std::abs((by-cy)*(ax-cx)+(cx-bx)*(ay-cy))<.001f){++noRaster[1];return true;}\n            if(std::ceil(std::max({ax,bx,cx}))<ctx.scissor.x0 || std::floor(std::min({ax,bx,cx}))>ctx.scissor.x1 ||\n               std::ceil(std::max({ay,by,cy}))<ctx.scissor.y0 || std::floor(std::min({ay,by,cy}))>ctx.scissor.y1){\n                ++noRaster[2];return true;\n            }\n        }\n    return false;\n}\nbool xcAppendMeshTriangle(GS* gs,const GSContext& ctx,const GSPrimReg& prim,const GSVertex* vertices){\n    auto& batch=t_triangleBatch;\n    // The first triangle establishes the render closure and all per-target\n    // bookkeeping. State barriers and capacity rollovers take the original path.\n    static const bool reduced=xbFlag(\"runtime-ceiling\");\n    if(reduced || batch.owner!=gs || batch.depth!=1 || !batch.count || batch.count>=batch.triangles.size())return false;\n    countClass(prim.type);extern void xbGeometryKick();xbGeometryKick();\n    if(xcCull(ctx,vertices))return true;\n    meshOrigin[batch.count]=xcDrawSource;\n    batch.states[batch.count]={ctx.alpha,ctx.fba,prim.iip,prim.abe};\n    std::copy_n(vertices,3,batch.triangles[batch.count++].begin());\n    ++xc::bulkTris;return true;\n}\n"
+  ],
+  [
+   1381,
+   1393,
+   "        if(xbGpuFirst() && xcCull(ctx,gs->m_vtxQueue))break;\n"
+  ],
+  [
+   1462,
+   1462,
+   "            meshOrigin[b.count]=xcDrawSource;\n"
+  ]
+ ]
+}

@@ -1,0 +1,4 @@
+REO-X-C01-00.01.vpk
+47253899 bytes
+SHA256 5399209e6d431934b2de0d213cbb66481b7530222c9006a793093b789f6e69a2
+CRC, SELF identity, SFO, ARM ELF, renderer/controller/boot symbols, eight shader payloads and historical 00.17 hash verified.

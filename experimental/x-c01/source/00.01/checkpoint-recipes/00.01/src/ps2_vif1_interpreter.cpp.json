@@ -1,0 +1,17 @@
+{
+ "base": "X-B02/00.07/src/ps2_vif1_interpreter.cpp",
+ "baseSHA256": "ccf19f1e3dbb712b1b8d558372414fd1be66080f8ecd3daaa3abd6d7b2e3ec35",
+ "sha256": "92ee3a9ff127320f2e8df14e9f8f308a1a9b790bc627a33f5f20fd4554b9a0c1",
+ "edits": [
+  [
+   0,
+   0,
+   "#include \"mesh_upload.h\"\n#include \"mesh_metrics.h\"\n"
+  ],
+  [
+   660,
+   660,
+   "                if(xcNative() && !maskEnable && !vif1_regs.mode && cl>=wl){\n                    static thread_local std::unique_ptr<xc::Attributes> cache(new(std::nothrow) xc::Attributes);\n                    bool hit=false;\n                    if(cache && cache->upload(m_vu1Data,srcBase,writeVectorCount,components,vl,zeroExtend,vuAddr,cl,wl,hit)){\n                        ++(hit?xc::uploadHit:xc::uploadMiss);pos+=totalBytes;continue;\n                    }\n                }\n"
+  ]
+ ]
+}

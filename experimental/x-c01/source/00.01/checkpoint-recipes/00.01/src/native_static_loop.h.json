@@ -1,0 +1,42 @@
+{
+ "base": "X-B02/upstream/reference/reo-1.0.21-rc1/reo-1.0.21-rc1/recomp/overrides/native_geometry/native_static_loop.h",
+ "baseSHA256": "83852b8920b48171bafac11b7647249e0ed06e932b6a89d4701c95fe570ceb02",
+ "sha256": "bfcbcea193727500720a31b9f39705783aaec642ece165772af3ba5d2b52546c",
+ "edits": [
+  [
+   1,
+   1,
+   "#include \"mesh_metrics.h\"\n#include <memory>\n#include <new>\n"
+  ],
+  [
+   119,
+   119,
+   "#include \"mesh_asset.h\"\n"
+  ],
+  [
+   147,
+   148,
+   "    bool hit=false;\n    MeshAsset* asset=xcNative()?findAsset(data,initialInput,count,hit):nullptr;\n    for (unsigned n = 0; !hit && n < count; ++n) {\n"
+  ],
+  [
+   153,
+   153,
+   "    if(asset)asset->count=count;\n"
+  ],
+  [
+   186,
+   186,
+   "    const unsigned alreadyProjected=asset?asset->projected:0;\n"
+  ],
+  [
+   200,
+   202,
+   "        __m128 screenLinear,nextScreen;\n        if(asset && done<asset->projected){\n            screenLinear=asset->linear[done];nextScreen=asset->screen[done];\n        }else{\n            screenLinear=affineLinear(screen0,screen1,screen2,nextPosition);\n            nextScreen=madd(screenLinear,screen3,1.0f);\n            if(asset){asset->linear[done]=screenLinear;asset->screen[done]=nextScreen;asset->projected=done+1;}\n        }\n"
+  ],
+  [
+   309,
+   309,
+   "    if(asset){unsigned reused=done<alreadyProjected?done:alreadyProjected;xc::projectionHit+=reused;xc::projectionMiss+=done-reused;}\n"
+  ]
+ ]
+}

@@ -1,0 +1,52 @@
+{
+ "base": "X-B02/upstream/reference/reo-1.0.21-rc1/reo-1.0.21-rc1/recomp/overrides/native_geometry/native_multibone_loop.h",
+ "baseSHA256": "c006462c2e460a139e469ef749dd02ffb57bcf50a8a164027e84b11964a66a97",
+ "sha256": "7ec4b8f412af9af6a34cc3f4d5479f344f96687a5d87bcfca0440f6defb3ff5d",
+ "edits": [
+  [
+   1,
+   1,
+   "#include \"mesh_transaction.h\"\n#include \"mesh_pose.h\"\n#include \"mesh_metrics.h\"\n"
+  ],
+  [
+   124,
+   124,
+   "    static thread_local std::unique_ptr<MeshPose<VU1State>[]> bank;\n    MeshPose<VU1State>* pose=nullptr;\n    if(xcNative() && !refusal){\n        if(!bank)bank.reset(new(std::nothrow) MeshPose<VU1State>[4]);\n        if(bank){\n            unsigned index=uint32_t(original.vi[5])*31+vertices+uint32_t(original.vi[4])/3;\n            pose=&bank[index&3];unsigned pairs=0;\n            if(pose->restore(original,originalData,remaining,target,pairs)){\n                pending=false;output={vertices,pairs};++xc::poseHit;xc::savedPairs+=pairs;return true;\n            }\n            ++xc::poseMiss;\n        }\n    }\n"
+  ],
+  [
+   126,
+   128,
+   "    MeshTransaction memory(originalData,xcNative());\n"
+  ],
+  [
+   165,
+   166,
+   "        return _mm_loadu_ps(reinterpret_cast<const float*>(memory.read(address(q))));\n"
+  ],
+  [
+   171,
+   173,
+   "            reinterpret_cast<float*>(memory.write(off)),\n            merge<M>(_mm_loadu_ps(reinterpret_cast<const float*>(memory.read(off))), value));\n"
+  ],
+  [
+   176,
+   177,
+   "        std::memcpy(&x, memory.read(address(q) + c * 4), 4);\n"
+  ],
+  [
+   181,
+   182,
+   "        std::memcpy(memory.write(address(q) + c * 4), &value, 4);\n"
+  ],
+  [
+   519,
+   519,
+   "    if(pose)pose->retain(original,s,originalData,memory.scratch(),memory.reads(),memory.writes(),target,pairs);\n"
+  ],
+  [
+   520,
+   521,
+   "    xc::writtenBytes+=memory.commit();\n"
+  ]
+ ]
+}

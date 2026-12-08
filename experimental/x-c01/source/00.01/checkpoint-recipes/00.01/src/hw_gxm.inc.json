@@ -1,0 +1,37 @@
+{
+ "base": "X-B02/00.17/src/hw_gxm.inc",
+ "baseSHA256": "be0c01b39cf70ccc0438979f791376c893f944c9d27231ead660a128059099f6",
+ "sha256": "25a801539eccf18059ba879a8b9929771e1c9e873c7c7784a6a5bacb901c6a9b",
+ "edits": [
+  [
+   121,
+   121,
+   "#include \"mesh_buffers.inc\"\n"
+  ],
+  [
+   177,
+   178,
+   "    const bool indexed=xcNative() && live && !probe;\n    static ModelBuffers buffers;\n    BufferSelection model=indexed?buffers.choose(d,zmask,vs,indices):BufferSelection{};\n    unsigned used=0;\n    for(unsigned i=0;!model.hit && i<d.count;++i)for(unsigned j=0;j<3;++j){\n"
+  ],
+  [
+   179,
+   180,
+   "        if(indexed && i){\n            int match=-1;\n            for(int k=0;k<3;++k){\n                const auto& prior=d.triangles[i-1][k];\n                const auto& shade=(d.states?d.states[i-1].iip:d.prim.iip)?prior:d.triangles[i-1][2];\n                if(!memcmp(&v,&prior,sizeof v) && color.r==shade.r && color.g==shade.g &&\n                   color.b==shade.b && color.a==shade.a){match=k;break;}\n            }\n            if(match>=0){indices[3*i+j]=indices[3*(i-1)+match];continue;}\n        }\n        auto& out=vs[used];out={};\n"
+  ],
+  [
+   187,
+   188,
+   "        indices[3*i+j]=used++;\n"
+  ],
+  [
+   189,
+   189,
+   "    if(indexed && !model.hit){xc::indexTotal+=3*d.count;xc::indexReuse+=3*d.count-used;}\n"
+  ],
+  [
+   294,
+   295,
+   "        if(rc>=0){rc=sceGxmDraw(context,SCE_GXM_PRIMITIVE_TRIANGLES,SCE_GXM_INDEX_FORMAT_U16,indices+3*first,(next-first)*3);if(rc>=0 && indexed)++xc::drawCalls;}\n"
+  ]
+ ]
+}

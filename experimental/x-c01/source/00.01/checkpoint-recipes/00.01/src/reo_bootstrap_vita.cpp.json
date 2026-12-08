@@ -1,0 +1,12 @@
+{
+ "base": "X-B02/00.17/src/reo_bootstrap_vita.cpp",
+ "baseSHA256": "bfe851099bb0b3cd6e6b1a93edb085f3862f4d71a052f9d1a85538b4f50f1b5e",
+ "sha256": "fb89670658b8f8377ec3c465639cbbbee8794a7e5131da5f07d4d5b1f2bca5a1",
+ "edits": [
+  [
+   989,
+   990,
+   "        setenv(\"REO_MC0_ROOT\", xbNoSaveBoot() ? \"app0:eboot.bin/mc-disabled\" : \"ux0:data/REOXNR001/saves-file2\", 1) != 0) {\n"
+  ]
+ ]
+}
