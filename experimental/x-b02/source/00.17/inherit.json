@@ -1,0 +1,66 @@
+{
+ "src/cpu_boundary.inc": [
+  "X-B02/00.16/src/cpu_boundary.inc",
+  "6f4d402a2ff122e6409c6d7acd506948255c0f4e0100fb2a41641f52b641ec2a"
+ ],
+ "src/geometry.h": [
+  "X-B02/00.16/src/geometry.h",
+  "d26358960b2cd1f17f2ebfcc0b0ccacdece8e9acdd77d86d269422f1e36b07fc"
+ ],
+ "src/geometry_packet.h": [
+  "X-B02/00.16/src/geometry_packet.h",
+  "98e23e673f4e9c841bef029782b73fee2b90db057172985a1966125a60076eda"
+ ],
+ "src/geometry_stats.inc": [
+  "X-B02/00.16/src/geometry_stats.inc",
+  "b9a7d63e6a4c1deab1e9d4a1ecc101b9cd28a6f59d10b006e9e751360d1f81e7"
+ ],
+ "src/heap_walks.h": [
+  "X-B02/00.16/src/heap_walks.h",
+  "e09e3f9a640910172d9dbd228c99f073b0c787208f3623d50cc4a277c570b830"
+ ],
+ "src/hw_pipeline.h": [
+  "X-B02/00.16/src/hw_pipeline.h",
+  "77a528a972cc4227568f377b7d4efe3af580c74b5c9acf836b308162cea0cde9"
+ ],
+ "src/hw_route.inc": [
+  "X-B02/00.16/src/hw_route.inc",
+  "267a3f1b79effd0ef7b836f0bcea4946da39d4310940e5549d2b4cf0a786fec9"
+ ],
+ "src/movie_boot.cpp": [
+  "X-B02/00.16/src/movie_boot.cpp",
+  "4290137096dd18006b147ab98ab95576bfd9fed59c4bbf5eac0a9823a6bc559b"
+ ],
+ "src/resident_plan.h": [
+  "X-B02/00.16/src/resident_plan.h",
+  "6e034bb41879d3578b6ab88f565bde9011d0688c09921dc9b410206b71f59c27"
+ ],
+ "src/resident_sprite.inc": [
+  "X-B02/00.16/src/resident_sprite.inc",
+  "740faf01b1cb0806973da71350dfcb02312d61b38dbc143fcfb06ee947b12d0d"
+ ],
+ "src/resource_spans.h": [
+  "X-B02/00.16/src/resource_spans.h",
+  "a35e4b6721ecb0901bc7216a2f2cb222c6599b061daf1be8c208a53b7ed632d8"
+ ],
+ "src/target_store.inc": [
+  "X-B02/00.16/src/target_store.inc",
+  "00423ea23bf7bf7f5d566ca2f2366732e50e1c5dcb917228a40fc1b957af8064"
+ ],
+ "src/triangle_batch.inc": [
+  "X-B02/00.16/src/triangle_batch.inc",
+  "80f5e648449c505d3efb53bb29528cbeca386f82a5a70f901da19547860f1b72"
+ ],
+ "src/triangle_lanes.inc": [
+  "X-B02/00.16/src/triangle_lanes.inc",
+  "50bac5b9dcabe49d7bdc2854c339fe56d947ea8f89aa2dc50f30f55a8970b44f"
+ ],
+ "src/triangle_texture.inc": [
+  "X-B02/00.16/src/triangle_texture.inc",
+  "e1ffa4311735e834a879b7269069f9fea5c1fecc074c2d8e18cce8c2f33a2c9c"
+ ],
+ "src/walks.h": [
+  "X-B02/00.16/src/walks.h",
+  "a797c5fab9ef1df1e89df9ab3c69acbb7cc43d63d28dc7dbaf1982cd34c27c0a"
+ ]
+}

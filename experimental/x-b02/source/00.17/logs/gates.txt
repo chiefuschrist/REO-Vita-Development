@@ -1,0 +1,1 @@
+PASS 146 retail ELF instructions, 8 branch taps, 32 overlay entry/resume bindings, generated body identical after removing observations.

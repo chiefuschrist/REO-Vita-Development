@@ -1,0 +1,4 @@
+REO-X-B02-00.17.vpk
+47243505 bytes
+SHA256 69ddcaae7edcb1e93e7e51942b65455aff7db6c5ebd522dde8467b66c9484d60
+Verified package CRCs, embedded SELF, version, title ID ARM ELF and symbols, eight byte-identical local GXP payloads, versioned log and 00.07 through 00.16 baseline hashes.

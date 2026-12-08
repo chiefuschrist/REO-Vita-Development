@@ -1,0 +1,67 @@
+{
+ "base": "00.16/src/ps2_gs_gpu.cpp",
+ "baseSHA256": "81c7041db0e6ae3bcdbe5a1a3bb17c335f34f6068e898266d0435f7f3961f671",
+ "sha256": "39b88e46786649867b53e49c1c913d986c23aa6171dcef38b3757060ff687e56",
+ "edits": [
+  [
+   106,
+   106,
+   "    std::atomic<uint64_t> blockedPace{},blockedQueue{},blockedCount{},blockedDrain{},idleWall{},debtWall{},maxQueued{};\n"
+  ],
+  [
+   647,
+   647,
+   "                const auto idleStart=sceKernelGetProcessTimeWide();bool idle=g_gsAsync.queue.empty();\n"
+  ],
+  [
+   648,
+   648,
+   "                if(idle)idleWall+=sceKernelGetProcessTimeWide()-idleStart;\n"
+  ],
+  [
+   845,
+   845,
+   "        bool space=residentWaitSpaceEnabled()?residentOrdinaryRoom(ownedItemBytes):g_gsAsync.queuedBytes+g_gsAsync.backendHeldBytes<kGsQueueMaxBytes;\n        bool paced=!dispatchExperiment && !(stateOnly && g_statePacketStream.canBypass()) && g_gsAsync.completed<paceTarget;\n        bool blocked=!space||paced;\n        auto blockedStart=blocked?sceKernelGetProcessTimeWide():0;\n        if(g_gsAsync.queuedBytes>maxQueued.load())maxQueued=g_gsAsync.queuedBytes;\n"
+  ],
+  [
+   864,
+   864,
+   "        if(blocked){++blockedCount;(!space?blockedQueue:blockedPace)+=sceKernelGetProcessTimeWide()-blockedStart;}\n"
+  ],
+  [
+   1008,
+   1008,
+   "        auto start=g_gsAsync.completed<target?sceKernelGetProcessTimeWide():0;\n"
+  ],
+  [
+   1009,
+   1009,
+   "        if(start)blockedDrain+=sceKernelGetProcessTimeWide()-start;\n"
+  ],
+  [
+   1021,
+   1021,
+   "        auto start=g_gsAsync.completed<target?sceKernelGetProcessTimeWide():0;\n"
+  ],
+  [
+   1022,
+   1022,
+   "        if(start)blockedDrain+=sceKernelGetProcessTimeWide()-start;\n"
+  ],
+  [
+   1586,
+   1586,
+   "    auto begin=sceKernelGetProcessTimeWide();\n"
+  ],
+  [
+   1590,
+   1590,
+   "    debtWall+=sceKernelGetProcessTimeWide()-begin;\n"
+  ],
+  [
+   4407,
+   4407,
+   "\nvoid xbQueueReport(){\n uint64_t queued,handed,done;bool busy;size_t bytes;\n {std::lock_guard<std::mutex> lock(g_gsAsync.m);queued=g_gsAsync.enqueued;handed=g_gsAsync.handed;done=g_gsAsync.completed;busy=g_gsAsync.busy;bytes=g_gsAsync.queuedBytes;}\n char line[280];snprintf(line,sizeof line,\"XB17 FIFO submitted/handed/completed=%llu/%llu/%llu busy=%d queuedBytes=%u\",queued,handed,done,busy,unsigned(bytes));reoRetailMark(line);\n snprintf(line,sizeof line,\"XB17 GS producerBlocked=%llu spaceUs=%llu paceUs=%llu deferredDebtUs=%llu drainUs=%llu workerIdleUs=%llu maxQueueBytes=%llu\",blockedCount.load(),blockedQueue.load(),blockedPace.load(),debtWall.load(),blockedDrain.load(),idleWall.load(),maxQueued.load());reoRetailMark(line);\n}\n"
+  ]
+ ]
+}

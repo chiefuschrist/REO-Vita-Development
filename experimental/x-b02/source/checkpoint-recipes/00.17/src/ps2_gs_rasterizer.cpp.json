@@ -1,0 +1,102 @@
+{
+ "base": "00.16/src/ps2_gs_rasterizer.cpp",
+ "baseSHA256": "ca5838059277bd2009b46ad82c56a9592e2ce0003104142c672911c89fc855ac",
+ "sha256": "456920a2eb5bce93b5e02c5d3e7782938fd8ea7f33c9855f810102a58b1d920c",
+ "edits": [
+  [
+   0,
+   0,
+   "#include \"session.h\"\n"
+  ],
+  [
+   36,
+   36,
+   "std::atomic<uint64_t> xbTargetBands{},xbHelperWorkUs{},xbHelperJobs{},xbSuppressed{};\n"
+  ],
+  [
+   443,
+   444,
+   "        void run(int y0, int y1, const std::function<void(int, int)> &fn,bool completeOnStop=false)\n"
+  ],
+  [
+   454,
+   454,
+   "                m_completeOnStop=completeOnStop;\n"
+  ],
+  [
+   508,
+   509,
+   "                if (!m_completeOnStop && ps2GsWorkerStopRequested()) return;\n"
+  ],
+  [
+   518,
+   518,
+   "            #ifdef PLATFORM_VITA\n            ::xbCpuRole(4);\n            #endif\n"
+  ],
+  [
+   527,
+   527,
+   "                auto start=sceKernelGetProcessTimeWide();\n"
+  ],
+  [
+   528,
+   528,
+   "                ::xbHelperWorkUs+=sceKernelGetProcessTimeWide()-start;++::xbHelperJobs;\n"
+  ],
+  [
+   541,
+   542,
+   "        bool m_stop = false,m_completeOnStop=false;\n"
+  ],
+  [
+   545,
+   545,
+   "\nvoid xbRunTargetRows(int height,const std::function<void(int,int)>& fn){\n    static const bool serial=xbFlag(\"serial-targets\");\n    if(serial){fn(0,height-1);return;}\n    ++xbTargetBands;RowPool::get().run(0,height-1,fn,true);\n}\n"
+  ],
+  [
+   1365,
+   1365,
+   "        static const bool ceiling=xbFlag(\"runtime-ceiling\");\n        if(ceiling && xbScenarioActive()){++xbSuppressed;break;}\n"
+  ],
+  [
+   2321,
+   2323,
+   "            // Cache coordinates only. Every source byte still comes from current VRAM.\n            struct Columns{int width=0,start=0,span=0,extent=0;uint64_t clamp=0;float left=0,right=0;bool fst=false,linear=false;};\n            thread_local Columns prior;\n            Columns key{width,drawX0-unclippedX0,spanX,texW,ctx.clamp,u0f,u1f,fst,linear};\n            bool same=prior.width==key.width && prior.start==key.start && prior.span==key.span &&\n                prior.extent==key.extent && prior.clamp==key.clamp && prior.left==key.left &&\n                prior.right==key.right && prior.fst==fst && prior.linear==linear;\n            prior=key;xSamples.resize(width);\n            for(int i=0;!same && i<width;++i){\n"
+  ],
+  [
+   2338,
+   2338,
+   "            // Palette locations survive glyph and palette changes. Contents are read live,\n            // including for a framebuffer alias. Keep the TEXA conversion per sample.\n            struct PaletteMap{uint32_t base=~0u,params[6]{};unsigned off[256]{};};\n            thread_local PaletteMap locations;\n            const bool cachedLocation=reuse && indexed && !palette && (tex.cpsm<=2 || tex.cpsm==GS_PSM_CT16S);\n            if(cachedLocation){\n                uint32_t key[]={unsigned(tex.cpsm),unsigned(tex.csm),unsigned(tex.csa),unsigned(tex.psm),\n                      unsigned(gs->m_texclut.cbw)|(unsigned(gs->m_texclut.cou)<<8),unsigned(gs->m_texclut.cov)};\n                if(locations.base!=tex.cbp || memcmp(key,locations.params,sizeof key)){\n                    locations.base=tex.cbp;memcpy(locations.params,key,sizeof key);\n                    for(unsigned i=0;i<(tex.psm==GS_PSM_T4?16u:256u);++i){\n                        auto k=resolveClutIndex(i,tex.csm,tex.csa,tex.psm);\n                        auto x=gs->m_texclut.cou+(k&15),y=gs->m_texclut.cov+(k>>4),pitch=std::max(1u,unsigned(gs->m_texclut.cbw));\n                        locations.off[i]=xbIs16(tex.cpsm)?addrPSMCT16Family(tex.cbp,pitch,tex.cpsm,x,y):GSPSMCT32::addrPSMCT32(tex.cbp,pitch,x,y);\n                    }\n                }\n            }\n            const unsigned* paletteOffsets=cachedLocation?locations.off:nullptr;\n            auto indexedColor=[&](unsigned index){\n                if(palette)return palette[index];\n                if(!paletteOffsets)return lookupCLUT(gs,uint8_t(index),tex.cbp,tex.cpsm,tex.csm,tex.csa,tex.psm);\n                unsigned off=paletteOffsets[index],n=xbIs16(tex.cpsm)?2:4;uint32_t raw=0;\n                if(uint64_t(off)+n>gs->m_vramSize)return 0xffff00ffu;\n                memcpy(&raw,gs->m_vram+off,n);\n                return applyTexa(gs->m_texa,tex.cpsm,n==2?decodePSMCT16(raw):raw);\n            };\n"
+  ],
+  [
+   2353,
+   2356,
+   "                    return indexedColor(idx);\n"
+  ],
+  [
+   2366,
+   2369,
+   "                    return indexedColor(idx);\n"
+  ],
+  [
+   2375,
+   2375,
+   "            struct Shade{uint32_t key=0;bool valid=false;unsigned alpha=0;SolidOutput out{};};\n            Shade colors[16]{};\n"
+  ],
+  [
+   2395,
+   2395,
+   "                    auto& shade=colors[((t*2654435761u)>>28)];\n                    if(reuse && shade.valid && shade.key==t){ops.store(loc,shade.out,shade.alpha);++hits;continue;}\n"
+  ],
+  [
+   2399,
+   2400,
+   "                    if(reuse){shade={t,true,c.a,out};lastValue=t;lastOutput=out;lastAlpha=c.a;haveValue=true;++misses;}\n"
+  ],
+  [
+   2870,
+   2870,
+   "    char bands[180];snprintf(bands,sizeof bands,\"XB17 targetBandJobs=%llu helperJobs=%llu helperActiveWallUs=%llu diagnosticSuppressedTriangles=%llu\",xbTargetBands.load(),xbHelperJobs.load(),xbHelperWorkUs.load(),xbSuppressed.load());reoRetailMark(bands);\n"
+  ]
+ ]
+}

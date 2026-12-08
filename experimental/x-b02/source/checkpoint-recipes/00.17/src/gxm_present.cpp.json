@@ -1,0 +1,17 @@
+{
+ "base": "00.16/src/gxm_present.cpp",
+ "baseSHA256": "9b608a908512c6ac0e80d45c0a091cb5d5d191d7ff53ff9d6a94299d4f054421",
+ "sha256": "5039c5a1ccdd6498578fd40d39028ef542b6211e1f883369fc62ef5e91aa7dd0",
+ "edits": [
+  [
+   219,
+   219,
+   "    snprintf(counts,sizeof counts,\"XB17 target switches to0/112/337/other=%llu/%llu/%llu/%llu differentColorSameZ=%llu sameColor=%llu\",switchTo[0].load(),switchTo[1].load(),switchTo[2].load(),switchTo[3].load(),sharedZSwitches.load(),stateOnlySwitches.load());reoRetailMark(counts);\n    snprintf(counts,sizeof counts,\"XB17 fullPageSeeds=%llu depthPageHits/misses=%llu/%llu matchingTextureRevisions/checks=%llu/%llu\",pageImports.load(),depthHits.load(),depthMisses.load(),sameContent.load(),contentChecks.load());reoRetailMark(counts);\n"
+  ],
+  [
+   527,
+   528,
+   "    e.checkedWidth=0;e.revision=snap.revision;e.age=++imageClock;snap.pixels=pixels;view=snap;\n"
+  ]
+ ]
+}

@@ -1,0 +1,22 @@
+{
+ "base": "00.16/src/hw_gxm.inc",
+ "baseSHA256": "4189f685e0062fd7188076e2fbce1420cb1fe0a57e09019f7f94743cb38e05c7",
+ "sha256": "be0c01b39cf70ccc0438979f791376c893f944c9d27231ead660a128059099f6",
+ "edits": [
+  [
+   109,
+   109,
+   "#include \"seed_pages.h\"\nstd::atomic<uint64_t> pageImports{},depthHits{},depthMisses{};\nXbSeedCache& depthPageCache(){\n    static XbSeedCache cache;\n    static const bool ready=[]{\n        auto id=sceKernelAllocMemBlock(\"XB17 seed pages\",SCE_KERNEL_MEMBLOCK_TYPE_USER_CDRAM_RW,sizeof(XbDepthPage)*128,nullptr);\n        if(id<0)return false;\n        void* ptr=nullptr;\n        if(sceKernelGetMemBlockBase(id,&ptr)<0){sceKernelFreeMemBlock(id);return false;}\n        cache.data=static_cast<XbDepthPage*>(ptr);return true;\n    }();(void)ready;return cache;\n}\n"
+  ],
+  [
+   126,
+   129,
+   "    std::array<unsigned,512> rowImport{};\n    bool fresh=opening && !(live && live->continuation);\n    XbSeedCounts pages{};\n    bool bulk=fresh && live && xbGpuFirst() && xbSeedPages(d,tiles,needColor,useZ,seed,pitch,depths,marks,xbWidth,depthPageCache(),pages);\n    if(bulk){++pageImports;depthHits+=pages.hits;depthMisses+=pages.misses;}\n    if(fresh && !bulk)tiles.bands(d,true,[&](int y,int a,int b){\n        rowImport[y]+=b-a;memset(marks+y*xbWidth+a,0,b-a);\n        // CT32 has four contiguous word pairs in each aligned eight-pixel row.\n        // Compute the swizzled page/block address once per group for both attachments.\n        if(!color16 && zmask!=65535 && !((d.x+a)&7)){\n            for(;a+8<=b;a+=8){\n                const unsigned local=GSPSMCT32::addrPSMCT32(0,c.frame.fbw,d.x+a,d.y+y);\n                for(unsigned pair=0;pair<4;++pair){\n                    auto off=local+pair*16;\n                    if(needColor)memcpy(seed+y*pitch+a+pair*2,d.ram+c.frame.fbp*8192+off,8);\n                    uint32_t words[2]{};\n                    if(useZ)memcpy(words,d.ram+(c.zbuf&511)*8192+(off^0x1800),8);\n                    words[0]=hwDepthWithCoverage(words[0]&zmask);words[1]=hwDepthWithCoverage(words[1]&zmask);\n                    memcpy(depths+y*xbWidth+a+pair*2,words,8);\n                }\n            }\n        }\n"
+  ],
+  [
+   139,
+   139,
+   "    unsigned imported=bulk?d.w*d.h:0;for(int y=0;y<d.h;++y)imported+=rowImport[y];\n"
+  ]
+ ]
+}
