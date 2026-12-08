@@ -1,0 +1,743 @@
+{
+ "00.04/src/ps2_runtime_vita.cpp": {
+  "base": "build/retail-runtime-p08b-source/ps2_runtime_vita.cpp",
+  "baseSha256": "2b4968d0c563c325114a0cf36b312ea06061ade4cbf099222ae620c22bc173df",
+  "sha256": "66fd0cd7638e47472648e921c42b83d72a10cf5cf859c0f809b1226f1fb83d57",
+  "edits": [
+   [
+    3459,
+    3459,
+    [
+     "    reoRetailMark(\"THREAD game create begin\");\n"
+    ]
+   ],
+   [
+    3483,
+    3483,
+    [
+     "    reoRetailMark(\"THREAD game create returned\");\n"
+    ]
+   ]
+  ]
+ },
+ "00.05/src/RPC.cpp": {
+  "base": "upstream/reference/RE-Outbreak-v1.0.21-rc1-Dependency-Sources/PS2Recomp/ps2xRuntime/src/lib/Kernel/Syscalls/RPC.cpp",
+  "baseSha256": "164ea0bd397dfd13e1eb6985a27d73ea4c36292335506c21943359dc6b7e9263",
+  "sha256": "c07064ed63a1f74022b0de2e7a9d7cc1df0b2bab8b450fe66e8e7d939818ae49",
+  "edits": [
+   [
+    0,
+    0,
+    [
+     "#include \"boot_event.h\"\n"
+    ]
+   ],
+   [
+    2297,
+    2297,
+    [
+     "        BOOT_EVENT(32,\"SIF sid=%08x fn=%x ra=%08x\",unsigned(sid),unsigned(rpcNum),unsigned(getRegU32(ctx,31)));\n"
+    ]
+   ],
+   [
+    2328,
+    2328,
+    [
+     "        if (sid==0x90000200u) { BOOT_EVENT(24,\"DTX fn=%x layoutMatch=%d handledBeforeHLE=%d\",unsigned(rpcNum),int(isDtxSid),int(handled)); }\n"
+    ]
+   ],
+   [
+    2383,
+    2384,
+    [
+     "                bool wroteHandle=writeRpcU32(recvBuf, remoteHandle);\n",
+     "                BOOT_EVENT(8,\"DTX create id=%x handle=%08x recv=%08x wrote=%d\",unsigned(dtxId),unsigned(remoteHandle),unsigned(recvBuf),int(wroteHandle));\n"
+    ]
+   ]
+  ]
+ },
+ "00.05/src/Sync.cpp": {
+  "base": "upstream/reference/RE-Outbreak-v1.0.21-rc1-Dependency-Sources/PS2Recomp/ps2xRuntime/src/lib/Kernel/Syscalls/Sync.cpp",
+  "baseSha256": "e6f9f90eb6975c46b9c750c0fedb93569de22d57955581f77fe9322632075b20",
+  "sha256": "61410021830b7708003dd3fcc3322af75e247ce959209da568d7773fcd37507b",
+  "edits": [
+   [
+    0,
+    0,
+    [
+     "#include \"boot_event.h\"\n"
+    ]
+   ],
+   [
+    293,
+    293,
+    [
+     "            BOOT_EVENT(16,\"WaitSema block tid=%d sem=%d pc=%08x ra=%08x\",int(g_currentThreadId),sid,unsigned(ctx->pc),unsigned(getRegU32(ctx,31)));\n"
+    ]
+   ],
+   [
+    353,
+    353,
+    [
+     "        BOOT_EVENT(16,\"WaitSema return tid=%d sem=%d ret=%d ra=%08x\",int(g_currentThreadId),sid,ret,unsigned(getRegU32(ctx,31)));\n"
+    ]
+   ]
+  ]
+ },
+ "00.05/src/cdvd.cpp": {
+  "base": "00.03/src/cdvd.cpp",
+  "baseSha256": "cfc2477c45b2e66340f41c65c33e341e629008dcfe2600024ec27f5ece561609",
+  "sha256": "6ceb9c8f4689b881415d55140b4a2d13e51ebe45aa867c909269184d9bbf71be",
+  "edits": [
+   [
+    0,
+    0,
+    [
+     "#include \"boot_event.h\"\n"
+    ]
+   ],
+   [
+    56,
+    57,
+    [
+     "    // Standalone Vita boots from the extracted tree. Use upstream's sector mapping.\n",
+     "    if ((!gamePak && !std::getenv(\"REO_ISO\")) || (gamePak && strcmp(gamePak, \"1\") == 0)) {\n"
+    ]
+   ],
+   [
+    70,
+    71,
+    [
+     "        m_gamePak = true; BOOT_EVENT(2,\"CD sector map ready files=%u\",unsigned(m_pakFiles.size()));\n"
+    ]
+   ],
+   [
+    253,
+    254,
+    [
+     "            if (!input) { BOOT_EVENT(4,\"CD open failed lba=%x count=%u\",unsigned(lba),unsigned(count)); return false; }\n"
+    ]
+   ],
+   [
+    259,
+    260,
+    [
+     "            bool ok = input.gcount() == static_cast<std::streamsize>(bytes);\n",
+     "            BOOT_EVENT(24,\"CD read lba=%x count=%u bytes=%u ok=%d\",unsigned(lba),unsigned(count),unsigned(input.gcount()),int(ok));\n",
+     "            return ok;\n"
+    ]
+   ],
+   [
+    261,
+    262,
+    [
+     "        BOOT_EVENT(8,\"CD unmapped read lba=%x count=%u\",unsigned(lba),unsigned(count)); return false;\n"
+    ]
+   ],
+   [
+    294,
+    295,
+    [
+     "            lba = file.lba; size = static_cast<uint32_t>(file.bytes);\n",
+     "            BOOT_EVENT(20,\"CD search %.90s lba=%x size=%u\",ps2_path.c_str(),unsigned(lba),unsigned(size)); return true;\n"
+    ]
+   ],
+   [
+    296,
+    297,
+    [
+     "        BOOT_EVENT(8,\"CD missing %.100s\",ps2_path.c_str()); return false;\n"
+    ]
+   ]
+  ]
+ },
+ "00.05/src/ps2_runtime_vita.cpp": {
+  "base": "00.04/src/ps2_runtime_vita.cpp",
+  "baseSha256": "66fd0cd7638e47472648e921c42b83d72a10cf5cf859c0f809b1226f1fb83d57",
+  "sha256": "88e6d9ebcab8d58dad0433b563710961f078c3f693bec32daa6fe71084a3718f",
+  "edits": [
+   [
+    0,
+    0,
+    [
+     "#include \"boot_event.h\"\n"
+    ]
+   ],
+   [
+    1825,
+    1825,
+    [
+     "static thread_local bool xbGameWorker=false;\n",
+     "static std::atomic<unsigned> xbSampleRequest{1}, xbSampleAck{0}, xbLoopPc{0};\n",
+     "static std::atomic<uint32_t> xbLastLookup{0}, xbLastSysPc{0}, xbLastSysNum{0};\n"
+    ]
+   ],
+   [
+    1827,
+    1827,
+    [
+     "    if(xbGameWorker) xbLastLookup.store(address,std::memory_order_relaxed);\n",
+     "    // File #2 addresses from the recovered movie observer's InitializeAliases.\n",
+     "    if(address==0x1C4758u || address==0x1C47ACu || address==0x1C47B8u) {\n",
+     "        BOOT_EVENT(6,\"movie init lookup=%08x\",unsigned(address));\n",
+     "    }\n",
+     "    if(address==0x128210u || address==0x128258u) { BOOT_EVENT(4,\"movie picture entry lookup=%08x\",unsigned(address)); }\n"
+    ]
+   ],
+   [
+    2052,
+    2052,
+    [
+     "    if(xbGameWorker) { xbLastSysPc.store(ctx->pc,std::memory_order_relaxed); xbLastSysNum.store(raSpGuard.num,std::memory_order_relaxed); }\n"
+    ]
+   ],
+   [
+    2768,
+    2768,
+    [
+     "    // Sample on the game worker at an existing generated back-edge.\n",
+     "    if (xbGameWorker) {\n",
+     "        static thread_local unsigned lastRequest=0;\n",
+     "        unsigned request=xbSampleRequest.load(std::memory_order_relaxed);\n",
+     "        if (request!=lastRequest) {\n",
+     "            xbLoopPc.store(m_cpuContext.pc,std::memory_order_relaxed);\n",
+     "            xbSampleAck.store(request,std::memory_order_release);\n",
+     "            lastRequest=request;\n",
+     "        }\n",
+     "    }\n"
+    ]
+   ],
+   [
+    3462,
+    3462,
+    [
+     "        xbGameWorker=true;\n"
+    ]
+   ],
+   [
+    3718,
+    3721,
+    [
+     "                uint32_t pc=m_debugPc.load(); char line[240];\n",
+     "                auto ack=xbSampleAck.load(std::memory_order_acquire);\n",
+     "                snprintf(line,sizeof(line),\"heartbeat loopSample=%u loopPc=%08x dispatch=%08x gameLookup=%08x lastSysPc=%08x sys=%x vblank=%llu dmaRaised[vif1,gif,ipuFrom,ipuTo]=%u,%u,%u,%u\",ack,unsigned(xbLoopPc.load()),unsigned(pc),unsigned(xbLastLookup.load()),unsigned(xbLastSysPc.load()),unsigned(xbLastSysNum.load()),(unsigned long long)ps2GsVblankSeq(),unsigned(ps2_syscalls::g_dbgDmacRaised[1].load()),unsigned(ps2_syscalls::g_dbgDmacRaised[2].load()),unsigned(ps2_syscalls::g_dbgDmacRaised[3].load()),unsigned(ps2_syscalls::g_dbgDmacRaised[4].load()));\n",
+     "                static unsigned samples=0; if(samples<120){++samples; reoRetailMark(line); xbSampleRequest.fetch_add(1,std::memory_order_relaxed);} previous=now; previousPc=pc;\n"
+    ]
+   ]
+  ]
+ },
+ "00.06/src/reo_override_vita.cpp": {
+  "base": "build/retail-runtime-p08b-source/reo_override_vita.cpp",
+  "baseSha256": "60774ebc875d92f4f24db1f0269c613c2516f15b7d45ae3efca44a16b7d9b25f",
+  "sha256": "be60f691a047c49b0232ba9a0d888e8426894327dfce875bcef97ded5dd59459",
+  "edits": [
+   [
+    2064,
+    2064,
+    [
+     "extern void xbBindTextureHotpaths(PS2Runtime&);\n"
+    ]
+   ],
+   [
+    2088,
+    2088,
+    [
+     "    xbBindTextureHotpaths(runtime);\n"
+    ]
+   ]
+  ]
+ },
+ "00.07/src/AlarmRuntime.h": {
+  "base": "upstream/reference/RE-Outbreak-v1.0.21-rc1-Dependency-Sources/PS2Recomp/ps2xRuntime/src/lib/Kernel/Syscalls/Helpers/Runtime.h",
+  "baseSha256": "295695b54a30ed43b3f484df492277a6d66ceefa8b024dfb4bef801c678b3ff6",
+  "sha256": "05e9f0f1c826d33a430adf3c7e3b179361fe46c3938457aed288a104785d0976",
+  "edits": [
+   [
+    223,
+    224,
+    [
+     "                        {XbTimer cb(Callback);\n",
+     "                        auto late=std::chrono::duration_cast<std::chrono::microseconds>(std::chrono::steady_clock::now()-readyAlarm->dueAt).count();\n",
+     "                        xbAdd(Late,late>0?late:0);func(readyAlarm->rdram,&callbackCtx,readyAlarm->runtime);}\n"
+    ]
+   ]
+  ]
+ },
+ "00.07/src/Common.h": {
+  "base": "upstream/reference/RE-Outbreak-v1.0.21-rc1-Dependency-Sources/PS2Recomp/ps2xRuntime/src/lib/Kernel/Syscalls/Common.h",
+  "baseSha256": "45247a3be64e3c3116dbb33741964cbc5ce757c69a6bec2be421cadac29c58f4",
+  "sha256": "e21d1fa4774b510feb71c45a44386e2899783057859eb22bbe8f9c30c28891a0",
+  "edits": [
+   [
+    36,
+    37,
+    [
+     "#include \"AlarmRuntime.h\"\n"
+    ]
+   ]
+  ]
+ },
+ "00.07/src/Interrupt.cpp": {
+  "base": "upstream/reference/RE-Outbreak-v1.0.21-rc1-Dependency-Sources/PS2Recomp/ps2xRuntime/src/lib/Kernel/Syscalls/Interrupt.cpp",
+  "baseSha256": "26ade9407eb6072b118261dbc7f37db617826b102648f56c736842c716c7957a",
+  "sha256": "484b6c890fd5bd97470315e05ed68a125b3804da02d4c6528b1f28fdf188328d",
+  "edits": [
+   [
+    0,
+    0,
+    [
+     "#include \"perf.h\"\n"
+    ]
+   ],
+   [
+    312,
+    312,
+    [
+     "                XbTimer vb(Vblank,cause==kIntcVblankStart); if(t_isIrqWorker)xbCpuRole(3);\n"
+    ]
+   ],
+   [
+    538,
+    538,
+    [
+     "        XbTimer nested(Nested);\n"
+    ]
+   ]
+  ]
+ },
+ "00.07/src/Sync.cpp": {
+  "base": "00.05/src/Sync.cpp",
+  "baseSha256": "61410021830b7708003dd3fcc3322af75e247ce959209da568d7773fcd37507b",
+  "sha256": "34b71796fcb47af5636de07a3951d2bcb8c7eb631340d4195ba1c0e7da41bed5",
+  "edits": [
+   [
+    0,
+    0,
+    [
+     "#include \"perf.h\"\n"
+    ]
+   ],
+   [
+    828,
+    828,
+    [
+     "        XbTimer t(Alarm);\n"
+    ]
+   ]
+  ]
+ },
+ "00.07/src/Thread.cpp": {
+  "base": "upstream/reference/RE-Outbreak-v1.0.21-rc1-Dependency-Sources/PS2Recomp/ps2xRuntime/src/lib/Kernel/Syscalls/Thread.cpp",
+  "baseSha256": "29d5b920a4f75687aefaacec9b6ae1f02ef9a5e33b30cb3ce0c1dc4b0936e958",
+  "sha256": "07fcd7f5e1d267fdc224996cc95c38510786b06afabcc569db926ef246d239e2",
+  "edits": [
+   [
+    0,
+    0,
+    [
+     "#include \"perf.h\"\n"
+    ]
+   ],
+   [
+    887,
+    887,
+    [
+     "        XbTimer t(Sleep); xbSleepRa(getRegU32(ctx,31));\n"
+    ]
+   ],
+   [
+    970,
+    970,
+    [
+     "        XbTimer t(Wake);\n"
+    ]
+   ]
+  ]
+ },
+ "00.07/src/platform.cpp": {
+  "base": "build/retail-runtime-p08b-source/platform.cpp",
+  "baseSha256": "c8a4f75bc74d70667d4148d9947b832ca451d16373d36a0a1934fef08cefc147",
+  "sha256": "339d6b42cc0cf82ce599fe6f123f9a1e8f32bda90e4250b81f610e6a996ba9ea",
+  "edits": [
+   [
+    26,
+    27,
+    [
+     "// Each PS2 pad poll asks for the buttons and axes individually.\n",
+     "static bool readPad(SceCtrlData& pad){\n",
+     "    static const int mode=sceCtrlSetSamplingMode(SCE_CTRL_MODE_ANALOG);\n",
+     "    (void)mode;\n",
+     "    thread_local SceCtrlData snapshot{};\n",
+     "    thread_local uint64_t sampled=0;\n",
+     "    thread_local bool available=false;\n",
+     "    const auto now=sceKernelGetProcessTimeWide();\n",
+     "    if(!sampled || now-sampled>=1000){\n",
+     "        available=sceCtrlPeekBufferPositive(0,&snapshot,1)>0;sampled=now;\n",
+     "    }\n",
+     "    pad=snapshot;return available;\n",
+     "}\n",
+     "bool IsGamepadButtonDown(int gamepad, int button) { SceCtrlData p{}; if (gamepad!=0 || !readPad(p)) return false;\n"
+    ]
+   ],
+   [
+    41,
+    42,
+    [
+     "float GetGamepadAxisMovement(int gamepad, int axis) { SceCtrlData p{}; if (gamepad!=0 || !readPad(p)) return 0;\n"
+    ]
+   ]
+  ]
+ },
+ "00.07/src/ps2_gs_gpu.cpp": {
+  "base": "upstream/reference/RE-Outbreak-v1.0.21-rc1-Dependency-Sources/PS2Recomp/ps2xRuntime/src/lib/ps2_gs_gpu.cpp",
+  "baseSha256": "4237daaea5b35b4e23eba739abfca9d0bfbd5b43e03316dbfdaee937049972ce",
+  "sha256": "51c6bc7da596ca13e9cc174e24cabc1af841b8d3bc559ea7ed2298392e2b8751",
+  "edits": [
+   [
+    0,
+    0,
+    [
+     "#include \"perf.h\"\n"
+    ]
+   ],
+   [
+    132,
+    132,
+    [
+     "    std::atomic<unsigned> xbCompleted{},xbPresented{};\n"
+    ]
+   ],
+   [
+    613,
+    614,
+    [
+     "        t_isGsWorker = true; xbCpuRole(2);\n"
+    ]
+   ],
+   [
+    679,
+    679,
+    [
+     "                XbTimer publication(Publish);\n"
+    ]
+   ],
+   [
+    684,
+    686,
+    [
+     "                bool valid; {XbTimer copy(Copy); valid = gs->copyLatchedHostPresentationFrame(frame->pixels, frame->width, frame->height,\n",
+     "                                                                        &frame->displayFbp, &frame->sourceFbp, &frame->preferred);}\n"
+    ]
+   ],
+   [
+    687,
+    687,
+    [
+     "                if(valid)++xbCompleted;\n"
+    ]
+   ],
+   [
+    2456,
+    2457,
+    [
+     "    outPixels.resize(packedRowBytes * static_cast<size_t>(outHeight));\n"
+    ]
+   ],
+   [
+    2491,
+    2491,
+    [
+     "extern bool xbPresent(const uint32_t*,uint32_t,uint32_t);\n",
+     "unsigned xbCompletedFrames(){return xbCompleted.load();}\n",
+     "unsigned xbPresentedFrames(){return xbPresented.load();}\n",
+     "int xbPublishedPresent(){\n",
+     "    if (!gsThreadEnabled()) return -1;\n",
+     "    static std::shared_ptr<const PublishedDisplayFrame> last;\n",
+     "    std::shared_ptr<const PublishedDisplayFrame> frame;\n",
+     "    {std::lock_guard<std::mutex> lock(g_publishedDisplayMutex);frame=g_publishedDisplay;}\n",
+     "    if (!frame || frame->resident || !frame->width || !frame->height ||\n",
+     "        uint64_t(frame->width)*frame->height*4>frame->pixels.size())return 0;\n",
+     "    bool equal=frame==last;\n",
+     "    if(!equal && last && frame->epoch==last->epoch && frame->width==last->width && frame->height==last->height &&\n",
+     "       frame->displayFbp==last->displayFbp && frame->sourceFbp==last->sourceFbp && frame->preferred==last->preferred){\n",
+     "        equal=frame->pixels==last->pixels;\n",
+     "    }\n",
+     "    if(equal){last=std::move(frame);xbAdd(Reuse);return 0;}\n",
+     "    if(!xbPresent(reinterpret_cast<const uint32_t*>(frame->pixels.data()),frame->width,frame->height))return 0;\n",
+     "    ++xbPresented;last=std::move(frame);return 1;\n",
+     "}\n"
+    ]
+   ],
+   [
+    2548,
+    2548,
+    [
+     "    XbTimer gif(Gif);\n"
+    ]
+   ],
+   [
+    3438,
+    3439,
+    [
+     "        { XbTimer raster(Raster); m_rasterizer.drawPrimitive(this); }\n"
+    ]
+   ]
+  ]
+ },
+ "00.07/src/ps2_runtime_vita.cpp": {
+  "base": "00.05/src/ps2_runtime_vita.cpp",
+  "baseSha256": "88e6d9ebcab8d58dad0433b563710961f078c3f693bec32daa6fe71084a3718f",
+  "sha256": "0a48954f5db318cbef83f76e5fd4d8b8996f89e10b27df445be669dd12be41eb",
+  "edits": [
+   [
+    0,
+    0,
+    [
+     "#include \"perf.h\"\n"
+    ]
+   ],
+   [
+    3,
+    4,
+    [
+     "bool xbPresent(const uint32_t*,uint32_t,uint32_t);\n"
+    ]
+   ],
+   [
+    191,
+    191,
+    [
+     "int xbPublishedPresent();\n"
+    ]
+   ],
+   [
+    370,
+    370,
+    [
+     "        XbTimer timer(Lock);\n",
+     "        bool blocked=false;\n",
+     "        auto lockGuest=[&]{if (!mutex.try_lock()){blocked=true;mutex.lock();}};\n"
+    ]
+   ],
+   [
+    374,
+    375,
+    [
+     "            lockGuest();\n",
+     "            if(blocked)xbAdd(Contended,sceKernelGetProcessTimeWide()-timer.start);\n"
+    ]
+   ],
+   [
+    398,
+    399,
+    [
+     "            lockGuest();\n"
+    ]
+   ],
+   [
+    409,
+    409,
+    [
+     "        if(blocked)xbAdd(Contended,sceKernelGetProcessTimeWide()-timer.start);\n"
+    ]
+   ],
+   [
+    501,
+    501,
+    [
+     "    // One integrated retail runtime. Cached slots mirror base functions only.\n",
+     "    PS2Runtime* xbTableOwner=nullptr;\n",
+     "    PS2Runtime::RecompiledFunction xbEntries[0x100000/4]{};\n",
+     "    uint32_t xbOverlayFloor=UINT32_MAX;\n",
+     "    bool xbDirect=false;\n",
+     "    bool xbBaseEntry(const PS2Runtime* rt,uint32_t a){\n",
+     "        return xbDirect && rt==xbTableOwner && a-0x100000u<0x100000u && !(a&3) && a<xbOverlayFloor;\n",
+     "    }\n"
+    ]
+   ],
+   [
+    1093,
+    1094,
+    [
+     "    m_functionTable.clear(); xbTableOwner=this; xbDirect=!xbFlag(\"legacy-dispatch\"); std::fill_n(xbEntries,0x100000/4,nullptr);\n"
+    ]
+   ],
+   [
+    1152,
+    1153,
+    [
+     "        m_functionTable.clear(); if(xbTableOwner==this){xbTableOwner=nullptr;xbDirect=false;}\n"
+    ]
+   ],
+   [
+    1707,
+    1707,
+    [
+     "    if(xbBaseEntry(this,address))xbEntries[(address-0x100000)/4]=func;\n"
+    ]
+   ],
+   [
+    1712,
+    1712,
+    [
+     "    xbOverlayFloor=std::min(xbOverlayFloor,base);\n"
+    ]
+   ],
+   [
+    1815,
+    1815,
+    [
+     "    if(xbBaseEntry(this,address))return xbEntries[(address-0x100000)/4]!=nullptr;\n"
+    ]
+   ],
+   [
+    1838,
+    1838,
+    [
+     "    if(xbBaseEntry(this,address)){auto fn=xbEntries[(address-0x100000)/4];if(fn)return fn;}\n"
+    ]
+   ],
+   [
+    2735,
+    2736,
+    [
+     "        it->second=0;\n"
+    ]
+   ],
+   [
+    2753,
+    2754,
+    [
+     "    it->second=0;\n"
+    ]
+   ],
+   [
+    2779,
+    2779,
+    [
+     "    static thread_local unsigned edges=0;\n",
+     "    if (++edges==1021){xbAdd(EdgeBatch,0,1021);edges=0;}\n",
+     "    XbTimer sampled(EdgeSample,edges==1);\n"
+    ]
+   ],
+   [
+    3483,
+    3484,
+    [
+     "        xbGameWorker=true; xbCpuRole(1);\n"
+    ]
+   ],
+   [
+    3732,
+    3732,
+    [
+     "            xbCpuRole(0);\n",
+     "            static bool legacy=xbFlag(\"legacy-present\");\n",
+     "            int shown=legacy?-1:xbPublishedPresent();\n",
+     "            if(shown<0){\n"
+    ]
+   ],
+   [
+    3735,
+    3736,
+    [
+     "                shown=xbPresent(reinterpret_cast<const uint32_t*>(pixels.data()),w,h);\n",
+     "            }\n"
+    ]
+   ],
+   [
+    3743,
+    3744,
+    [
+     "                static unsigned samples=0; {++samples; reoRetailMark(line); xbSampleRequest.fetch_add(1,std::memory_order_relaxed);} previous=now; previousPc=pc;\n"
+    ]
+   ],
+   [
+    3746,
+    3747,
+    [
+     "            if(legacy || shown!=1){XbTimer wait(Wait);std::this_thread::sleep_for(std::chrono::milliseconds(16));}\n"
+    ]
+   ]
+  ]
+ },
+ "00.07/src/ps2_vif1_interpreter.cpp": {
+  "base": "upstream/reference/RE-Outbreak-v1.0.21-rc1-Dependency-Sources/PS2Recomp/ps2xRuntime/src/lib/ps2_vif1_interpreter.cpp",
+  "baseSha256": "bccdc65a5d98ac7b8cf8c40f250f593fc0f859c67763a8635877194211548c4d",
+  "sha256": "ccf19f1e3dbb712b1b8d558372414fd1be66080f8ecd3daaa3abd6d7b2e3ec35",
+  "edits": [
+   [
+    0,
+    0,
+    [
+     "#include \"perf.h\"\n"
+    ]
+   ],
+   [
+    265,
+    265,
+    [
+     "    XbTimer vif(Vif);\n"
+    ]
+   ]
+  ]
+ },
+ "00.07/src/ps2_vu1.cpp": {
+  "base": "upstream/reference/RE-Outbreak-v1.0.21-rc1-Dependency-Sources/PS2Recomp/ps2xRuntime/src/lib/ps2_vu1.cpp",
+  "baseSha256": "76d3573ec216ce9f13792a15eeaffe72a92d5cae8916793212d7c646e4bbec11",
+  "sha256": "4ba7757f606ea1da174db0df4d5bc700499abb33fb3af60d8e6af3cdb4c6d6d9",
+  "edits": [
+   [
+    0,
+    0,
+    [
+     "#include \"perf.h\"\n",
+     "extern void xbNativeLaunch(uint64_t);\n"
+    ]
+   ],
+   [
+    559,
+    559,
+    [
+     "    XbTimer vu(Interp);\n"
+    ]
+   ],
+   [
+    593,
+    593,
+    [
+     "            vu.metric=Whole;\n"
+    ]
+   ],
+   [
+    788,
+    788,
+    [
+     "    if(nativeLoops)xbNativeLaunch(sceKernelGetProcessTimeWide()-vu.start);\n",
+     "    if(matchedPairs || nativePairs)vu.metric=Mixed;\n"
+    ]
+   ]
+  ]
+ },
+ "00.07/src/reo_override_vita.cpp": {
+  "base": "00.06/src/reo_override_vita.cpp",
+  "baseSha256": "be60f691a047c49b0232ba9a0d888e8426894327dfce875bcef97ded5dd59459",
+  "sha256": "dca4d9721bb72f1617901507af8a917302b507ddfba29d8455173263f767a6d1",
+  "edits": [
+   [
+    2064,
+    2064,
+    [
+     "extern void xbBindQuad(PS2Runtime&);\n"
+    ]
+   ],
+   [
+    2090,
+    2090,
+    [
+     "    xbBindQuad(runtime);\n"
+    ]
+   ]
+  ]
+ }
+}

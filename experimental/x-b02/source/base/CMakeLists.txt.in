@@ -1,0 +1,144 @@
+cmake_minimum_required(VERSION 3.20)
+project(reo_retail_runtime LANGUAGES CXX)
+if(NOT VITA)
+  message(FATAL_ERROR "Use VitaSDK toolchain")
+endif()
+add_library(reo_handwritten OBJECT
+"@XB02_ROOT@/build/retail-runtime-p08b-source/reo_bootstrap_vita.cpp"
+"@XB02_ROOT@/integration/retail-runtime/retail_boot_trace.cpp"
+"@XB02_ROOT@/build/retail-runtime-p08b-source/reo_override_vita.cpp"
+"@XB02_ROOT@/upstream/reference/reo-1.0.21-rc1/reo-1.0.21-rc1/recomp/overrides/reo_hw_bridge.cpp"
+"@XB02_ROOT@/upstream/reference/reo-1.0.21-rc1/reo-1.0.21-rc1/recomp/overrides/reo_gpu_palette_origin.cpp"
+"@XB02_ROOT@/upstream/reference/reo-1.0.21-rc1/reo-1.0.21-rc1/recomp/overrides/reo_trace_logger.cpp"
+"@XB02_ROOT@/upstream/reference/reo-1.0.21-rc1/reo-1.0.21-rc1/recomp/overrides/reo_netbio.cpp"
+"@XB02_ROOT@/upstream/reference/reo-1.0.21-rc1/reo-1.0.21-rc1/recomp/overrides/reo_file2_network.cpp"
+"@XB02_ROOT@/upstream/reference/reo-1.0.21-rc1/reo-1.0.21-rc1/game/formats/nbd_parser.cpp"
+"@XB02_ROOT@/upstream/reference/reo-1.0.21-rc1/reo-1.0.21-rc1/game/formats/amo_parser.cpp"
+"@XB02_ROOT@/upstream/reference/reo-1.0.21-rc1/reo-1.0.21-rc1/game/formats/nbd_renderer.cpp"
+"@XB02_ROOT@/upstream/reference/reo-1.0.21-rc1/reo-1.0.21-rc1/media/tim2/tim2_loader.cpp"
+"@XB02_ROOT@/upstream/reference/reo-1.0.21-rc1/reo-1.0.21-rc1/runtime/gs/gs_renderer.cpp"
+"@XB02_ROOT@/upstream/reference/reo-1.0.21-rc1/reo-1.0.21-rc1/runtime/vu/vu_interpreter.cpp"
+"@XB02_ROOT@/upstream/reference/reo-1.0.21-rc1/reo-1.0.21-rc1/runtime/input/input.cpp"
+"@XB02_ROOT@/upstream/reference/reo-1.0.21-rc1/reo-1.0.21-rc1/runtime/cdvd/cdvd.cpp"
+"@XB02_ROOT@/upstream/reference/reo-1.0.21-rc1/reo-1.0.21-rc1/network/native/native_netcode.cpp"
+"@XB02_ROOT@/upstream/reference/reo-1.0.21-rc1/reo-1.0.21-rc1/network/native/world_sync.cpp"
+"@XB02_ROOT@/upstream/reference/reo-1.0.21-rc1/reo-1.0.21-rc1/recomp/overrides/reo_vu_specialized.cpp"
+)
+target_compile_features(reo_handwritten PRIVATE cxx_std_20)
+target_compile_definitions(reo_handwritten PRIVATE USE_SSE2NEON=1 REO_GAME_FILE2=1 REO_HAVE_OVL=1 REO_HAVE_EXTRA=1 REO_HAVE_WHOLE_VU_PROGRAMS=1 PLATFORM_VITA=1)
+target_compile_options(reo_handwritten PRIVATE -O2 -mfpu=neon -pthread -fno-fast-math -ffp-contract=off -ffunction-sections -fdata-sections)
+target_include_directories(reo_handwritten PRIVATE
+"@XB02_ROOT@/build/retail-arm-preflight-source/include"
+"@XB02_ROOT@/upstream/reference/RE-Outbreak-v1.0.21-rc1-Dependency-Sources/PS2Recomp/ps2xRuntime/src/lib"
+"@XB02_ROOT@/upstream/reference/RE-Outbreak-v1.0.21-rc1-Dependency-Sources/PS2Recomp/ps2xRuntime/src/lib/Kernel"
+"@XB02_ROOT@/imports/REO-Vita-P0.7A/third_party/sse2neon"
+"@XB02_ROOT@/local/generated/file2-v1.0.21-rc1/output"
+"@XB02_ROOT@/local/generated/file2-v1.0.21-rc1/output_overlay"
+"@XB02_ROOT@/upstream/reference/RE-Outbreak-v1.0.21-rc1-Dependency-Sources/raylib/src"
+"@XB02_ROOT@/upstream/reference/RE-Outbreak-v1.0.21-rc1-Dependency-Sources/fmt/include"
+"@XB02_ROOT@/upstream/reference/RE-Outbreak-v1.0.21-rc1-Dependency-Sources/ELFIO"
+"@XB02_ROOT@/upstream/reference/reo-1.0.21-rc1/reo-1.0.21-rc1"
+"@XB02_ROOT@/upstream/reference/reo-1.0.21-rc1/reo-1.0.21-rc1/recomp"
+"@XB02_ROOT@/upstream/reference/reo-1.0.21-rc1/reo-1.0.21-rc1/recomp/overrides"
+"@XB02_ROOT@/upstream/reference/reo-1.0.21-rc1/reo-1.0.21-rc1/recomp/overrides/movie_addresses/file2"
+"@XB02_ROOT@/upstream/reference/reo-1.0.21-rc1/reo-1.0.21-rc1/game"
+"@XB02_ROOT@/upstream/reference/reo-1.0.21-rc1/reo-1.0.21-rc1/media"
+"@XB02_ROOT@/upstream/reference/reo-1.0.21-rc1/reo-1.0.21-rc1/tools/vu_whole_aot"
+"@XB02_ROOT@/upstream/reference/reo-1.0.21-rc1/reo-1.0.21-rc1/tools/parallel_gs_backend/resident_geometry"
+"@XB02_ROOT@/local/generated/vu-file2-v1.0.21-rc1/whole"
+"@XB02_ROOT@/integration/retail-runtime"
+"@XB02_ROOT@/build/retail-runtime-p08b-source/overlay"
+)
+add_library(reo_core OBJECT
+"@XB02_ROOT@/build/retail-runtime-p08b-source/ps2_runtime_vita.cpp"
+"@XB02_ROOT@/upstream/reference/RE-Outbreak-v1.0.21-rc1-Dependency-Sources/PS2Recomp/ps2xRuntime/src/lib/Kernel/Host/Win32ModalRender.cpp"
+"@XB02_ROOT@/upstream/reference/RE-Outbreak-v1.0.21-rc1-Dependency-Sources/PS2Recomp/ps2xRuntime/src/lib/Kernel/Stubs/Audio.cpp"
+"@XB02_ROOT@/upstream/reference/RE-Outbreak-v1.0.21-rc1-Dependency-Sources/PS2Recomp/ps2xRuntime/src/lib/Kernel/Stubs/CD.cpp"
+"@XB02_ROOT@/upstream/reference/RE-Outbreak-v1.0.21-rc1-Dependency-Sources/PS2Recomp/ps2xRuntime/src/lib/Kernel/Stubs/Compatibility.cpp"
+"@XB02_ROOT@/upstream/reference/RE-Outbreak-v1.0.21-rc1-Dependency-Sources/PS2Recomp/ps2xRuntime/src/lib/Kernel/Stubs/DMA.cpp"
+"@XB02_ROOT@/upstream/reference/RE-Outbreak-v1.0.21-rc1-Dependency-Sources/PS2Recomp/ps2xRuntime/src/lib/Kernel/Stubs/Deci2.cpp"
+"@XB02_ROOT@/upstream/reference/RE-Outbreak-v1.0.21-rc1-Dependency-Sources/PS2Recomp/ps2xRuntime/src/lib/Kernel/Stubs/FileIO.cpp"
+"@XB02_ROOT@/upstream/reference/RE-Outbreak-v1.0.21-rc1-Dependency-Sources/PS2Recomp/ps2xRuntime/src/lib/Kernel/Stubs/Font.cpp"
+"@XB02_ROOT@/upstream/reference/RE-Outbreak-v1.0.21-rc1-Dependency-Sources/PS2Recomp/ps2xRuntime/src/lib/Kernel/Stubs/GS.cpp"
+"@XB02_ROOT@/upstream/reference/RE-Outbreak-v1.0.21-rc1-Dependency-Sources/PS2Recomp/ps2xRuntime/src/lib/Kernel/Stubs/IPU.cpp"
+"@XB02_ROOT@/upstream/reference/RE-Outbreak-v1.0.21-rc1-Dependency-Sources/PS2Recomp/ps2xRuntime/src/lib/Kernel/Stubs/LibC.cpp"
+"@XB02_ROOT@/upstream/reference/RE-Outbreak-v1.0.21-rc1-Dependency-Sources/PS2Recomp/ps2xRuntime/src/lib/Kernel/Stubs/MPEG.cpp"
+"@XB02_ROOT@/upstream/reference/RE-Outbreak-v1.0.21-rc1-Dependency-Sources/PS2Recomp/ps2xRuntime/src/lib/Kernel/Stubs/MemoryCard.cpp"
+"@XB02_ROOT@/upstream/reference/RE-Outbreak-v1.0.21-rc1-Dependency-Sources/PS2Recomp/ps2xRuntime/src/lib/Kernel/Stubs/Pad.cpp"
+"@XB02_ROOT@/upstream/reference/RE-Outbreak-v1.0.21-rc1-Dependency-Sources/PS2Recomp/ps2xRuntime/src/lib/Kernel/Stubs/RPC.cpp"
+"@XB02_ROOT@/upstream/reference/RE-Outbreak-v1.0.21-rc1-Dependency-Sources/PS2Recomp/ps2xRuntime/src/lib/Kernel/Stubs/SIF.cpp"
+"@XB02_ROOT@/upstream/reference/RE-Outbreak-v1.0.21-rc1-Dependency-Sources/PS2Recomp/ps2xRuntime/src/lib/Kernel/Stubs/System.cpp"
+"@XB02_ROOT@/upstream/reference/RE-Outbreak-v1.0.21-rc1-Dependency-Sources/PS2Recomp/ps2xRuntime/src/lib/Kernel/Stubs/TTY.cpp"
+"@XB02_ROOT@/upstream/reference/RE-Outbreak-v1.0.21-rc1-Dependency-Sources/PS2Recomp/ps2xRuntime/src/lib/Kernel/Stubs/Unimplemented.cpp"
+"@XB02_ROOT@/upstream/reference/RE-Outbreak-v1.0.21-rc1-Dependency-Sources/PS2Recomp/ps2xRuntime/src/lib/Kernel/Stubs/VU.cpp"
+"@XB02_ROOT@/upstream/reference/RE-Outbreak-v1.0.21-rc1-Dependency-Sources/PS2Recomp/ps2xRuntime/src/lib/Kernel/Syscalls/Dispatcher.cpp"
+"@XB02_ROOT@/upstream/reference/RE-Outbreak-v1.0.21-rc1-Dependency-Sources/PS2Recomp/ps2xRuntime/src/lib/Kernel/Syscalls/FileIO.cpp"
+"@XB02_ROOT@/upstream/reference/RE-Outbreak-v1.0.21-rc1-Dependency-Sources/PS2Recomp/ps2xRuntime/src/lib/Kernel/Syscalls/Helpers/CriAudio.cpp"
+"@XB02_ROOT@/upstream/reference/RE-Outbreak-v1.0.21-rc1-Dependency-Sources/PS2Recomp/ps2xRuntime/src/lib/Kernel/Syscalls/Helpers/ReoSoundBanks.cpp"
+"@XB02_ROOT@/upstream/reference/RE-Outbreak-v1.0.21-rc1-Dependency-Sources/PS2Recomp/ps2xRuntime/src/lib/Kernel/Syscalls/Interrupt.cpp"
+"@XB02_ROOT@/upstream/reference/RE-Outbreak-v1.0.21-rc1-Dependency-Sources/PS2Recomp/ps2xRuntime/src/lib/Kernel/Syscalls/Lifecycle.cpp"
+"@XB02_ROOT@/upstream/reference/RE-Outbreak-v1.0.21-rc1-Dependency-Sources/PS2Recomp/ps2xRuntime/src/lib/Kernel/Syscalls/RPC.cpp"
+"@XB02_ROOT@/upstream/reference/RE-Outbreak-v1.0.21-rc1-Dependency-Sources/PS2Recomp/ps2xRuntime/src/lib/Kernel/Syscalls/Sync.cpp"
+"@XB02_ROOT@/upstream/reference/RE-Outbreak-v1.0.21-rc1-Dependency-Sources/PS2Recomp/ps2xRuntime/src/lib/Kernel/Syscalls/System.cpp"
+"@XB02_ROOT@/upstream/reference/RE-Outbreak-v1.0.21-rc1-Dependency-Sources/PS2Recomp/ps2xRuntime/src/lib/Kernel/Syscalls/Thread.cpp"
+"@XB02_ROOT@/upstream/reference/RE-Outbreak-v1.0.21-rc1-Dependency-Sources/PS2Recomp/ps2xRuntime/src/lib/game_overrides.cpp"
+"@XB02_ROOT@/upstream/reference/RE-Outbreak-v1.0.21-rc1-Dependency-Sources/PS2Recomp/ps2xRuntime/src/lib/games_database.cpp"
+"@XB02_ROOT@/upstream/reference/RE-Outbreak-v1.0.21-rc1-Dependency-Sources/PS2Recomp/ps2xRuntime/src/lib/gs_backend_route.cpp"
+"@XB02_ROOT@/upstream/reference/RE-Outbreak-v1.0.21-rc1-Dependency-Sources/PS2Recomp/ps2xRuntime/src/lib/ipu/ps2_ipu.cpp"
+"@XB02_ROOT@/upstream/reference/RE-Outbreak-v1.0.21-rc1-Dependency-Sources/PS2Recomp/ps2xRuntime/src/lib/irq_cpu_game_receiver.cpp"
+"@XB02_ROOT@/upstream/reference/RE-Outbreak-v1.0.21-rc1-Dependency-Sources/PS2Recomp/ps2xRuntime/src/lib/parent_natural_dispatch.cpp"
+"@XB02_ROOT@/upstream/reference/RE-Outbreak-v1.0.21-rc1-Dependency-Sources/PS2Recomp/ps2xRuntime/src/lib/pose_origin_capture.cpp"
+"@XB02_ROOT@/upstream/reference/RE-Outbreak-v1.0.21-rc1-Dependency-Sources/PS2Recomp/ps2xRuntime/src/lib/ps2_audio.cpp"
+"@XB02_ROOT@/upstream/reference/RE-Outbreak-v1.0.21-rc1-Dependency-Sources/PS2Recomp/ps2xRuntime/src/lib/ps2_audio_vag.cpp"
+"@XB02_ROOT@/upstream/reference/RE-Outbreak-v1.0.21-rc1-Dependency-Sources/PS2Recomp/ps2xRuntime/src/lib/ps2_gif_arbiter.cpp"
+"@XB02_ROOT@/upstream/reference/RE-Outbreak-v1.0.21-rc1-Dependency-Sources/PS2Recomp/ps2xRuntime/src/lib/ps2_gs_gpu.cpp"
+"@XB02_ROOT@/upstream/reference/RE-Outbreak-v1.0.21-rc1-Dependency-Sources/PS2Recomp/ps2xRuntime/src/lib/ps2_gs_rasterizer.cpp"
+"@XB02_ROOT@/upstream/reference/RE-Outbreak-v1.0.21-rc1-Dependency-Sources/PS2Recomp/ps2xRuntime/src/lib/ps2_iop.cpp"
+"@XB02_ROOT@/upstream/reference/RE-Outbreak-v1.0.21-rc1-Dependency-Sources/PS2Recomp/ps2xRuntime/src/lib/ps2_iop_audio.cpp"
+"@XB02_ROOT@/upstream/reference/RE-Outbreak-v1.0.21-rc1-Dependency-Sources/PS2Recomp/ps2xRuntime/src/lib/ps2_memory.cpp"
+"@XB02_ROOT@/upstream/reference/RE-Outbreak-v1.0.21-rc1-Dependency-Sources/PS2Recomp/ps2xRuntime/src/lib/ps2_pad.cpp"
+"@XB02_ROOT@/upstream/reference/RE-Outbreak-v1.0.21-rc1-Dependency-Sources/PS2Recomp/ps2xRuntime/src/lib/ps2_vif1_interpreter.cpp"
+"@XB02_ROOT@/upstream/reference/RE-Outbreak-v1.0.21-rc1-Dependency-Sources/PS2Recomp/ps2xRuntime/src/lib/ps2_vu1.cpp"
+"@XB02_ROOT@/upstream/reference/RE-Outbreak-v1.0.21-rc1-Dependency-Sources/PS2Recomp/ps2xRuntime/src/lib/resident_vif_live_hooks.cpp"
+"@XB02_ROOT@/upstream/reference/RE-Outbreak-v1.0.21-rc1-Dependency-Sources/PS2Recomp/ps2xRuntime/src/lib/vif_launch_overhead.cpp"
+"@XB02_ROOT@/upstream/reference/RE-Outbreak-v1.0.21-rc1-Dependency-Sources/PS2Recomp/ps2xRuntime/src/lib/vu_cost_attribution.cpp"
+"@XB02_ROOT@/upstream/reference/RE-Outbreak-v1.0.21-rc1-Dependency-Sources/PS2Recomp/ps2xRuntime/src/lib/vu_native_geometry_route.cpp"
+"@XB02_ROOT@/upstream/reference/RE-Outbreak-v1.0.21-rc1-Dependency-Sources/PS2Recomp/ps2xRuntime/src/lib/vu_program_collection.cpp"
+"@XB02_ROOT@/upstream/reference/RE-Outbreak-v1.0.21-rc1-Dependency-Sources/PS2Recomp/ps2xRuntime/src/lib/vu_specialized_route.cpp"
+"@XB02_ROOT@/upstream/reference/RE-Outbreak-v1.0.21-rc1-Dependency-Sources/PS2Recomp/ps2xRuntime/src/lib/vu_whole_program.cpp"
+)
+target_compile_features(reo_core PRIVATE cxx_std_20)
+target_compile_definitions(reo_core PRIVATE USE_SSE2NEON=1 REO_GAME_FILE2=1 REO_HAVE_OVL=1 REO_HAVE_EXTRA=1 REO_HAVE_WHOLE_VU_PROGRAMS=1 PLATFORM_VITA=1)
+target_compile_options(reo_core PRIVATE -O2 -mfpu=neon -pthread -fno-fast-math -ffp-contract=off -ffunction-sections -fdata-sections)
+target_include_directories(reo_core PRIVATE
+"@XB02_ROOT@/build/retail-arm-preflight-source/include"
+"@XB02_ROOT@/upstream/reference/RE-Outbreak-v1.0.21-rc1-Dependency-Sources/PS2Recomp/ps2xRuntime/src/lib"
+"@XB02_ROOT@/upstream/reference/RE-Outbreak-v1.0.21-rc1-Dependency-Sources/PS2Recomp/ps2xRuntime/src/lib/Kernel"
+"@XB02_ROOT@/imports/REO-Vita-P0.7A/third_party/sse2neon"
+"@XB02_ROOT@/local/generated/file2-v1.0.21-rc1/output"
+"@XB02_ROOT@/local/generated/file2-v1.0.21-rc1/output_overlay"
+"@XB02_ROOT@/upstream/reference/RE-Outbreak-v1.0.21-rc1-Dependency-Sources/raylib/src"
+"@XB02_ROOT@/upstream/reference/RE-Outbreak-v1.0.21-rc1-Dependency-Sources/fmt/include"
+"@XB02_ROOT@/upstream/reference/RE-Outbreak-v1.0.21-rc1-Dependency-Sources/ELFIO"
+"@XB02_ROOT@/upstream/reference/reo-1.0.21-rc1/reo-1.0.21-rc1"
+"@XB02_ROOT@/upstream/reference/reo-1.0.21-rc1/reo-1.0.21-rc1/recomp"
+"@XB02_ROOT@/upstream/reference/reo-1.0.21-rc1/reo-1.0.21-rc1/recomp/overrides"
+"@XB02_ROOT@/upstream/reference/reo-1.0.21-rc1/reo-1.0.21-rc1/recomp/overrides/movie_addresses/file2"
+"@XB02_ROOT@/upstream/reference/reo-1.0.21-rc1/reo-1.0.21-rc1/game"
+"@XB02_ROOT@/upstream/reference/reo-1.0.21-rc1/reo-1.0.21-rc1/media"
+"@XB02_ROOT@/upstream/reference/reo-1.0.21-rc1/reo-1.0.21-rc1/tools/vu_whole_aot"
+"@XB02_ROOT@/upstream/reference/reo-1.0.21-rc1/reo-1.0.21-rc1/tools/parallel_gs_backend/resident_geometry"
+"@XB02_ROOT@/local/generated/vu-file2-v1.0.21-rc1/whole"
+"@XB02_ROOT@/integration/retail-runtime"
+"@XB02_ROOT@/build/retail-runtime-p08b-source/overlay"
+)
+target_include_directories(reo_handwritten BEFORE PRIVATE "${CMAKE_CURRENT_SOURCE_DIR}/platform")
+target_sources(reo_handwritten PRIVATE display.cpp platform.cpp)
+include("$ENV{VITASDK}/share/vita.cmake")
+add_executable(retail $<TARGET_OBJECTS:reo_handwritten> $<TARGET_OBJECTS:reo_core>)
+target_link_options(retail PRIVATE -Wl,--gc-sections)
+target_link_libraries(retail PRIVATE "${CMAKE_CURRENT_SOURCE_DIR}/../game/libretail_game.a" pthread SceDisplay_stub SceSysmem_stub SceIofilemgr_stub SceCtrl_stub SceProcessmgr_stub SceKernelThreadMgr_stub m)
+vita_create_self(eboot.bin retail)
+vita_create_vpk(REO-X-B02.vpk REOXRT001 eboot.bin VERSION 00.02 NAME "REO X-B02 Retail")
+target_sources(reo_handwritten PRIVATE offline.cpp)
+target_sources(reo_handwritten PRIVATE "@XB02_ROOT@/upstream/reference/reo-1.0.21-rc1/reo-1.0.21-rc1/network/native/netcnf_profile.cpp")
