@@ -1,0 +1,97 @@
+{
+ "base": "00.14/src/ps2_gs_gpu.cpp",
+ "baseSHA256": "1cf3b81288a217cdceb023a4a866ab3f2c16a9fe739b9e2c0eb26c2e3729bd84",
+ "sha256": "aa872a43706987aff39575bed7cb0b1afcfd75d81a7445f9c0edd7014e53ea4d",
+ "edits": [
+  [
+   792,
+   792,
+   "        xbResidentFlush(XbBoundary::Reset);\n"
+  ],
+  [
+   1726,
+   1726,
+   "    if(g_gsInstance==this && xbResidentMode() && !t_isGsWorker && gsThreadEnabled()){\n        gsBackendControl([this]{reset();});return;\n    }\n    ps2GsTriangleBatchBarrier(this);\n    xbResidentFlush(XbBoundary::Reset);\n"
+  ],
+  [
+   1727,
+   1728,
+   ""
+  ],
+  [
+   1790,
+   1790,
+   "    if(xbResidentMode() && !t_isGsWorker && gsThreadEnabled()){\n        gsBackendControl([this]{snapshotVRAM();});return;\n    }\n    ps2GsTriangleBatchBarrier(this);\n    xbResidentFlush(XbBoundary::Display);\n"
+  ],
+  [
+   1799,
+   1800,
+   ""
+  ],
+  [
+   1879,
+   1879,
+   "\n    if(xbResidentMode() && t_isGsWorker && width && height){\n        // Preferred texture sources use 256-byte blocks; DISPFB uses 8 KiB pages.\n        // This overestimates row gaps and adds one page for an unaligned base.\n        const uint64_t pageHeight=bytesPerPixel==2?64:32;\n        const uint64_t first=(basePtr/32+sourceOriginY/pageHeight*fbwBlocks+sourceOriginX/64)*8192;\n        const uint64_t end=(basePtr/32+(uint64_t(sourceOriginY)+height-1)/pageHeight*fbwBlocks+\n                            (uint64_t(sourceOriginX)+width-1)/64+1+bool(basePtr&31))*8192;\n        if(!useLocalMemoryLayout || end>m_vramSize || xbResidentOverlap(first,end-first))\n            xbResidentFlush(XbBoundary::Display);\n    }\n"
+  ],
+  [
+   2007,
+   2007,
+   "    if(publicationProbeEnabled())xbResidentFlush(XbBoundary::Display);\n"
+  ],
+  [
+   3360,
+   3360,
+   "        xbResidentFlush(XbBoundary::Event);\n"
+  ],
+  [
+   3363,
+   3363,
+   "        xbResidentFlush(XbBoundary::Event);\n"
+  ],
+  [
+   3366,
+   3366,
+   "        xbResidentFlush(XbBoundary::Event);\n"
+  ],
+  [
+   3396,
+   3396,
+   "    xbResidentFlush(XbBoundary::Transfer);\n"
+  ],
+  [
+   3616,
+   3616,
+   "    if(xbResidentMode() && rrw && rrh){\n        // Cover the whole transfer including split IMAGE packets. For unknown\n        // layouts use the normal materialization boundary.\n        bool swizzled=dpsm==GS_PSM_CT32 || dpsm==GS_PSM_Z32 || dpsm==GS_PSM_CT24 ||\n                      dpsm==GS_PSM_Z24 || dpsm==GS_PSM_T8 || dpsm==GS_PSM_T4;\n        bool hazard=true;\n        if(swizzled){\n            unsigned pw=bpp<=8?128:64,ph=bpp==4?128:bpp==8?64:32;\n            unsigned stride=pw==128?std::max(1u,unsigned(dbw)>>1):dbw;\n            uint64_t first=(dbp/32+uint64_t(dsay/ph)*stride+dsax/pw)*8192;\n            uint64_t end=(dbp/32+uint64_t((dsay+rrh-1)/ph)*stride+(dsax+rrw-1)/pw+1+((dbp&31)!=0))*8192;\n            if(end<=m_vramSize)hazard=xbResidentWriteHazard(first,end-first);\n        }\n        if(hazard)xbResidentFlush(XbBoundary::Transfer);\n    }\n"
+  ],
+  [
+   3791,
+   3791,
+   "    xbResidentFlush(XbBoundary::Transfer);\n"
+  ],
+  [
+   3915,
+   3915,
+   "    if(xbResidentMode() && !t_isGsWorker && gsThreadEnabled()){\n        auto ok=std::make_shared<bool>(false);\n        return gsBackendControl([=,this]{*ok=clearFramebufferContext(contextIndex,rgba);}) && *ok;\n    }\n    ps2GsTriangleBatchBarrier(this);\n    xbResidentFlush(XbBoundary::CpuDraw);\n"
+  ],
+  [
+   3917,
+   3918,
+   ""
+  ],
+  [
+   3926,
+   3926,
+   "    if(xbResidentMode() && !t_isGsWorker && gsThreadEnabled()){\n        auto ok=std::make_shared<bool>(false);\n        return gsBackendControl([=,this]{*ok=clearActiveFramebuffer(rgba);}) && *ok;\n    }\n    ps2GsTriangleBatchBarrier(this);\n    xbResidentFlush(XbBoundary::CpuDraw);\n"
+  ],
+  [
+   3928,
+   3929,
+   ""
+  ],
+  [
+   4256,
+   4256,
+   "    if(!active() && xbResidentMode() && g_gsInstance){\n        gsBackendControl([]{xbResidentFlush(XbBoundary::Transfer);});return;\n    }\n"
+  ]
+ ]
+}

@@ -1,0 +1,32 @@
+{
+ "base": "00.14/src/ps2_gs_rasterizer.cpp",
+ "baseSHA256": "7a8997ee27da1a7c03575f97fff6f18c64edbf4a003c9d8965da92cc634c6826",
+ "sha256": "e3f03410532d90aa090e73738a659f6ef6498f0a3a2d013bef720452116f903f",
+ "edits": [
+  [
+   39,
+   39,
+   "        struct DecodedCache {\n            std::vector<uint8_t> raw;\n            std::vector<uint32_t> decoded;\n            std::array<uint32_t,256> palette{};\n            uint64_t revision{};\n            unsigned base{},pitch{},psm{},w{},h{},texaKey{};int alpha=-1;\n        };\n        static DecodedCache entries[7]; // Five additional small textures plus one small replacement.\n        static uint64_t revision=0,decodedClock=0,used[7]{};\n\nthread_local bool replayingResidentSprite=false;\n"
+  ],
+  [
+   1197,
+   1198,
+   "        {if(triangleBatchEnabled())flushTriangleBatch(gs);\n         if(gs->m_prim.type!=GS_PRIM_SPRITE)xbResidentFlush(XbBoundary::CpuDraw);}\n"
+  ],
+  [
+   1424,
+   1425,
+   "        } else {xbResidentFlush(XbBoundary::CpuDraw);drawTriangle(gs);}\n"
+  ],
+  [
+   2129,
+   2129,
+   "#include \"resident_sprite.inc\"\n"
+  ],
+  [
+   2857,
+   2857,
+   "    snprintf(line,sizeof line,\"XB15 FGE input triangles factor255/flatLower/varying=%llu/%llu/%llu\",fogInputs[0].load(),fogInputs[1].load(),fogInputs[2].load());reoRetailMark(line);\n"
+  ]
+ ]
+}

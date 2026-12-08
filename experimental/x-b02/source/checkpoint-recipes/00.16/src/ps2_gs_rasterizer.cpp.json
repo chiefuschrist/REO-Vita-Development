@@ -1,0 +1,32 @@
+{
+ "base": "00.15/src/ps2_gs_rasterizer.cpp",
+ "baseSHA256": "e3f03410532d90aa090e73738a659f6ef6498f0a3a2d013bef720452116f903f",
+ "sha256": "ca5838059277bd2009b46ad82c56a9592e2ce0003104142c672911c89fc855ac",
+ "edits": [
+  [
+   46,
+   48,
+   "        static DecodedCache entries[11]; // Five additional small textures plus one small replacement.\n        static uint64_t revision=0,decodedClock=0,used[11]{};\n"
+  ],
+  [
+   1209,
+   1210,
+   "         if(gs->m_prim.type!=GS_PRIM_SPRITE && xbResidentMode())xbCpuBoundary(gs->activeContext(),gs->m_prim,0,0,0,0,2,7);}\n"
+  ],
+  [
+   1365,
+   1365,
+   "        if(xbGpuFirst()){\n            if(((ctx.test&(1u<<16)) && !((ctx.test>>17)&3)) ||\n               ((ctx.test&1) && !((ctx.test>>1)&7) && !((ctx.test>>12)&3))){++noRaster[0];break;}\n            const auto* v=gs->m_vtxQueue;\n            const float ox=ctx.xyoffset.ofx>>4,oy=ctx.xyoffset.ofy>>4;\n            float ax=v[0].x-ox,ay=v[0].y-oy,bx=v[1].x-ox,by=v[1].y-oy,cx=v[2].x-ox,cy=v[2].y-oy;\n            if(std::abs((by-cy)*(ax-cx)+(cx-bx)*(ay-cy))<.001f){++noRaster[1];break;}\n            if(std::ceil(std::max({ax,bx,cx}))<ctx.scissor.x0 || std::floor(std::min({ax,bx,cx}))>ctx.scissor.x1 ||\n               std::ceil(std::max({ay,by,cy}))<ctx.scissor.y0 || std::floor(std::min({ay,by,cy}))>ctx.scissor.y1){\n                ++noRaster[2];break;\n            }\n        }\n"
+  ],
+  [
+   1436,
+   1437,
+   "        } else {if(xbResidentMode())xbCpuBoundary(gs->activeContext(),gs->m_prim,0,0,0,0,3,7);drawTriangle(gs);}\n"
+  ],
+  [
+   2870,
+   2870,
+   "    snprintf(line,sizeof line,\"XB16 zero-output triangles test/degenerate/clipped=%llu/%llu/%llu\",noRaster[0].load(),noRaster[1].load(),noRaster[2].load());reoRetailMark(line);\n"
+  ]
+ ]
+}

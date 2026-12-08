@@ -1,0 +1,27 @@
+{
+ "base": "upstream/reference/reo-1.0.21-rc1/reo-1.0.21-rc1/recomp/overrides/reo_hw_bridge.cpp",
+ "baseSHA256": "443f5bba447be3e3d7f03696fcafa7cf592af241f97cbc666f6626f42a8315c0",
+ "sha256": "5d1a94ed81ee7d00b0c1bd6d2ade779d42cfd2da7b0baf29a984478d2e92711f",
+ "edits": [
+  [
+   0,
+   0,
+   "#include \"card_boot.h\"\n#include \"retail_boot_trace.h\"\n"
+  ],
+  [
+   2764,
+   2764,
+   "    static std::atomic<unsigned> socketLogs{};\n    if (socketLogs.load() < 8 && socketLogs.fetch_add(1) < 8) {\n        char line[128];\n        snprintf(line, sizeof(line), \"MC/pad DBC create rpc=80001301 class=%u socket=%u ee=%08x\", devClass, id, eeBuf);\n        reoRetailMark(line);\n    }\n"
+  ],
+  [
+   3550,
+   3550,
+   "                if (xbNoSaveBoot()) return std::array<fs::path, 2>{};\n"
+  ],
+  [
+   3594,
+   3594,
+   "            }\n            static std::atomic<unsigned> fileLogs{};\n            if (fileLogs.load() < 16 && fileLogs.fetch_add(1) < 16) {\n                char line[144];\n                snprintf(line, sizeof(line), \"MC SIF MCSERV rpc=%x result=%d recv=%08x/%u\", rpcNum, result, recvBuf, recvSize);\n                reoRetailMark(line);\n"
+  ]
+ ]
+}

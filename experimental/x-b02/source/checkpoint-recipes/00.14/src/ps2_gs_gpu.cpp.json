@@ -1,0 +1,102 @@
+{
+ "base": "00.13/src/ps2_gs_gpu.cpp",
+ "baseSHA256": "3cc6104fc841c8e15828bc1079312c046be10821a22bc255932451753ffa302f",
+ "sha256": "1cf3b81288a217cdceb023a4a866ab3f2c16a9fe739b9e2c0eb26c2e3729bd84",
+ "edits": [
+  [
+   1,
+   1,
+   "#include \"geometry_packet.h\"\n"
+  ],
+  [
+   57,
+   57,
+   "static uint32_t s_gifPendingImageBytes = 0u;\n"
+  ],
+  [
+   81,
+   81,
+   "        bool groupable=false;\n"
+  ],
+  [
+   92,
+   92,
+   "    struct PacketFollowers{\n        std::array<GsQueueItem,7> items;\n        unsigned count=0;\n        size_t bytes=0;\n    };\n    thread_local PacketFollowers* t_followers=nullptr;\n    thread_local bool t_groupScope=false;\n    std::atomic<uint64_t> xbJoinedGroups{},xbJoinedFollowers{};\n"
+  ],
+  [
+   622,
+   622,
+   "            PacketFollowers followers;\n            const bool canJoin=xbGpuGeometry() && !s_gifPendingImageBytes && !gs_backend_bridge::active() &&\n                               !publicationProbeEnabled() && !gsDispatchTestGateEnabled();\n"
+  ],
+  [
+   629,
+   629,
+   "                if(canJoin && item.groupable){\n                    while(followers.count<followers.items.size() && !g_gsAsync.queue.empty()){\n                        auto& next=g_gsAsync.queue.front();\n                        if(!next.groupable || next.epoch!=item.epoch || next.path!=item.path ||\n                           followers.bytes+item.data.size()+next.data.size()>65536)break;\n                        followers.bytes+=next.queueBytes();\n                        followers.items[followers.count++]=std::move(next);\n                        g_gsAsync.queue.pop_front();++g_gsAsync.handed;\n                    }\n                }\n"
+  ],
+  [
+   696,
+   697,
+   "            else if (item.isPacket){\n                struct ResetFollowers {~ResetFollowers(){t_followers=nullptr;}} resetFollowers;\n                if(followers.count){t_followers=&followers;++xbJoinedGroups;xbJoinedFollowers+=followers.count;}\n"
+  ],
+  [
+   698,
+   698,
+   "            }\n"
+  ],
+  [
+   744,
+   745,
+   "                    g_gsAsync.queuedBytes-=item.queueBytes()+followers.bytes;\n"
+  ],
+  [
+   777,
+   777,
+   "        item.groupable=xbGpuGeometry() && item.isPacket && !item.isDisplayCapture && !item.control &&\n                       !item.residentReserved && !item.chargedControlBytes && xbOrdinaryPacket(item.data.data(),item.data.size());\n"
+  ],
+  [
+   1494,
+   1495,
+   "\n"
+  ],
+  [
+   2305,
+   2306,
+   "                const uint32_t begin = !pmode.slbg && y < height2 ? width2 : 0;\n                for (uint32_t x = begin; x < width; ++x)\n"
+  ],
+  [
+   2320,
+   2327,
+   "                    std::memcpy(dstRow, srcRow, size_t(width2) * 4);\n"
+  ],
+  [
+   2431,
+   2432,
+   "        if (frame) outPixels = frame->pixels;\n        else outPixels.clear();\n"
+  ],
+  [
+   2549,
+   2551,
+   "    explicit GsTrianglePacketScope(GS* value):gs(value){if(gs)ps2GsTriangleBatchBegin(gs);}\n    ~GsTrianglePacketScope(){if(gs)ps2GsTriangleBatchEnd(gs);}\n"
+  ],
+  [
+   2576,
+   2578,
+   "    if(t_followers){\n        // Hold the normal recursive GS state lock across the group. Each original\n        // packet keeps its own tag decoder, Q reset and metrics. Completion is\n        // published only after all outstanding draws have reached guest VRAM.\n        auto* followers=t_followers;t_followers=nullptr;\n        const auto start=sceKernelGetProcessTimeWide();\n        {\n            const GsTrianglePacketScope group(this);\n            struct Scope{Scope(){t_groupScope=true;}~Scope(){t_groupScope=false;}} scope;\n            processGIFPacket(data,sizeBytes);\n            for(unsigned i=0;i<followers->count;++i){\n                auto& bytes=followers->items[i].data;\n                processGIFPacket(bytes.data(),static_cast<uint32_t>(bytes.size()));\n            }\n        }\n        xbAdd(Gif,sceKernelGetProcessTimeWide()-start,1+followers->count);\n        return;\n    }\n    XbTimer gif(Gif,!t_groupScope);\n    const GsTrianglePacketScope trianglePacket(t_groupScope?nullptr:this);\n"
+  ],
+  [
+   2706,
+   2707,
+   "    if(!xbGpuGeometry() && regDesc!=1&&regDesc!=2&&regDesc!=3&&regDesc!=4&&regDesc!=5&&regDesc!=0xA&&regDesc!=0xC&&regDesc!=0xD)\n"
+  ],
+  [
+   2911,
+   2911,
+   "            if(tri && !snapshotState){\n                // These ordinary register writes have no transfer or interrupt side effect.\n                // Compare the live decoded state, including after reset and TEX2 changes.\n                const bool second=regAddr==GS_REG_TEST_2 || regAddr==GS_REG_ZBUF_2 || regAddr==GS_REG_TEX1_2 ||\n                    regAddr==GS_REG_CLAMP_2 || regAddr==GS_REG_FRAME_2 || regAddr==GS_REG_SCISSOR_2 ||\n                    regAddr==GS_REG_XYOFFSET_2 || regAddr==GS_REG_TEX0_2;\n                const auto& c=m_ctx[second];\n                const auto& t=c.tex0;\n                switch(regAddr){\n                case GS_REG_TEST_1:case GS_REG_TEST_2:snapshotState=c.test==value;break;\n                case GS_REG_ZBUF_1:case GS_REG_ZBUF_2:snapshotState=c.zbuf==value;break;\n                case GS_REG_TEX1_1:case GS_REG_TEX1_2:snapshotState=c.tex1==value;break;\n                case GS_REG_CLAMP_1:case GS_REG_CLAMP_2:snapshotState=c.clamp==value;break;\n                case GS_REG_FRAME_1:case GS_REG_FRAME_2:\n                    snapshotState=c.frame.fbp==(value&511) && c.frame.fbw==((value>>16)&63) &&\n                        c.frame.psm==((value>>24)&63) && c.frame.fbmsk==uint32_t(value>>32);break;\n                case GS_REG_SCISSOR_1:case GS_REG_SCISSOR_2:\n                    snapshotState=c.scissor.x0==(value&2047) && c.scissor.x1==((value>>16)&2047) &&\n                        c.scissor.y0==((value>>32)&2047) && c.scissor.y1==((value>>48)&2047);break;\n                case GS_REG_XYOFFSET_1:case GS_REG_XYOFFSET_2:\n                    snapshotState=c.xyoffset.ofx==uint16_t(value) && c.xyoffset.ofy==uint16_t(value>>32);break;\n                case GS_REG_PABE:snapshotState=m_pabe==bool(value&1);break;\n                case GS_REG_TEX0_1:case GS_REG_TEX0_2:\n                    snapshotState=t.tbp0==(value&16383) && t.tbw==((value>>14)&63) && t.psm==((value>>20)&63) &&\n                        t.tw==((value>>26)&15) && t.th==((value>>30)&15) && t.tcc==((value>>34)&1) &&\n                        t.tfx==((value>>35)&3) && t.cbp==((value>>37)&16383) && t.cpsm==((value>>51)&15) &&\n                        t.csm==((value>>55)&1) && t.csa==((value>>56)&31) && t.cld==(value>>61);break;\n                default:break;\n                }\n            }\n"
+  ],
+  [
+   3978,
+   3978,
+   "void xbPacketGroupCounts(uint64_t& groups,uint64_t& followers){\n    groups=xbJoinedGroups.load();followers=xbJoinedFollowers.load();\n}\nbool xbEarlyGpuQualification(){\n    if(!g_gsInstance || !gsThreadEnabled())return false;\n    auto passed=std::make_shared<bool>(false);\n    return gsBackendControl([passed]{*passed=t_isGsWorker && xbQualifyHardware();}) && *passed;\n}\n"
+  ]
+ ]
+}

@@ -1,0 +1,52 @@
+{
+ "base": "00.13/src/ps2_gs_rasterizer.cpp",
+ "baseSHA256": "7dd576d32385b9e6aec5b47339dc3c80a2879fb97070c414fc4fa3730e4dc674",
+ "sha256": "7a8997ee27da1a7c03575f97fff6f18c64edbf4a003c9d8965da92cc634c6826",
+ "edits": [
+  [
+   284,
+   284,
+   "    struct FilterCell{\n        int x{},y{};bool valid=false;uint32_t pixels[4]{};\n    };\n    thread_local FilterCell* t_filterCell=nullptr;\n    struct FilterScope{\n        FilterCell local;FilterCell* saved=t_filterCell;\n        explicit FilterScope(bool active){t_filterCell=active?&local:nullptr;}\n        ~FilterScope(){t_filterCell=saved;}\n    };\n"
+  ],
+  [
+   1856,
+   1857,
+   "    if (!tex1UsesLinearFilter(ctx.tex1) || (xbFastGeometry() && xbCoarseTexture() && (gs->m_prim.type==GS_PRIM_TRIANGLE || gs->m_prim.type==GS_PRIM_TRISTRIP || gs->m_prim.type==GS_PRIM_TRIFAN)))\n"
+  ],
+  [
+   1870,
+   1875,
+   "    uint32_t c00,c10,c01,c11;\n    if(t_filterCell && t_filterCell->valid && t_filterCell->x==u0 && t_filterCell->y==v0){\n        const auto* p=t_filterCell->pixels;\n        c00=p[0];c10=p[1];c01=p[2];c11=p[3];\n    }else{\n        const bool adjacent=t_filterCell && t_filterCell->valid && int64_t(t_filterCell->x)+1==u0 && t_filterCell->y==v0;\n        c00=adjacent?t_filterCell->pixels[1]:samplePoint(u0,v0);\n        c01=adjacent?t_filterCell->pixels[3]:samplePoint(u0,v1);\n        c10=samplePoint(u1,v0);c11=samplePoint(u1,v1);\n        if(t_filterCell){\n            t_filterCell->valid=true;t_filterCell->x=u0;t_filterCell->y=v0;\n            auto* p=t_filterCell->pixels;p[0]=c00;p[1]=c10;p[2]=c01;p[3]=c11;\n        }\n    }\n"
+  ],
+  [
+   2597,
+   2598,
+   "    const bool independentSampling=fast && gs->m_prim.tme && maxX-minX>=4 &&\n"
+  ],
+  [
+   2599,
+   2599,
+   "    const bool coarse=independentSampling && xbCoarseTexture();\n"
+  ],
+  [
+   2606,
+   2606,
+   "        FilterScope filter(independentSampling && !coarse && tex1UsesLinearFilter(ctx.tex1));\n"
+  ],
+  [
+   2826,
+   2827,
+   "    snprintf(line,sizeof line,\"XB14 triangles bands=%llu ropCovered=%llu earlyReject=%llu textureSamples=%llu groupReuse=%llu spriteShader cache/draws/hits/misses=%llu/%llu/%llu gpu batches/draws/fallbackDraws/fail/commitUs=%llu/%llu/%llu/%llu/%llu\",\n"
+  ],
+  [
+   2829,
+   2832,
+   "    snprintf(line,sizeof line,\"XB14 decodedTexture hits/misses/replacements/decodeUs=%llu/%llu/%llu/%llu parallelLiveSprites=%llu packetRasterWallUs=%llu\",texHits.load(),texMiss.load(),texInvalid.load(),texDecodeUs.load(),spriteParallel.load(),batchWallUs.load());reoRetailMark(line);\n    snprintf(line,sizeof line,\"XB14 high-index draws 8H/4HL/4HH=%llu/%llu/%llu\",highFormatDraws[0].load(),highFormatDraws[1].load(),highFormatDraws[2].load());reoRetailMark(line);\n    snprintf(line,sizeof line,\"XB14 TFX rejected triangles batch/tests/format/alias-or-coordinates/cache/device=%llu/%llu/%llu/%llu/%llu/%llu\",\n"
+  ],
+  [
+   2834,
+   2835,
+   "    snprintf(line,sizeof line,\"XB14 previous batch limits, inclusive singleton/runs/bounds/tiny/sparse/frame/fog/aa=%llu/%llu/%llu/%llu/%llu/%llu/%llu/%llu\",\n        oldBatchLimits[0].load(),oldBatchLimits[1].load(),oldBatchLimits[2].load(),oldBatchLimits[3].load(),oldBatchLimits[4].load(),oldBatchLimits[5].load(),oldBatchLimits[6].load(),oldBatchLimits[7].load());\n    reoRetailMark(line);\n    int n=snprintf(line,sizeof line,\"XB14 CPU triangle pipeline bins indexed by texture + 2*blend + 4*Z + 8*DATE\");\n"
+  ]
+ ]
+}

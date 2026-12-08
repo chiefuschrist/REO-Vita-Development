@@ -1,0 +1,107 @@
+{
+ "base": "00.15/src/ps2_gs_gpu.cpp",
+ "baseSHA256": "aa872a43706987aff39575bed7cb0b1afcfd75d81a7445f9c0edd7014e53ea4d",
+ "sha256": "81c7041db0e6ae3bcdbe5a1a3bb17c335f34f6068e898266d0435f7f3961f671",
+ "edits": [
+  [
+   4,
+   4,
+   "uint64_t xbKickCount();void xbRasterTransportReport();\nvoid reoRetailMark(const char*);\n"
+  ],
+  [
+   24,
+   24,
+   "#include \"hw_pipeline.h\"\n"
+  ],
+  [
+   34,
+   34,
+   "uint64_t xbScanStore(const GSFrameReg&,unsigned,unsigned,unsigned,unsigned);\nint xbFlipScan(uint64_t);void xbSoftwareScan();\nbool xbPresent(const uint32_t*,uint32_t,uint32_t);\n"
+  ],
+  [
+   136,
+   136,
+   "    thread_local uint64_t capturedScan=0;\n"
+  ],
+  [
+   143,
+   143,
+   "        uint64_t scanToken=0;\n"
+  ],
+  [
+   167,
+   167,
+   "#include \"workload.inc\"\n"
+  ],
+  [
+   671,
+   671,
+   "                captureItem(gs,item,followers);\n"
+  ],
+  [
+   710,
+   711,
+   "                capturedScan=0;gs->latchHostPresentationFrame();\n"
+  ],
+  [
+   714,
+   715,
+   "                frame->scanToken=capturedScan;\n                bool valid; {XbTimer copy(Copy); valid = capturedScan || gs->copyLatchedHostPresentationFrame(frame->pixels, frame->width, frame->height,\n"
+  ],
+  [
+   1896,
+   1898,
+   "        if(!useLocalMemoryLayout || end>m_vramSize)xbResidentFlush(XbBoundary::Display);\n        else xbReadRegion(first,end-first,XbBoundary::Display);\n"
+  ],
+  [
+   2023,
+   2023,
+   "    if(requestEndHash){\n        xbResidentFlush(XbBoundary::Reset);endVramHash=2166136261u;\n        for(unsigned i=0;i<m_vramSize;++i){endVramHash^=m_vram[i];endVramHash*=16777619u;}\n        return;\n    }\n    if(snapshotIO){\n        auto& io=*snapshotIO;\n        xbResidentFlush(XbBoundary::Reset);\n        if(m_vramSize!=(4u<<20)){io.valid=false;return;}\n        io.bytes(m_vram,m_vramSize);\n        io.field(m_ctx);\n        io.field(m_prim);\n        io.field(m_curR);\n        io.field(m_curG);\n        io.field(m_curB);\n        io.field(m_curA);\n        io.field(m_curQ);\n        io.field(m_curS);\n        io.field(m_curT);\n        io.field(m_curU);\n        io.field(m_curV);\n        io.field(m_curFog);\n        io.field(m_prmodecont);\n        io.field(m_pabe);\n        io.field(m_texa);\n        io.field(m_texclut);\n        io.field(m_bitbltbuf);\n        io.field(m_trxpos);\n        io.field(m_trxreg);\n        io.field(m_trxdir);\n        io.field(m_hwregX);\n        io.field(m_hwregY);\n        io.field(m_vtxQueue);\n        io.field(m_vtxCount);\n        io.field(m_vtxIndex);\n        io.field(m_lastDisplayBaseBytes);\n        io.field(m_preferredDisplaySourceFrame);\n        io.field(m_preferredDisplayDestFbp);\n        io.field(m_hasPreferredDisplaySource);\n        io.field(s_gifPendingImageBytes);\n        uint32_t len=m_localToHostBuffer.size(),pos=m_localToHostReadPos;io.field(len);io.field(pos);\n        if(!io.valid || len>(1u<<20) || pos>len || m_vtxCount<0 || m_vtxCount>kMaxVerts || m_vtxIndex<0){io.valid=false;return;}\n        if(io.reading){m_localToHostBuffer.resize(len);m_localToHostReadPos=pos;}\n        io.bytes(m_localToHostBuffer.data(),len);return;\n    }\n"
+  ],
+  [
+   2197,
+   2197,
+   "    if(xbGpuFirst() && t_displayCapture && !publicationProbeEnabled() && !applyFieldMode &&\n       !m_hasPreferredDisplaySource && !std::getenv(\"REO_BLACK_FRAME_FALLBACK\")){\n        bool identical=validCrt1 && validCrt2 && !pmode.slbg && vbDispfb1==vbDispfb2 && width1==width2 && height1==height2;\n        if(identical || (validCrt1!=validCrt2)){\n            const auto& f=validCrt1?displayFrame1:displayFrame2;const auto& o=validCrt1?displayOrigin1:displayOrigin2;\n            capturedScan=xbScanStore(f,o.x,o.y,validCrt1?width1:width2,validCrt1?height1:height2);\n            if(capturedScan){m_hasHostPresentationFrame=false;return;}\n        }\n    }\n"
+  ],
+  [
+   2554,
+   2554,
+   "    if(frame && frame->scanToken){\n        if(last && last->scanToken==frame->scanToken){xbAdd(Reuse);return 0;}\n        if(xbFlipScan(frame->scanToken)){::xbNewFrame();++xbPresented;last=frame;return 1;}\n        return 0;\n    }\n"
+  ],
+  [
+   2563,
+   2563,
+   "    if(xbGpuFirst())xbSoftwareScan();\n"
+  ],
+  [
+   3382,
+   3383,
+   "        if(!replayingGs)gsBackendCompletedEvent(m_privRegs, 0x60, value);\n"
+  ],
+  [
+   3386,
+   3387,
+   "        if(!replayingGs)gsBackendCompletedEvent(m_privRegs, 0x61, value);\n"
+  ],
+  [
+   3390,
+   3391,
+   "        if(!replayingGs)gsBackendCompletedEvent(m_privRegs, 0x62, value);\n"
+  ],
+  [
+   3961,
+   3962,
+   "    if(xbResidentMode())xbCpuBoundary(m_ctx[contextIndex!=0],m_prim,0,0,0,0,4,7);\n"
+  ],
+  [
+   3977,
+   3978,
+   "    if(xbResidentMode())xbCpuBoundary(activeContext(),m_prim,0,0,0,0,4,7);\n"
+  ],
+  [
+   4104,
+   4104,
+   "}\nbool xbReplayWorkload(){\n    if(!g_gsInstance || !gsThreadEnabled())return false;\n    auto ok=std::make_shared<bool>(false);\n    return gsBackendControl([ok]{*ok=replayWork(g_gsInstance);}) && *ok;\n"
+  ]
+ ]
+}

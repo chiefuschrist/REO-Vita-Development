@@ -1,0 +1,247 @@
+{
+ "base": "00.11/src/ps2_gs_rasterizer.cpp",
+ "baseSHA256": "5d9d2da3872e281420b9e613b9bb1b51189c230173191611d8f49a39d4fe0044",
+ "sha256": "7dd576d32385b9e6aec5b47339dc3c80a2879fb97070c414fc4fa3730e4dc674",
+ "edits": [
+  [
+   5,
+   5,
+   "#include \"geometry.h\"\n#include \"hw_pipeline.h\"\n"
+  ],
+  [
+   36,
+   36,
+   "#include \"geometry_stats.inc\"\n    bool highIndexed(unsigned psm){return psm==GS_PSM_T8H || psm==GS_PSM_T4HL || psm==GS_PSM_T4HH;}\n    unsigned highIndex(uint32_t word,unsigned psm){\n        if(psm==GS_PSM_T8H)return word>>24;\n        return (word>>(psm==GS_PSM_T4HH?28:24))&15;\n    }\n"
+  ],
+  [
+   40,
+   41,
+   "        std::array<std::array<GSVertex,3>,192> triangles{};\n        std::array<XbDrawState,192> states{};\n"
+  ],
+  [
+   64,
+   65,
+   "            return (xbGpuGeometry() || (value&&std::atoi(value)!=0))&&\n"
+  ],
+  [
+   959,
+   960,
+   "                              int minX, int minY, int maxX, int maxY, bool nativeTargets=false)\n"
+  ],
+  [
+   968,
+   969,
+   "            (ctx.frame.psm != GS_PSM_CT32 && ctx.frame.psm != GS_PSM_CT24 && !(nativeTargets && xbIs16(ctx.frame.psm))) ||\n"
+  ],
+  [
+   972,
+   973,
+   "        const auto outputRange = [&](uint64_t base,int pageHeight) {\n"
+  ],
+  [
+   974,
+   976,
+   "                (base + uint64_t(minY / pageHeight) * width + uint64_t(minX / 64)) * 8192u,\n                (base + uint64_t(maxY / pageHeight) * width + uint64_t(maxX / 64) + 1u) * 8192u};\n"
+  ],
+  [
+   977,
+   978,
+   "        const TriangleByteRange frame = outputRange(ctx.frame.fbp,xbIs16(ctx.frame.psm)?64:32);\n"
+  ],
+  [
+   984,
+   985,
+   "            if ((format > 1u && !(nativeTargets && xbIs16(format))) || test == 0u) return false;\n"
+  ],
+  [
+   987,
+   988,
+   "                depth = outputRange(ctx.zbuf & 511u,xbIs16(format)?64:32);\n"
+  ],
+  [
+   1166,
+   1166,
+   "    if(gs->m_prim.tme && highIndexed(gs->activeContext().tex0.psm) && xbFastGeometry()){\n        unsigned fmt=gs->activeContext().tex0.psm;\n        ++highFormatDraws[fmt==GS_PSM_T8H?0:fmt==GS_PSM_T4HL?1:2];\n    }\n    if(gs->m_prim.type==GS_PRIM_TRIANGLE || gs->m_prim.type==GS_PRIM_TRISTRIP || gs->m_prim.type==GS_PRIM_TRIFAN){\n        extern void xbGeometryKick(); xbGeometryKick();\n    }\n"
+  ],
+  [
+   1334,
+   1335,
+   "                struct PacketClock{\n                    uint64_t start=sceKernelGetProcessTimeWide();\n                    ~PacketClock(){batchWallUs+=sceKernelGetProcessTimeWide()-start;}\n                } packetClock;\n                auto& context=gs->activeContext();\n                struct RestoreState{\n                    GSContext& c;GSPrimReg& prim;XbDrawState saved;\n                    ~RestoreState(){saved.apply(c,prim);}\n                } restore{context,gs->m_prim,{context.alpha,context.fba,gs->m_prim.iip,gs->m_prim.abe}};\n                batch.states[0].apply(context,gs->m_prim);\n                unsigned runs=1;\n                for(unsigned i=1;i<count;++i)runs+=!(batch.states[i]==batch.states[i-1]);\n                const bool homogeneous=runs==1;\n"
+  ],
+  [
+   1338,
+   1339,
+   "                std::array<std::pair<int,int>,192> rowBounds{};\n"
+  ],
+  [
+   1354,
+   1354,
+   "#include \"triangle_batch.inc\"\n"
+  ],
+  [
+   1355,
+   1356,
+   "                bool parallel=homogeneous&&geometry&&count>=8&&work>=4096&&y1-y0>=16;\n"
+  ],
+  [
+   1367,
+   1373,
+   "                            const PixelDepthScope primitiveDepth;\n"
+  ],
+  [
+   1381,
+   1387,
+   "                        const PixelDepthScope primitiveDepth;\n                        batch.states[i].apply(context,gs->m_prim);\n"
+  ],
+  [
+   1393,
+   1393,
+   "            b.states[b.count]={ctx.alpha,ctx.fba,gs->m_prim.iip,gs->m_prim.abe};\n"
+  ],
+  [
+   1802,
+   1802,
+   "        if(highIndexed(tex.psm) && xbFastGeometry()){\n            uint32_t word=readTexelPSMCT32(gs,tex.tbp0,tex.tbw,sampleU,sampleV);\n            return lookupCLUT(gs,highIndex(word,tex.psm),tex.cbp,tex.cpsm,tex.csm,tex.csa,\n                              tex.psm==GS_PSM_T8H?GS_PSM_T8:GS_PSM_T4);\n        }\n"
+  ],
+  [
+   1830,
+   1831,
+   "    if (!tex1UsesLinearFilter(ctx.tex1) || (xbFastGeometry() && (gs->m_prim.type==GS_PRIM_TRIANGLE || gs->m_prim.type==GS_PRIM_TRISTRIP || gs->m_prim.type==GS_PRIM_TRIFAN)))\n"
+  ],
+  [
+   2258,
+   2260,
+   "            const bool reuse=xbFastGeometry();\n            const bool indexed=tex.psm==GS_PSM_T4||tex.psm==GS_PSM_T8;\n            const bool independent=spritePixels>=1024 && (indexed || (reuse && spritePixels>=32768)) &&\n                spriteTextureDepthParallelSafe(ctx,gs->m_texclut,gs->m_vramSize,drawX0,drawY0,drawX1,drawY1,u0f,v0f,u1f,v1f);\n            if(independent && indexed){\n"
+  ],
+  [
+   2264,
+   2264,
+   "            const SpriteTap* columns=xSamples.data();\n            const uint32_t* palette=t_clutCache.valid?t_clutCache.table:nullptr;\n"
+  ],
+  [
+   2271,
+   2271,
+   "                if(highIndexed(tex.psm) && reuse){\n                    uint32_t word=readTexelPSMCT32(gs,tex.tbp0,tex.tbw,sampleU,sampleV);\n                    return lookupCLUT(gs,highIndex(word,tex.psm),tex.cbp,tex.cpsm,tex.csm,tex.csa,\n                                      tex.psm==GS_PSM_T8H?GS_PSM_T8:GS_PSM_T4);\n                }\n"
+  ],
+  [
+   2274,
+   2276,
+   "                    if (palette)\n                        return palette[idx & 0xFFu];\n"
+  ],
+  [
+   2287,
+   2289,
+   "                    if (palette)\n                        return palette[idx];\n"
+  ],
+  [
+   2294,
+   2295,
+   "            auto rows=[&](int begin,int end){\n            uint32_t lastValue=0;SolidOutput lastOutput{};unsigned lastAlpha=0,hits=0,misses=0;\n            bool haveValue=false;\n            for(int y=begin;y<=end;++y){\n"
+  ],
+  [
+   2302,
+   2303,
+   "                    const auto& u=columns[i];\n"
+  ],
+  [
+   2310,
+   2310,
+   "                    if(reuse && haveValue && t==lastValue){\n                        ops.store(loc,lastOutput,lastAlpha);++hits;continue;\n                    }\n"
+  ],
+  [
+   2312,
+   2313,
+   "                    auto out=ops.prepare(p);\n                    ops.store(loc,out,c.a);\n                    if(reuse){lastValue=t;lastOutput=out;lastAlpha=c.a;haveValue=true;++misses;}\n"
+  ],
+  [
+   2315,
+   2315,
+   "            if(reuse){spriteHit+=hits;spriteMiss+=misses;}\n            };\n            if(reuse)++spriteCacheDraws;\n            if(reuse && independent && spritePixels>=32768 && drawY1-drawY0>=16){\n                ++spriteParallel;RowPool::get().run(drawY0,drawY1,rows);\n            }else rows(drawY0,drawY1);\n"
+  ],
+  [
+   2451,
+   2452,
+   "            genericPixels >= 32768u && !(xbFastGeometry() && highIndexed(tex.psm)) && gClutApart && (gTxEnd <= gFbStart || gTxStart >= gFbEnd))\n"
+  ],
+  [
+   2493,
+   2493,
+   "    const bool fast=xbFastGeometry();\n    if(fast)++pipelineCounts[unsigned(gs->m_prim.tme)|(unsigned(gs->m_prim.abe)<<1)|(unsigned((ctx.test>>16)&1)<<2)|(unsigned((ctx.test>>14)&1)<<3)];\n"
+  ],
+  [
+   2517,
+   2517,
+   "    if(fast && (maxX<ctx.scissor.x0 || minX>ctx.scissor.x1 || maxY<ctx.scissor.y0 || minY>ctx.scissor.y1))return;\n"
+  ],
+  [
+   2534,
+   2535,
+   "    TrianglePaletteScope paletteScope(ctx, gs->m_vramSize, (fast || paletteCacheEnabled) && gs->m_prim.tme &&\n"
+  ],
+  [
+   2541,
+   2542,
+   "    const bool parallel = !t_batchVertices && (fast || parallelEnabled) && std::isfinite(denom) &&\n"
+  ],
+  [
+   2544,
+   2544,
+   "    const bool coarse=fast && gs->m_prim.tme && maxX-minX>=4 &&\n        triangleBatchSafe(ctx,gs->m_prim,triangleVertices,gs->m_texclut,gs->m_vramSize,minX,minY,maxX,maxY);\n"
+  ],
+  [
+   2554,
+   2555,
+   "        if (parallel && (fast || paletteCacheEnabled) && gs->m_prim.tme &&\n"
+  ],
+  [
+   2557,
+   2557,
+   "        SpriteOps ops(gs->m_vram,gs->m_vramSize,ctx,0,gs->m_prim.abe,gs->m_pabe);\n        ops.generic=true; // Triangle writePixel always uses the full ROP semantics.\n        bool direct=fast && ops.supported() && !probe.active;\n        if(direct && ((ops.date && ops.fb.format==1) || ops.cmp==0))return;\n        unsigned covered=0,killed=0,samples=0,reused=0;\n"
+  ],
+  [
+   2560,
+   2560,
+   "            int cachedGroup=-1;uint32_t lastTexel=0;\n"
+  ],
+  [
+   2561,
+   2569,
+   "#include \"triangle_lanes.inc\"\n"
+  ],
+  [
+   2573,
+   2574,
+   "                SpriteOps::Location location;\n                if(direct){\n                    ++covered;\n                    if(ops.zte)ops.z=std::min(ops.zmask,depthFromDouble(double(v0.z)+(double(v1.z)-v0.z)*w1+(double(v2.z)-v0.z)*w2));\n                    if(!ops.locate(x,y,location)){++killed;continue;}\n                }\n                if (!direct && earlyTests)\n"
+  ],
+  [
+   2610,
+   2610,
+   "                    uint32_t texel;\n                    if(coarse && cachedGroup==(x>>2)){texel=lastTexel;++reused;}\n                    else{\n"
+  ],
+  [
+   2631,
+   2632,
+   "                    texel = sampleTexture(gs, is, it, iq, iu, iv);\n                    if(fast)++samples;\n                    lastTexel=texel;cachedGroup=x>>2;\n                    }\n"
+  ],
+  [
+   2652,
+   2652,
+   "                if(direct){\n                    uint32_t p=r|(uint32_t(g)<<8)|(uint32_t(b)<<16)|(uint32_t(a)<<24);\n                    if(!ops.abe && !ops.fb.narrow() && !ctx.frame.fbmsk && !(ctx.test&1)){\n                        if(ops.depthWrite())memcpy(ops.ram+location.zo,&ops.z,ops.zb.format==1?3:ops.zb.bytes());\n                        if((ctx.fba&1) && ops.fb.format!=1)p|=0x80000000u;\n                        memcpy(ops.ram+location.fo,&p,4);\n                    }else ops.store(location,ops.prepare(p),a);\n                    continue;\n                }\n"
+  ],
+  [
+   2656,
+   2656,
+   "              }\n"
+  ],
+  [
+   2657,
+   2657,
+   "        }\n        if(fast){\n            ++triangleBands;triangleSamples+=samples;triangleReuse+=reused;triangleKilled+=killed;trianglePixels+=covered;\n            g_pxCalls.fetch_add(covered,std::memory_order_relaxed);\n"
+  ],
+  [
+   2743,
+   2743,
+   "\nvoid xbGeometryReport(){\n    char line[360];\n    snprintf(line,sizeof line,\"XB13 triangles bands=%llu ropCovered=%llu earlyReject=%llu textureSamples=%llu groupReuse=%llu spriteShader cache/draws/hits/misses=%llu/%llu/%llu gpu batches/draws/fallbackDraws/fail/commitUs=%llu/%llu/%llu/%llu/%llu\",\n        triangleBands.load(),trianglePixels.load(),triangleKilled.load(),triangleSamples.load(),triangleReuse.load(),spriteCacheDraws.load(),spriteHit.load(),spriteMiss.load(),gpuBatches.load(),gpuTriangles.load(),gpuFallback.load(),gpuFailure.load(),gpuCommitUs.load());\n    reoRetailMark(line);\n    snprintf(line,sizeof line,\"XB13 decodedTexture hits/misses/replacements/decodeUs=%llu/%llu/%llu/%llu parallelLiveSprites=%llu packetRasterWallUs=%llu\",texHits.load(),texMiss.load(),texInvalid.load(),texDecodeUs.load(),spriteParallel.load(),batchWallUs.load());reoRetailMark(line);\n    snprintf(line,sizeof line,\"XB13 high-index draws 8H/4HL/4HH=%llu/%llu/%llu\",highFormatDraws[0].load(),highFormatDraws[1].load(),highFormatDraws[2].load());reoRetailMark(line);\n    snprintf(line,sizeof line,\"XB13 TFX rejected triangles batch/tests/format/alias-or-coordinates/cache/device=%llu/%llu/%llu/%llu/%llu/%llu\",\n        hwReject[0].load(),hwReject[1].load(),hwReject[2].load(),hwReject[3].load(),hwReject[4].load(),hwReject[5].load());\n    reoRetailMark(line);\n    int n=snprintf(line,sizeof line,\"XB13 CPU triangle pipeline bins indexed by texture + 2*blend + 4*Z + 8*DATE\");\n    for(auto& bin:pipelineCounts)n+=snprintf(line+n,sizeof(line)-n,\" %llu\",bin.load());\n    reoRetailMark(line);\n}\n"
+  ]
+ ]
+}

@@ -1,0 +1,68 @@
+{
+ "base": "upstream/reference/RE-Outbreak-v1.0.21-rc1-Dependency-Sources/PS2Recomp/ps2xRuntime/src/lib/ps2_gs_rasterizer.cpp",
+ "baseSHA256": "e3d6f936e2b10d48d11821afef6a9a05c746edc454f2306e14263a59e453b1a5",
+ "sha256": "81e0925c97c527fe1afe6c107f3e8b76dcf8dcf42dd9c3e41be1b491270cedf9",
+ "edits": [
+  [
+   0,
+   0,
+   "#include \"xb_raster.h\"\n#include \"perf.h\"\n#include \"retail_boot_trace.h\"\nvoid ps2GsLatchBackendFailure(const char*);\nvoid ps2GsRequestWorkerStop();\nvoid xbRasterTransportReport();\n"
+  ],
+  [
+   1130,
+   1130,
+   "namespace { void rasterBarrier(); void packetBegin(); void packetEnd(); void countClass(unsigned); void countClipped(); }\n"
+  ],
+  [
+   1131,
+   1131,
+   "    packetBegin();\n"
+  ],
+  [
+   1138,
+   1138,
+   "    packetEnd();\n"
+  ],
+  [
+   1143,
+   1144,
+   "void ps2GsTriangleBatchBarrier(GS* gs) {rasterBarrier();if(triangleBatchEnabled())flushTriangleBatch(gs);}\n"
+  ],
+  [
+   1153,
+   1153,
+   "    countClass(gs->m_prim.type);\n    if(gs->m_prim.type!=GS_PRIM_SPRITE && xbRasterEnabled()){\n        rasterBarrier();\n        if(ps2GsWorkerStopRequested())return;\n    }\n"
+  ],
+  [
+   1155,
+   1156,
+   "        {if(triangleBatchEnabled())flushTriangleBatch(gs);}\n"
+  ],
+  [
+   1350,
+   1351,
+   "                            countClass(gs->m_prim.type);\n    if(gs->m_prim.type!=GS_PRIM_SPRITE && xbRasterEnabled()){\n        rasterBarrier();\n        if(ps2GsWorkerStopRequested())return;\n    }\n    const PixelDepthScope primitiveDepth;\n"
+  ],
+  [
+   1359,
+   1360,
+   "                        countClass(gs->m_prim.type);\n    if(gs->m_prim.type!=GS_PRIM_SPRITE && xbRasterEnabled()){\n        rasterBarrier();\n        if(ps2GsWorkerStopRequested())return;\n    }\n    const PixelDepthScope primitiveDepth;\n"
+  ],
+  [
+   1949,
+   1949,
+   "#include \"sprite_batch.inc\"\nnamespace {\nvoid packetBegin(){if(xbRasterEnabled() && xbIsGsWorker()){rasterBarrier();++packetDepth;}}\nvoid packetEnd(){if(xbRasterEnabled() && xbIsGsWorker()){rasterBarrier();--packetDepth;}}\nvoid countClass(unsigned type){\n    ++stats.classes[std::min(type,7u)];\n    if(!xbRasterEnabled())reject(Off);\n    else if(type!=GS_PRIM_SPRITE)reject(Other);\n}\nvoid countClipped(){if(xbRasterEnabled())reject(Empty);}\n}\n"
+  ],
+  [
+   1980,
+   1981,
+   "        countClipped();\n"
+  ],
+  [
+   2047,
+   2047,
+   "#include \"sprite_route.inc\"\n"
+  ]
+ ],
+ "baseTransform": "CRLF-to-LF"
+}

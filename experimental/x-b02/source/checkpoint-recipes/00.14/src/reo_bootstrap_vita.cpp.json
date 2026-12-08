@@ -1,0 +1,17 @@
+{
+ "base": "00.10/src/reo_bootstrap_vita.cpp",
+ "baseSHA256": "c09a8c6f8825a1019643b672ecc8d096faafe890f08f8bc20a52d7373d83aebe",
+ "sha256": "5ee8c3a744575a1898e574118b7c7af1cf3d6f0cd91066d721c83cb0b2271f2b",
+ "edits": [
+  [
+   1288,
+   1288,
+   "    extern bool xbEarlyGpuQualification();\n    extern bool xbFlag(const char*);\n"
+  ],
+  [
+   1297,
+   1297,
+   "    if(xbFlag(\"gxm-qualify\") || xbFlag(\"gxm-probe-only\")){\n        reoRetailMark(\"GPU early qualification dispatch to GS worker before ELF\");\n        bool ok=xbEarlyGpuQualification();\n        reoRetailMark(ok?\"GPU early qualification PASS\":\"GPU early qualification FAIL; qualified fallback only\");\n        if(xbFlag(\"gxm-probe-only\")){reoRetailMark(\"GPU probe-only complete\");return ok?0:1;}\n    }\n"
+  ]
+ ]
+}

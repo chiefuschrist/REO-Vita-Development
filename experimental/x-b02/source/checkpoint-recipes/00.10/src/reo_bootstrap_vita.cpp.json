@@ -1,0 +1,27 @@
+{
+ "base": "build/retail-runtime-p08b-source/reo_bootstrap_vita.cpp",
+ "baseSHA256": "05ed71b6b91353077df0518b1e59f9f8cb0ffdbae4e1c5f7f7ed047753351c65",
+ "sha256": "c09a8c6f8825a1019643b672ecc8d096faafe890f08f8bc20a52d7373d83aebe",
+ "edits": [
+  [
+   978,
+   978,
+   "#include \"card_boot.h\"\n"
+  ],
+  [
+   982,
+   983,
+   "        setenv(\"REO_MC0_ROOT\", xbNoSaveBoot() ? \"app0:eboot.bin/mc-disabled\" : \"ux0:data/REOXRT001/saves-file2\", 1) != 0) {\n"
+  ],
+  [
+   1341,
+   1342,
+   "    if (!xbNoSaveBoot()) fs::create_directories(paths.mcRoot);\n"
+  ],
+  [
+   1744,
+   1744,
+   "    xbInstallCardBoot(runtime);\n"
+  ]
+ ]
+}

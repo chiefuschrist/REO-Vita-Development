@@ -1,0 +1,12 @@
+{
+ "base": "00.07/src/ps2_gs_gpu.cpp",
+ "baseSHA256": "51c6bc7da596ca13e9cc174e24cabc1af841b8d3bc559ea7ed2298392e2b8751",
+ "sha256": "ba3b6bc246d20f271d68ace5e8dec31130b6dbb11450c479f851c07ec633ddd1",
+ "edits": [
+  [
+   1504,
+   1504,
+   "bool xbIsGsWorker() { return t_isGsWorker; }\n\n"
+  ]
+ ]
+}

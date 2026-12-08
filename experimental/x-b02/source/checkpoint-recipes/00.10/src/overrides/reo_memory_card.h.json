@@ -1,0 +1,17 @@
+{
+ "base": "upstream/reference/reo-1.0.21-rc1/reo-1.0.21-rc1/recomp/overrides/reo_memory_card.h",
+ "baseSHA256": "0226b477aee292bcf47e4f3987f3744202fe9fd834f58c4e639e26c078ff2c77",
+ "sha256": "6fd3c2247ae4cf6938e0a7b05d91b2c2255adb13bf3a831aeac4641ac0cf57bc",
+ "edits": [
+  [
+   1,
+   1,
+   "#include \"card_boot.h\"\n"
+  ],
+  [
+   8,
+   9,
+   "    static memory_card::Service cards({xbNoSaveBoot() ? std::filesystem::path{} : PS2Runtime::getIoPaths().mcRoot, {}});\n"
+  ]
+ ]
+}

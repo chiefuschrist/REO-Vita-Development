@@ -1,0 +1,62 @@
+{
+ "base": "upstream/reference/reo-1.0.21-rc1/reo-1.0.21-rc1/runtime/input/input.cpp",
+ "baseSHA256": "60c833e0a1e3252b512820854a4db6d13db954be9288b8ef563494569c7d23fa",
+ "sha256": "fa2f494ccee4071fa14376cdce5e483bcc52381ad43eff9dab5df8881e3a7f45",
+ "edits": [
+  [
+   0,
+   1,
+   "// Vita implementation of the recovered runtime/input/input.h feeder interface.\n#include \"runtime/input/input.h\"\n#include \"retail_boot_trace.h\"\n#include <psp2/ctrl.h>\n#include <algorithm>\n#include <array>\n"
+  ],
+  [
+   2,
+   6,
+   "#include <mutex>\n"
+  ],
+  [
+   7,
+   27,
+   "namespace {\nusing namespace reo;\nconstexpr uint16_t owned = PS2_START | PS2_SELECT | PS2_UP | PS2_DOWN | PS2_LEFT | PS2_RIGHT |\n    PS2_TRIANGLE | PS2_CROSS | PS2_CIRCLE | PS2_SQUARE | PS2_L1 | PS2_R1;\nstatic_assert(unsigned(SCE_CTRL_START)==PS2_START && unsigned(SCE_CTRL_SQUARE)==PS2_SQUARE &&\n              unsigned(SCE_CTRL_CROSS)==PS2_CROSS && unsigned(SCE_CTRL_CIRCLE)==PS2_CIRCLE &&\n              unsigned(SCE_CTRL_TRIANGLE)==PS2_TRIANGLE && unsigned(SCE_CTRL_SELECT)==PS2_SELECT &&\n              unsigned(SCE_CTRL_UP)==PS2_UP && unsigned(SCE_CTRL_DOWN)==PS2_DOWN &&\n              unsigned(SCE_CTRL_LEFT)==PS2_LEFT && unsigned(SCE_CTRL_RIGHT)==PS2_RIGHT);\nuint16_t mapButtons(uint32_t raw) {\n    uint16_t value=raw & (owned & ~(PS2_L1|PS2_R1));\n    if(raw & (SCE_CTRL_LTRIGGER|SCE_CTRL_L1)) value |= PS2_L1;\n    if(raw & (SCE_CTRL_RTRIGGER|SCE_CTRL_R1)) value |= PS2_R1;\n    return value;\n}\nstruct Transport {\n    std::mutex lock;\n    std::array<uint16_t,64> changes{};\n    unsigned head{}, count{}, lost{}, polls{}, samples{}, reads{}, acknowledged{}, errors{};\n    unsigned rawLogs{}, readLogs{};\n    uint32_t raw{};\n    uint16_t physical{}, lastRead=0xffff;\n    uint64_t timestamp{};\n    bool available{};\n    uint8_t lx=128, ly=128, rx=128, ry=128;\n    uint16_t next() const { return count ? changes[head] : physical; }\n    void change(uint16_t mask) {\n        if(mask==physical) return;\n        physical=mask;\n        if(count==changes.size()){\n            // Retain the oldest pending edges and always converge to the live state.\n            changes[(head+count-1)%changes.size()]=mask;\n            ++lost;\n        } else {\n            changes[(head+count)%changes.size()]=mask;\n            ++count;\n"
+  ],
+  [
+   29,
+   30,
+   "};\nTransport pad;\n}\n"
+  ],
+  [
+   31,
+   37,
+   "bool reo::Input::init() {\n    for(auto& p:m_pads) p.reset();\n    int mode=sceCtrlSetSamplingMode(SCE_CTRL_MODE_ANALOG);\n    char line[96];snprintf(line,sizeof line,\"PAD Vita port=0 analog init=%d source=DBCMAN feeder\",mode);\n    reoRetailMark(line);\n    m_initialized=true;\n"
+  ],
+  [
+   39,
+   39,
+   "void reo::Input::shutdown(){ m_initialized=false; }\nvoid reo::Input::update_controllers_only(){update();}\nstd::optional<reo::NativeInputSnapshot> reo::Input::poll_native(bool){return std::nullopt;}\nstd::optional<reo::NativeInputSnapshot> reo::Input::poll_native_window(void*){return std::nullopt;}\n"
+  ],
+  [
+   40,
+   43,
+   "void reo::Input::update() {\n    if(!m_initialized) return;\n    SceCtrlData history[8]{};\n    int n=sceCtrlPeekBufferPositive(0,history,8);\n    char line[196]{};\n    {\n        std::lock_guard<std::mutex> guard(pad.lock);\n        ++pad.polls;\n        bool wasAvailable=pad.available;\n        uint32_t lastRaw=pad.raw;\n        uint16_t down=0,up=0;\n        uint8_t lastZone=(pad.lx/64)*4+pad.ly/64;\n        if(n>0 && n<=8){\n            std::sort(history,history+n,[](const auto& a,const auto& b){return a.timeStamp<b.timeStamp;});\n            for(int i=wasAvailable?0:n-1;i<n;++i){\n                auto& s=history[i];\n                if(pad.samples && s.timeStamp<=pad.timestamp) continue;\n                ++pad.samples;\n                pad.timestamp=s.timeStamp;\n                pad.raw=s.buttons;\n                pad.available=!(s.buttons&SCE_CTRL_INTERCEPTED);\n                if(!pad.available){ pad.head=pad.count=0; pad.physical=0; continue; }\n                auto mapped=mapButtons(s.buttons);\n                down |= mapped & ~pad.physical;\n                up |= pad.physical & ~mapped;\n                pad.change(mapped);\n                pad.lx=s.lx;pad.ly=s.ly;pad.rx=s.rx;pad.ry=s.ry;\n            }\n        } else {\n            ++pad.errors; pad.available=false; pad.raw=0; pad.head=pad.count=0; pad.physical=0;\n        }\n        auto& p=m_pads[0];\n        p.reset();\n        if(pad.available){\n            p.buttons=uint16_t(~pad.next());\n            p.left_x=pad.lx;p.left_y=pad.ly;p.right_x=pad.rx;p.right_y=pad.ry;\n        }\n        if(pad.rawLogs<100 && (pad.polls==1 || pad.available!=wasAvailable || pad.raw!=lastRaw || down || up ||\n                               (pad.rawLogs<20 && lastZone!=(pad.lx/64)*4+pad.ly/64))){\n            ++pad.rawLogs;\n            snprintf(line,sizeof line,\"PAD sample peek=%d available=%d vita=%08x physical=%04x down/up=%04x/%04x recordLow=%04x LX/LY=%u/%u RX/RY=%u/%u queue=%u\",\n                     n,pad.available,pad.raw,pad.physical,down,up,p.buttons,p.left_x,p.left_y,p.right_x,p.right_y,pad.count);\n        }\n    }\n    if(*line) reoRetailMark(line);\n"
+  ],
+  [
+   45,
+   54,
+   "// Called after the real, successful port-zero report copy. Other ports, queries,\n// profile reads, failed reads and feeder publications never drain an edge.\nvoid xbPadGuestRead(uint16_t activeLow) {\n    char line[128]{};\n    {\n        std::lock_guard<std::mutex> guard(pad.lock);\n        ++pad.reads;\n        uint16_t seen=(~activeLow)&owned;\n        if(pad.count && pad.next()==seen){\n            pad.head=(pad.head+1)%pad.changes.size(); --pad.count; ++pad.acknowledged;\n        }\n        if(pad.readLogs<96 && (pad.reads==1 || activeLow!=pad.lastRead)){\n            ++pad.readLogs;\n            snprintf(line,sizeof line,\"PAD guest read pc=0012b0d8 bytes=18 wireLow=%04x held=%04x pending=%u\",activeLow,seen,pad.count);\n        }\n        pad.lastRead=activeLow;\n"
+  ],
+  [
+   55,
+   65,
+   "    if(*line) reoRetailMark(line);\n}\nvoid xbPadReport() {\n    char line[192];\n    {\n        std::lock_guard<std::mutex> guard(pad.lock);\n        snprintf(line,sizeof line,\"PAD polls=%u samples=%u errors=%u raw=%08x reads=%u wireLow=%04x ack=%u pending=%u coalesced=%u\",\n                 pad.polls,pad.samples,pad.errors,pad.raw,pad.reads,pad.lastRead,pad.acknowledged,pad.count,pad.lost);\n"
+  ],
+  [
+   66,
+   72,
+   "    reoRetailMark(line);\n"
+  ],
+  [
+   73,
+   298,
+   ""
+  ]
+ ]
+}

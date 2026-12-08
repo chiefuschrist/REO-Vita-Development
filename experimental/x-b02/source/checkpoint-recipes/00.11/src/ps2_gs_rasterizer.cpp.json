@@ -1,0 +1,6 @@
+{
+ "base": "00.09/src/ps2_gs_rasterizer.cpp",
+ "baseSHA256": "5d9d2da3872e281420b9e613b9bb1b51189c230173191611d8f49a39d4fe0044",
+ "sha256": "5d9d2da3872e281420b9e613b9bb1b51189c230173191611d8f49a39d4fe0044",
+ "edits": []
+}

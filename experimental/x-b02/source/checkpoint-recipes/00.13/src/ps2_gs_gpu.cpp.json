@@ -1,0 +1,32 @@
+{
+ "base": "00.08/src/ps2_gs_gpu.cpp",
+ "baseSHA256": "ba3b6bc246d20f271d68ace5e8dec31130b6dbb11450c479f851c07ec633ddd1",
+ "sha256": "3cc6104fc841c8e15828bc1079312c046be10821a22bc255932451753ffa302f",
+ "edits": [
+  [
+   0,
+   0,
+   "#include \"geometry.h\"\nvoid xbValidFrame();\nvoid xbNewFrame();\n"
+  ],
+  [
+   690,
+   691,
+   "                if(valid){++xbCompleted;::xbValidFrame();}\n"
+  ],
+  [
+   2514,
+   2515,
+   "    ::xbNewFrame();++xbPresented;last=std::move(frame);return 1;\n"
+  ],
+  [
+   2703,
+   2704,
+   "    if(!(xbGpuGeometry() && (regDesc==0 || regDesc==0xe || regDesc==0xf)) && regDesc!=1&&regDesc!=2&&regDesc!=3&&regDesc!=4&&regDesc!=5&&regDesc!=0xA&&regDesc!=0xC&&regDesc!=0xD)\n"
+  ],
+  [
+   2900,
+   2901,
+   "    if(!batchVertexRegister(regAddr)){\n        bool snapshotState=false;\n        if(xbGpuGeometry() && t_isGsWorker){\n            // ALPHA, FBA and IIP/ABE are captured per triangle. PRIM still\n            // resets the strip/fan assembler in the original register switch.\n            const bool tri=m_prim.type==GS_PRIM_TRIANGLE || m_prim.type==GS_PRIM_TRISTRIP || m_prim.type==GS_PRIM_TRIFAN;\n            snapshotState=tri && (regAddr==GS_REG_ALPHA_1 || regAddr==GS_REG_ALPHA_2 ||\n                          regAddr==GS_REG_FBA_1 || regAddr==GS_REG_FBA_2);\n            if(regAddr==GS_REG_PRIM){\n                unsigned current=unsigned(m_prim.type)|(m_prim.tme<<4)|(m_prim.fge<<5)|\n                    (m_prim.aa1<<7)|(m_prim.fst<<8)|(m_prim.ctxt<<9)|(m_prim.fix<<10);\n                snapshotState=(m_prim.type==GS_PRIM_TRIANGLE || m_prim.type==GS_PRIM_TRISTRIP ||\n                               m_prim.type==GS_PRIM_TRIFAN) && current==(unsigned(value)&0x7b7u);\n            }\n        }\n        if(!snapshotState)ps2GsTriangleBatchBarrier(this);\n    }\n"
+  ]
+ ]
+}

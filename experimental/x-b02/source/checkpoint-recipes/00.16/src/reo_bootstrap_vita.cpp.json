@@ -1,0 +1,12 @@
+{
+ "base": "00.15/src/reo_bootstrap_vita.cpp",
+ "baseSHA256": "5ee8c3a744575a1898e574118b7c7af1cf3d6f0cd91066d721c83cb0b2271f2b",
+ "sha256": "7b5e245c230f7a0eaec924682990d0e36c6caeac172f95e640e85f36b70430fe",
+ "edits": [
+  [
+   1305,
+   1305,
+   "    if(xbFlag(\"replay-gs\")){\n        extern bool xbReplayWorkload();bool ok=xbReplayWorkload();\n        reoRetailMark(ok?\"XB16 replay returned before retail ELF load\":\"XB16 replay unavailable or invalid\");\n        return ok?0:1;\n    }\n"
+  ]
+ ]
+}

@@ -1,0 +1,12 @@
+{
+ "base": "00.10/src/reo_hw_bridge.cpp",
+ "baseSHA256": "5d1a94ed81ee7d00b0c1bd6d2ade779d42cfd2da7b0baf29a984478d2e92711f",
+ "sha256": "bfa060c23d3131e39bade866a894a29dd3785e69f6689be0ab154d23fa7c3830",
+ "edits": [
+  [
+   3704,
+   3704,
+   "                    static std::atomic<unsigned> replies{};\n                    if (++replies <= 2)\n                        reoRetailMark(\"PAD DBCMAN rpc=8000131a command=0101800c reply count=1 stable=1 result=0\");\n"
+  ]
+ ]
+}
