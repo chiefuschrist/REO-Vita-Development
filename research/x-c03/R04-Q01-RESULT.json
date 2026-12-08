@@ -1,0 +1,100 @@
+{
+  "schema_version": "1.0",
+  "task_id": "X-C03-R04-Q01",
+  "spec_ref": "f665e1cf6adad3ad9538bde4c4f5016bfe3a2dfd:tasks/X-C03-R04-QUALIFICATION.md (issue #9)",
+  "base_commit": "f665e1cf6adad3ad9538bde4c4f5016bfe3a2dfd",
+  "candidate_commit": null,
+  "outcome": "partial",
+  "agent": {
+    "role": "research / source review",
+    "model": "GPT-6.2",
+    "client": "ChatGPT GitHub connector"
+  },
+  "changed_paths": [
+    "research/x-c03/R04-Q01-PLATFORM.md",
+    "research/x-c03/R04-Q01-RESULT.json"
+  ],
+  "checks": [
+    {
+      "command": "Read pinned Core workflow, status and contract; read project task and issue",
+      "environment": "GitHub connector",
+      "evidence_class": "source_inspection",
+      "status": "pass",
+      "observed": "Manual contract, bounded research, no paid dispatch",
+      "evidence_ref": "28edb8abbef4db562ede6f96dab789bba0fb038b"
+    },
+    {
+      "command": "Read pinned VitaSDK header, import DB and sysmodule header",
+      "environment": "GitHub connector",
+      "evidence_class": "source_inspection",
+      "status": "pass",
+      "observed": "API and 3.60 imports confirmed; installed SDK unknown",
+      "evidence_ref": "c00157c2abd6dfa05c126e7f2f4efb29e8431ba6"
+    },
+    {
+      "command": "Inspect pinned libco, Vita3K and Arm AAPCS32 sources",
+      "environment": "GitHub connector",
+      "evidence_class": "source_inspection",
+      "status": "pass",
+      "observed": "Wrapper concerns; emulator limitations; ABI test requirements",
+      "evidence_ref": "research/x-c03/R04-Q01-PLATFORM.md"
+    },
+    {
+      "command": "Local SDK inventory and native link",
+      "environment": "Owner Mac SDK unavailable",
+      "evidence_class": "native_build",
+      "status": "blocked",
+      "observed": "No local toolchain access or compilation",
+      "evidence_ref": "research/x-c03/R04-Q01-PLATFORM.md"
+    }
+  ],
+  "acceptance": [
+    {
+      "id": "Q01",
+      "status": "blocked",
+      "evidence_ref": "research/x-c03/R04-Q01-PLATFORM.md"
+    },
+    {
+      "id": "Q02",
+      "status": "not_run",
+      "evidence_ref": null
+    },
+    {
+      "id": "Q03",
+      "status": "not_run",
+      "evidence_ref": null
+    },
+    {
+      "id": "Q04",
+      "status": "not_run",
+      "evidence_ref": null
+    },
+    {
+      "id": "Q05",
+      "status": "not_run",
+      "evidence_ref": null
+    },
+    {
+      "id": "Q06",
+      "status": "not_run",
+      "evidence_ref": null
+    }
+  ],
+  "blockers": [
+    "Installed SDK/header/stub identity not inspected; native link and physical ABI unknown"
+  ],
+  "risks": [
+    "GetSelf signature ambiguity",
+    "Native context size/alignment and lifecycle unknown",
+    "Host TLS shared; exception runtime state must not cross switch",
+    "No retail eligibility or speedup demonstrated"
+  ],
+  "next_action": "Run read-only SDK preflight; review exact output and approve isolated consolidated diagnostic implementation",
+  "publication": {
+    "push_authorized": true,
+    "merge_authorized": false,
+    "uploaded": true,
+    "disposition": "Owner-approved research summary and structured result only; no runtime or restricted files; isolated branch; no merge"
+  },
+  "requested_owner_action": "Run read-only SDK preflight on Mac; share reviewed output"
+}
