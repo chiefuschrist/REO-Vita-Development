@@ -1,0 +1,178 @@
+{
+  "schema_version": "1.0",
+  "task_id": "X-C03-R04-PROBE",
+  "spec_ref": "6656a2d0bb54938422e54b8f8a1a4191e640ab18:tasks/X-C03-R04-PROBE.md (issue #9)",
+  "base_commit": "6656a2d0bb54938422e54b8f8a1a4191e640ab18",
+  "candidate_commit": null,
+  "base_tree": "21c808d3736fa863a794721fa654c0698ef95b51",
+  "head": "6656a2d0bb54938422e54b8f8a1a4191e640ab18",
+  "branch": "experimental/x-c03-fiber-qualification",
+  "workspace": "shared_clone",
+  "outcome": "partial",
+  "authorized_work": "completed",
+  "agent": {
+    "role": "implementation",
+    "model": "GPT-6",
+    "tool": "Codex"
+  },
+  "changed_paths": [
+    "diagnostics/x-c03-fiber/.gitignore",
+    "diagnostics/x-c03-fiber/CMakeLists.txt",
+    "diagnostics/x-c03-fiber/README.md",
+    "diagnostics/x-c03-fiber/abi.S",
+    "diagnostics/x-c03-fiber/evidence/SHA256SUMS.txt",
+    "diagnostics/x-c03-fiber/evidence/abi.txt",
+    "diagnostics/x-c03-fiber/evidence/host-build.txt",
+    "diagnostics/x-c03-fiber/evidence/host-config.txt",
+    "diagnostics/x-c03-fiber/evidence/host-test.txt",
+    "diagnostics/x-c03-fiber/evidence/native-build.txt",
+    "diagnostics/x-c03-fiber/evidence/native-config.txt",
+    "diagnostics/x-c03-fiber/evidence/native-final.txt",
+    "diagnostics/x-c03-fiber/evidence/package.txt",
+    "diagnostics/x-c03-fiber/evidence/preflight.txt",
+    "diagnostics/x-c03-fiber/evidence/sanitizer.txt",
+    "diagnostics/x-c03-fiber/evidence/source.txt",
+    "diagnostics/x-c03-fiber/evidence/verifier-note.txt",
+    "diagnostics/x-c03-fiber/host.cpp",
+    "diagnostics/x-c03-fiber/oracle.hpp",
+    "diagnostics/x-c03-fiber/policy.hpp",
+    "diagnostics/x-c03-fiber/result.json",
+    "diagnostics/x-c03-fiber/storage.hpp",
+    "diagnostics/x-c03-fiber/task.json",
+    "diagnostics/x-c03-fiber/verify.py",
+    "diagnostics/x-c03-fiber/vita.cpp"
+  ],
+  "checks": [
+    {
+      "command": "git rev-parse HEAD HEAD^{tree}; git fsck --connectivity-only --no-dangling; git grep -n REOFIB001 HEAD",
+      "environment": "isolated SHA-1 checkout",
+      "evidence_class": "source_inspection",
+      "status": "pass",
+      "observed": "Verified owner pin, tree and issue-linked spec; title absent from baseline. Scope audit found only the allowed subtree.",
+      "evidence_ref": "evidence/source.txt"
+    },
+    {
+      "command": "cmake -S . -B build/host -DCMAKE_BUILD_TYPE=Release && cmake --build build/host --parallel 2 && ctest --test-dir build/host -V --timeout 30",
+      "environment": "macOS x86_64, Apple Clang 21.0.0",
+      "evidence_class": "host_execution",
+      "status": "pass",
+      "observed": "27 literal postconditions; separate worker wake, duplicate/queued wake, suspension, strict priority/tie, cancellation/restart; failure-injection checks passed.",
+      "evidence_ref": "evidence/host-test.txt"
+    },
+    {
+      "command": "cmake -S . -B build/san -DCMAKE_BUILD_TYPE=Debug -DCMAKE_CXX_FLAGS='-fsanitize=address,undefined -fno-omit-frame-pointer' && cmake --build build/san --parallel 2 && ctest --test-dir build/san -V --timeout 30",
+      "environment": "macOS x86_64, Apple Clang 21.0.0 ASan/UBSan",
+      "evidence_class": "host_execution",
+      "status": "pass",
+      "observed": "Same host oracle, including injected allocation failures and live-slot guard; no sanitizer diagnostic.",
+      "evidence_ref": "evidence/sanitizer.txt"
+    },
+    {
+      "command": "cmake -S . -B build/vita -DCMAKE_BUILD_TYPE=Release -DCMAKE_TOOLCHAIN_FILE=\"$VITASDK/share/vita.toolchain.cmake\" && cmake --build build/vita --parallel 2 --verbose",
+      "environment": "installed arm-vita-eabi GCC 15.2.0, C++17 and ARMv7-A hard float",
+      "evidence_class": "native_build",
+      "status": "pass",
+      "observed": "Linked the native adapter, assembly register harness, oracle and gated timing code; SDK crtn.o GNU-stack warning.",
+      "evidence_ref": "evidence/native-final.txt"
+    },
+    {
+      "command": "python3 verify.py",
+      "environment": "Python 3 and installed VitaSDK, macOS",
+      "evidence_class": "native_package",
+      "status": "pass",
+      "observed": "VPK CRC/SFO, eboot identity, all three decompressed SELF segments, six expected fiber/sysmodule import NIDs, no additional fiber imports or clock setters.",
+      "evidence_ref": "evidence/package.txt"
+    },
+    {
+      "command": "Owner-run Q02\u2013Q06 following independent review",
+      "environment": "physical Vita 1000 stock",
+      "evidence_class": "physical_device",
+      "status": "not_run",
+      "observed": "Separate review and physical authorization outstanding. No timing, native-stack or native scheduler result available.",
+      "evidence_ref": null
+    }
+  ],
+  "acceptance": [
+    {
+      "id": "A01",
+      "status": "pass",
+      "observed": "Standalone project, actual compiler/SDK hashes, link and final stub NIDs verified.",
+      "evidence_ref": "evidence/package.txt"
+    },
+    {
+      "id": "A02",
+      "status": "pass",
+      "observed": "Independent fixed oracle executed on host twice, including ASan/UBSan.",
+      "evidence_ref": "evidence/host-test.txt"
+    },
+    {
+      "id": "A03",
+      "status": "pass",
+      "observed": "Required native tests designed, compiled, linked and ABI assembly inspected. Device observations pending.",
+      "evidence_ref": "evidence/abi.txt"
+    },
+    {
+      "id": "A04",
+      "status": "not_run",
+      "observed": "Production SceFiber test driver, native external producer, cancellation, stack and lifecycle cases compiled. Actual on-device park/return/cleanup pending.",
+      "evidence_ref": "vita.cpp"
+    },
+    {
+      "id": "A05",
+      "status": "not_run",
+      "observed": "Correctness-gated both-backend benchmark packaged. Native samples, memory, stack high-water and clocks await device execution.",
+      "evidence_ref": "vita.cpp"
+    },
+    {
+      "id": "A06",
+      "status": "pass",
+      "observed": "Artifacts identified, package checks and install/log recovery procedures documented; no physical run.",
+      "evidence_ref": "README.md"
+    }
+  ],
+  "artifacts": [
+    {
+      "path": "build/vita/X-C03-R04-PROBE.vpk",
+      "bytes": 113783,
+      "sha256": "fd7cd92fc2bbd1c50a49044c9acab71248e64756a82a96e69d8346d0b994b9ff"
+    },
+    {
+      "path": "build/vita/eboot.bin",
+      "bytes": 117437,
+      "sha256": "ff252977f43abfc10e49c1bff21e44d584a24b353a21adf2abcb7c2836d0b7f6"
+    },
+    {
+      "path": "build/vita/fiber_probe.velf",
+      "bytes": 334766,
+      "sha256": "f48e99c9bf3906c43e51ecb59e9a106ccc87c226c11ce8f3e70a309091ec287d"
+    },
+    {
+      "path": "build/vita/fiber_probe",
+      "bytes": 274824,
+      "sha256": "0d8b3b8bbc8fb88ed6590bb3abec4af979fb5595d288cd16fe1801a525dac9cc"
+    }
+  ],
+  "blockers": [
+    "Independent review and separate owner approval for physical execution."
+  ],
+  "risks": [
+    "Native ownership, ABI, FPSCR, stack size, exception cleanup and timeout behavior remain unqualified on hardware.",
+    "The benchmark times directional protocol handoffs; it cannot establish gameplay speedup or continuous hardware clock behavior.",
+    "Inherited SDK crtn.o linker warning, documented in README."
+  ],
+  "first_validation_discrepancy": "Initial package verifier compared the SDK-generated module NID to zero. Confirmed the packager algorithm, independently computed the required NID and verified every segment; see evidence/verifier-note.txt.",
+  "next_action": "Independent diff/ABI/lifecycle review, followed by separately approved stock Vita run and review of original run log.",
+  "publication": {
+    "push_authorized": false,
+    "merge_authorized": false,
+    "uploaded": false,
+    "disposition": "Uncommitted local candidate; package under ignored build directory."
+  },
+  "requested_owner_action": "Arrange independent review before authorizing a physical run.",
+  "resource_accounting": {
+    "additional_paid_calls": 0,
+    "physical_runs": 0,
+    "materially_unsuccessful_implementation_builds": 0,
+    "token_count": null
+  }
+}

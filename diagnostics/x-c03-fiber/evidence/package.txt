@@ -1,0 +1,11 @@
+SceFiber _sceFiberInitializeImpl 0xf24a298c
+SceFiber sceFiberFinalize 0xe160f844
+SceFiber sceFiberReturnToThread 0x3b42921f
+SceFiber sceFiberRun 0x7df23243
+SceSysmodule sceSysmoduleLoadModule 0x79a0160a
+SceSysmodule sceSysmoduleUnloadModule 0x31d87805
+fiber_probe 274824 bytes SHA256 0d8b3b8bbc8fb88ed6590bb3abec4af979fb5595d288cd16fe1801a525dac9cc
+fiber_probe.velf 334766 bytes SHA256 f48e99c9bf3906c43e51ecb59e9a106ccc87c226c11ce8f3e70a309091ec287d
+eboot.bin 117437 bytes SHA256 ff252977f43abfc10e49c1bff21e44d584a24b353a21adf2abcb7c2836d0b7f6
+X-C03-R04-PROBE.vpk 113783 bytes SHA256 fd7cd92fc2bbd1c50a49044c9acab71248e64756a82a96e69d8346d0b994b9ff
+PASS CRC, SFO REOFIB001 01.00, ARM ELF, 3 SELF segments matched VELF plus verified module NID, expected final NIDs and stub counts

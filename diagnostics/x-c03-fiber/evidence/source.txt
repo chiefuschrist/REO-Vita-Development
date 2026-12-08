@@ -1,0 +1,21 @@
+Issue #9 latest specification comment 7533775381
+Shell git ls-remote failed: Could not resolve host: github.com
+Isolated clone recovered missing Git objects from read-only GitHub Git Data/Contents endpoints; verified object IDs. Local shallow boundary at exact unsigned commit. git fsck --connectivity-only --no-dangling passed.
+Title check: git grep -n REOFIB001 HEAD returned 1, no matches, no stderr.
+Base 6656a2d0bb54938422e54b8f8a1a4191e640ab18 tree 21c808d3736fa863a794721fa654c0698ef95b51
+1c88edc50a31af6748aea8dafa61abfd81ef42af  AGENTS.md
+1289b805b0314a921d4f83d4696fc1540ffd7d76  AI_WORKFLOW.md
+604410c6099d268b62faa918e3e0d8a4f67685c6  agents/CONTRACT.md
+f4a869ae45663aa9aaa9c21cc8df7b57b10ac867  tasks/X-C03-R04-PROBE.md
+52164d5c1357b3d2db451192496097c14d41818f  tasks/X-C03-R04-PROBE.task.json
+8efc8bd97dafceea4476127d2cdb75dfa25605f7  research/x-c03/R04-Q01-PLATFORM.md
+d0b2b000ef87f42e7c5677698a48a81b55bfbae4  tasks/X-C03-R04-QUALIFICATION.md
+3ef732227da8e1f822a8857f09df41f47da47e06  decisions/X-C03-SCHEDULER.md
+08fdb9e92de6fca0931389d556aa2b9ee7624b1b  PROJECT_STATUS.md
+13328e0b7845831c05a8925b50781c30ef59fbb0  ROADMAP.md
+7c51f3971b6a211d707ee586d692cb0822fb4086  CI.md
+ba6e77e5065a01cba2255d3c6083254e828546f6  CONTRIBUTING.md
+db59dbee27ab8f5053ee9c13605070be120c2642  ENGINEERING_POLICY.md
+6c6c77477fdff10c6b592f643786e09c6e534762  RESEARCH_INDEX.md
+96ea3882bfc746cc96559eb284b2ad0b812846ec  diagnostics/guest-pacing/fixture.patch
+89857e7fdc4f426305e717af524eca264569f23b  diagnostics/cpp-threads/CMakeLists.txt

@@ -1,0 +1,18 @@
+sha1
+6656a2d0bb54938422e54b8f8a1a4191e640ab18
+21c808d3736fa863a794721fa654c0698ef95b51
+experimental/x-c03-fiber-qualification
+ProductName:		macOS
+ProductVersion:		26.7.3
+BuildVersion:		25G342
+x86_64
+cmake version 4.5.1
+Apple clang version 21.0.0 (clang-2100.1.1.101)
+Target: x86_64-apple-darwin25.6.0
+arm-vita-eabi-g++ (GNU Tools for ARM Embedded Processors) 15.2.0
+arm-vita-eabi
+824c2b88870fa978a5550051bc0b0a2ed2798d009e820d9e70d90b8c96e77939  ../../../toolchain/vitasdk/arm-vita-eabi/include/psp2/fiber.h
+dd1b487bb4e304d6ea73bba8f6d2820128d79a924a7235205e0d4fa6e1bb60f8  ../../../toolchain/vitasdk/arm-vita-eabi/lib/libSceFiber_stub.a
+fa8f3c73921fed65e19a93fac08f1d7295b457f19d1d4db2e517115d36b3d004  ../../../toolchain/vitasdk/arm-vita-eabi/lib/libSceSysmodule_stub.a
+6e5de1e7bcee0e8d58f22e6d43a274dc04c821c2b81e36d1a776ab7a06d58646  ../../../toolchain/vitasdk/bin/arm-vita-eabi-g++
+0034797aa8e500fb2ed196467081903ff0436065d6d01f78f0f9f0cf03b95692  ../../../toolchain/vitasdk/share/vita.toolchain.cmake

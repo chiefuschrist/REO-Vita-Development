@@ -1,0 +1,6 @@
+[ 50%] Building CXX object CMakeFiles/policy_test.dir/host.cpp.o
+[100%] Linking CXX executable policy_test
+[100%] Built target policy_test
+[ 50%] Building CXX object CMakeFiles/policy_test.dir/host.cpp.o
+[100%] Linking CXX executable policy_test
+[100%] Built target policy_test

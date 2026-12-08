@@ -1,0 +1,46 @@
+Attribute Section: aeabi
+File Attributes
+  Tag_CPU_name: "7-A"
+  Tag_CPU_arch: v7
+  Tag_CPU_arch_profile: Application
+  Tag_ARM_ISA_use: Yes
+  Tag_THUMB_ISA_use: Thumb-2
+  Tag_FP_arch: VFPv3
+  Tag_Advanced_SIMD_arch: NEONv1
+  Tag_ABI_PCS_wchar_t: 4
+  Tag_ABI_FP_denormal: Needed
+  Tag_ABI_FP_exceptions: Needed
+  Tag_ABI_FP_number_model: IEEE 754
+  Tag_ABI_align_needed: 8-byte
+  Tag_ABI_enum_size: small
+  Tag_ABI_VFP_args: VFP registers
+  Tag_CPU_unaligned_access: v6
+81005d94 <fiber_abi_call>:
+81005d94:	e92d4df0 	push	{r4, r5, r6, r7, r8, sl, fp, lr}
+81005d98:	ed2d8b10 	vpush	{d8-d15}
+81005d9c:	e24dd008 	sub	sp, sp, #8
+81005da0:	e58d3004 	str	r3, [sp, #4]
+81005da4:	e1a0c000 	mov	ip, r0
+81005da8:	e1a00001 	mov	r0, r1
+81005dac:	e2823020 	add	r3, r2, #32
+81005db0:	ec938b10 	vldmia	r3, {d8-d15}
+81005db4:	e8920df0 	ldm	r2, {r4, r5, r6, r7, r8, sl, fp}
+81005db8:	e12fff3c 	blx	ip
+81005dbc:	e59d3004 	ldr	r3, [sp, #4]
+81005dc0:	e8830df0 	stm	r3, {r4, r5, r6, r7, r8, sl, fp}
+81005dc4:	e2833020 	add	r3, r3, #32
+81005dc8:	ec838b10 	vstmia	r3, {d8-d15}
+81005dcc:	e28dd008 	add	sp, sp, #8
+81005dd0:	ecbd8b10 	vpop	{d8-d15}
+81005dd4:	e8bd8df0 	pop	{r4, r5, r6, r7, r8, sl, fp, pc}
+
+81005dd8 <probe_run>:
+81005dd8:	e2802008 	add	r2, r0, #8
+81005ddc:	e5901004 	ldr	r1, [r0, #4]
+81005de0:	e5900000 	ldr	r0, [r0]
+81005de4:	ea006e41 	b	810216f0 <sceFiberRun>
+
+81005de8 <probe_return>:
+81005de8:	e2801008 	add	r1, r0, #8
+81005dec:	e5900004 	ldr	r0, [r0, #4]
+81005df0:	ea006e3a 	b	810216e0 <sceFiberReturnToThread>

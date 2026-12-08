@@ -1,0 +1,117 @@
+{
+  "schema_version": "1.0",
+  "task_id": "X-C03-R04-PROBE",
+  "repository": "chiefuschrist/REO-Vita-Development",
+  "spec_ref": "6656a2d0bb54938422e54b8f8a1a4191e640ab18:tasks/X-C03-R04-PROBE.md (issue #9)",
+  "base_commit": "6656a2d0bb54938422e54b8f8a1a4191e640ab18",
+  "workspace": "shared_clone",
+  "branch": "experimental/x-c03-fiber-qualification",
+  "objective": "Implement the consolidated standalone qualification package; execute scoped host validation and native compilation/packaging",
+  "non_goals": [
+    "Retail scheduler integration",
+    "SDK changes",
+    "Device installation or clock changes",
+    "Automatic paid escalation"
+  ],
+  "risk": "high",
+  "context": [
+    "AGENTS.md",
+    "AI_WORKFLOW.md",
+    "agents/CONTRACT.md",
+    "tasks/X-C03-R04-PROBE.md",
+    "research/x-c03/R04-Q01-PLATFORM.md",
+    "decisions/X-C03-SCHEDULER.md",
+    "diagnostics/cpp-threads/CMakeLists.txt",
+    "diagnostics/guest-pacing/fixture.patch",
+    "CI.md"
+  ],
+  "allowed_paths": [
+    "diagnostics/x-c03-fiber/**"
+  ],
+  "protected_paths": [
+    "All other paths",
+    "Existing branches",
+    "SDK",
+    "Private runtime",
+    "Device"
+  ],
+  "required_capabilities": [
+    "read_files",
+    "read_git",
+    "edit_files",
+    "execute_commands",
+    "host_build",
+    "native_build_if_SDK_available"
+  ],
+  "acceptance": [
+    {
+      "id": "A01",
+      "expected": "See matching criterion in X-C03-R04-PROBE.md"
+    },
+    {
+      "id": "A02",
+      "expected": "See matching criterion in X-C03-R04-PROBE.md"
+    },
+    {
+      "id": "A03",
+      "expected": "See matching criterion in X-C03-R04-PROBE.md"
+    },
+    {
+      "id": "A04",
+      "expected": "See matching criterion in X-C03-R04-PROBE.md"
+    },
+    {
+      "id": "A05",
+      "expected": "See matching criterion in X-C03-R04-PROBE.md"
+    },
+    {
+      "id": "A06",
+      "expected": "See matching criterion in X-C03-R04-PROBE.md"
+    }
+  ],
+  "validation": [
+    {
+      "kind": "host_execution",
+      "command": "Use proposed host commands in task, after implementing matching targets",
+      "prerequisites": [
+        "Approved launch",
+        "Verified isolated checkout",
+        "C++17 and CMake"
+      ],
+      "expected": "Independent deterministic oracle passes; exact evidence reported",
+      "timeout_seconds": 300
+    },
+    {
+      "kind": "native_build",
+      "command": "Use proposed native commands in task; verify installed SDK identity and actual link",
+      "prerequisites": [
+        "Approved native build scope",
+        "Existing approved SDK"
+      ],
+      "expected": "Native compile/link/package identity; no claim of hardware pass",
+      "timeout_seconds": 600
+    }
+  ],
+  "permissions": {
+    "read": true,
+    "edit": true,
+    "execute_commands": true,
+    "network": false,
+    "push": false,
+    "merge": false,
+    "paid_calls": false,
+    "external_disclosure": false,
+    "hardware_changes": false,
+    "host_test": true,
+    "native_compile_package": true,
+    "hardware_execution": false,
+    "sdk_changes": false
+  },
+  "stop_conditions": [
+    "Launch permission absent",
+    "Base or spec mismatch",
+    "Missing SDK blocks native only",
+    "Unsafe state transition or out-of-scope edit",
+    "Two materially unsuccessful implementation attempts"
+  ]
+}

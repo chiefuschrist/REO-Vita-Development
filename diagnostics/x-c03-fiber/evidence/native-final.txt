@@ -1,0 +1,16 @@
+Selected lines from the recorded native build. <SDK> and <CHECKOUT> are path placeholders.
+[ 14%] Building CXX object CMakeFiles/fiber_probe.dir/vita.cpp.obj
+<SDK>/bin/arm-vita-eabi-g++   -Wl,-q -O3 -DNDEBUG -std=gnu++17 -Wall -Wextra -pthread -MD -MT CMakeFiles/fiber_probe.dir/vita.cpp.obj -MF CMakeFiles/fiber_probe.dir/vita.cpp.obj.d -o CMakeFiles/fiber_probe.dir/vita.cpp.obj -c <CHECKOUT>/diagnostics/x-c03-fiber/vita.cpp
+[ 28%] Linking CXX executable fiber_probe
+<SDK>/bin/../lib/gcc/arm-vita-eabi/15.2.0/../../../../arm-vita-eabi/bin/ld: warning: <SDK>/bin/../lib/gcc/arm-vita-eabi/15.2.0/crtn.o: missing .note.GNU-stack section implies executable stack
+<SDK>/bin/../lib/gcc/arm-vita-eabi/15.2.0/../../../../arm-vita-eabi/bin/ld: NOTE: This behaviour is deprecated and will be removed in a future version of the linker
+<SDK>/bin/arm-vita-eabi-g++  -Wl,-q -O3 -DNDEBUG -Wl,-z,nocopyreloc -pthread CMakeFiles/fiber_probe.dir/vita.cpp.obj CMakeFiles/fiber_probe.dir/abi.S.obj -o fiber_probe  -lSceFiber_stub -lSceSysmodule_stub -lScePower_stub
+[ 57%] Converting to Sony ELF fiber_probe.velf
+<SDK>/bin/vita-elf-create <CHECKOUT>/diagnostics/x-c03-fiber/build/vita/fiber_probe <CHECKOUT>/diagnostics/x-c03-fiber/build/vita/fiber_probe.velf
+[ 71%] Creating SELF eboot.bin
+<SDK>/bin/vita-make-fself -c -s <CHECKOUT>/diagnostics/x-c03-fiber/build/vita/fiber_probe.velf <CHECKOUT>/diagnostics/x-c03-fiber/build/vita/eboot.bin.out
+[ 85%] Generating param.sfo for X-C03-R04-PROBE.vpk
+<SDK>/bin/vita-mksfoex -s APP_VER=01.00 -s TITLE_ID=REOFIB001 "REO Fiber Qualification" <CHECKOUT>/diagnostics/x-c03-fiber/build/vita/X-C03-R04-PROBE.vpk_param.sfo
+[100%] Building vpk X-C03-R04-PROBE.vpk
+<SDK>/bin/vita-pack-vpk -s <CHECKOUT>/diagnostics/x-c03-fiber/build/vita/X-C03-R04-PROBE.vpk_param.sfo -b <CHECKOUT>/diagnostics/x-c03-fiber/build/vita/eboot.bin <CHECKOUT>/diagnostics/x-c03-fiber/build/vita/X-C03-R04-PROBE.vpk.out
+[100%] Built target X-C03-R04-PROBE.vpk-vpk

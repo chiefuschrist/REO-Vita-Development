@@ -1,0 +1,60 @@
+-- The CXX compiler identification is AppleClang 21.0.0.21000101
+-- Detecting CXX compiler ABI info
+-- Detecting CXX compiler ABI info - done
+-- Check for working CXX compiler: /usr/bin/c++ - skipped
+-- Detecting CXX compile features
+-- Detecting CXX compile features - done
+-- Performing Test CMAKE_HAVE_LIBC_PTHREAD
+-- Performing Test CMAKE_HAVE_LIBC_PTHREAD - Success
+-- Found Threads: TRUE
+-- Configuring done (1.3s)
+-- Generating done (0.1s)
+-- Build files have been written to: <CHECKOUT>/diagnostics/x-c03-fiber/build/san
+[ 50%] Building CXX object CMakeFiles/policy_test.dir/host.cpp.o
+[100%] Linking CXX executable policy_test
+[100%] Built target policy_test
+UpdateCTestConfiguration  from :<CHECKOUT>/diagnostics/x-c03-fiber/build/san/DartConfiguration.tcl
+Parse Config file:<CHECKOUT>/diagnostics/x-c03-fiber/build/san/DartConfiguration.tcl
+Test project <CHECKOUT>/diagnostics/x-c03-fiber/build/san
+Constructing a list of tests
+Done constructing a list of tests
+Updating test list for fixtures
+Added 0 tests to meet fixture requirements
+Checking test dependency graph...
+Checking test dependency graph end
+test 1
+    Start 1: fiber_policy
+
+1: Test command: <CHECKOUT>/diagnostics/x-c03-fiber/build/san/policy_test
+1: Working Directory: <CHECKOUT>/diagnostics/x-c03-fiber/build/san
+1: Test timeout computed to be: 10
+1: PASS 27 literal checkpoints; independent external producer; illegal lifecycle, token overflow, terminal resume and injected external failure at step 8
+1/1 Test #1: fiber_policy .....................   Passed    0.66 sec
+
+100% tests passed out of 1
+
+Total Test time (real) =   0.66 sec
+[ 50%] Building CXX object CMakeFiles/policy_test.dir/host.cpp.o
+[100%] Linking CXX executable policy_test
+[100%] Built target policy_test
+UpdateCTestConfiguration  from :<CHECKOUT>/diagnostics/x-c03-fiber/build/san/DartConfiguration.tcl
+Parse Config file:<CHECKOUT>/diagnostics/x-c03-fiber/build/san/DartConfiguration.tcl
+Test project <CHECKOUT>/diagnostics/x-c03-fiber/build/san
+Constructing a list of tests
+Done constructing a list of tests
+Updating test list for fixtures
+Added 0 tests to meet fixture requirements
+Checking test dependency graph...
+Checking test dependency graph end
+test 1
+    Start 1: fiber_policy
+
+1: Test command: <CHECKOUT>/diagnostics/x-c03-fiber/build/san/policy_test
+1: Working Directory: <CHECKOUT>/diagnostics/x-c03-fiber/build/san
+1: Test timeout computed to be: 10
+1: PASS 27 literal checkpoints; independent external producer; illegal lifecycle, token overflow, terminal resume and injected external failure at step 8; both allocation failures and live-slot protection
+1/1 Test #1: fiber_policy .....................   Passed    0.54 sec
+
+100% tests passed out of 1
+
+Total Test time (real) =   0.55 sec
