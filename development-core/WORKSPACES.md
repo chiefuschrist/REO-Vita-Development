@@ -1,0 +1,15 @@
+# Workspaces and private evidence
+
+Use the owner-authorized workstation and these paths relative to their named workspace roots. Resolve the actual Git root, HEAD, dirty state, and manifest before reading an overlay as a candidate. Preserve both tracked and untracked work. Operate on an isolated checkout or temporary outputs for new checks.
+
+| Workspace | Location and role |
+| --- | --- |
+| Shared REO-Vita-Development | Authoritative GitHub workspace. The local checkpoint publishing checkout contains the X-B02 and X-C01 shared history. The lab root itself has no Git metadata. The [ref manifest](BRANCHES.md) distinguishes live refs and history. |
+| Local REO-Vita | Local runtime Git HEAD `61364262a05aa0bef3cabe93dc2dbb4b2bf030c2`; dirty `main` with tracked edits and untracked diagnostics/evidence/research. This is a different identity from the historical hosted repository. Preserve `local/migration-backup-2026-12-07/`, the SHA-256 snapshots and the existing Git history. |
+| Local REO-Vita-Experimental | `X-B02/` holds private matching upstream trees under `upstream/reference/` and retail material under `local/disc-cache/` and `local/generated/`. SDK is under `toolchain/vitasdk/`. Build outputs sit in the corresponding candidate directory or its `build/`. |
+| Local scheduler candidates | `X-C03-R04-PROBE/` and `X-C03-R05D-A1/` use the 1132316 qualification lineage. `X-C03-R05D-A1-F/` is at 99f9b7e on `experimental/x-c03-a1-feasibility`; its distinct candidate lives under `local/a1f/`. A clean Git status says nothing about ignored overlays. |
+| Local rendering/profiling candidates | Keep `X-C01/` 00.01, `X-C01-00.02/`, `X-C04-R01/`, `X-INF02-R01/` and `X-S01-R03{,-C1}/` separate. `X-INF02-R01/` holds the latest physically tested local runtime. Their handoffs, result records, original builds and raw logs stay with the candidate. `X-C04-R01` is rendering-ceiling screening; shared X-C04 issue #16 is native media. |
+| Physical logs and raw inputs | Owner Downloads and private kit hold supplied reference packages, original runtime archives and retail media. `assignments/X-P02-R01/evidence/` holds the raw INF02 and XC04 logs plus the X-P01 report. `checkpoint-review/private-evidence/` holds local checkpoint inputs. `REO-Vita/evidence/` and both projects' private evidence directories preserve prior failures and build logs. |
+| X-P02-R01 result | Original `X-P02-R01/X-P02-R01-private-result.zip`, expanded `X-P02-R01/` and private preservation copy outside the review checkout. Its external fixture inputs remain in their original locations. Recover by digest from the [artifact index](../research/ARTIFACTS.md). |
+
+The [upstream inventory](../upstream/README.md), [publication ledger](../PUBLICATION-DECISIONS.tsv), and [notices](../NOTICE.md) govern what can move into a shared candidate. Commit sanitized findings and provenance after review. Keep private binaries, raw captures/logs, decoded assets, generated game code, firmware, personal paths and credentials out of Git, PR attachments and CI artifacts.
