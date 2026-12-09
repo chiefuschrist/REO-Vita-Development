@@ -14,6 +14,7 @@
   "risk": "low",
   "context": [
     "AGENTS.md",
+    "RESEARCH_INDEX.md",
     "diagnostics/cpp-threads/CMakeLists.txt",
     "diagnostics/cpp-threads/probe.cpp",
     "CI.md"
@@ -30,6 +31,10 @@
     {
       "id": "A1",
       "expected": "Identify four assertions, source locations and host-only limitations."
+    },
+    {
+      "id": "SYNC",
+      "expected": "Return a recoverable handoff with the canonical task reference, consulted research, exact diagnostic revision and task branch disposition."
     }
   ],
   "validation": [
@@ -40,6 +45,15 @@
         "Verified checkout"
       ],
       "expected": "Four assertion mappings",
+      "timeout_seconds": 300
+    },
+    {
+      "kind": "source_inspection",
+      "command": "Reconcile the handoff against the pinned task and research index.",
+      "prerequisites": [
+        "Verified task, checkout and authorized handoff destination"
+      ],
+      "expected": "The next agent can recover the checked sources, evidence and branch disposition.",
       "timeout_seconds": 300
     }
   ],

@@ -1,55 +1,16 @@
-# Project status · 2026-12-07
+# Project status · 2026-12-09
 
-Target reported by the project owner: Vita 1000, firmware 3.74. The last stock GS worker run was 00.11 and passed 10/10. The latest stock runtime fixture is 00.15, following the 00.14 guest-pacing run. Stock 00.17 guest byte-pressure characterization is pending. Retail runtime execution and gameplay remain unvalidated.
+The reviewed foundation is on shared `main`. The shared X-C01 00.01 checkpoint at `99f9b7e203c1eb00bfe449730a4ece1ea8606a3a` is the selected foundation for permanent `experimental`. X-INF02-R01 00.01 (REOINF201) is the latest physically tested local runtime checkpoint and remains the local parent for future performance qualification. The original stock reference was Vita 1000 on reported firmware 3.74. Record the actual model, firmware, plugin state and effective clocks for each device run.
 
-| Stage | Evidence level | Result |
-|---|---|---|
-| P0.6D / H0 | Archived host comparison and owner-reported physical run with log | 4,575,494 host comparisons with zero failures against the software reference. Physical rendering-state arithmetic smoke passed 12/12. GPU rendering remains open. |
-| P0.7A / H1 | Archived host and hardware logs | Physical CPU/ARM NEON diagnostic passed 38/38 with checksum 7456b674. Sequential 32 and 64 MiB allocations passed. The ABI size line printed literal zu fields. |
-| P0.7B / H2 | Host simulations, native Release package and physical stock log | Simulated stock 32/32 and optional fourth core 43/43. After removing the unavailable explicit thread stub, the active diagnostic linked and produced a verified VPK. Stock hardware passed 32/32 with verified affinity on cores 0–2. |
-| C++ Threads 00.09 | Owner-reported stock Vita run with native diagnostic log | Two live workers completed 32 generations and joined. The timed wait returned after 20,338 µs and reacquired the mutex. |
-| GS Worker 00.10 | Owner-reported stock Vita component run | 9/9 reported. FIFO, drain, cancellation, join and new-session checks passed. The supplied package omitted the tenth check. |
-| GS Worker 00.11 | Owner-reported stock Vita component run | 10/10 passed, including the 30 ms pre-stop drain observation followed by cancellation, join and restart. |
+| Workstream | Current evidence and disposition |
+| --- | --- |
+| H0–H2 / stock foundation | H0 physical arithmetic 12/12, H1 CPU/NEON 38/38, H2 physical stock 32/32. H2 43/43 fourth-core result is host simulation. Stock C++ Threads and GS Worker passed 4/4 and 10/10 respectively. [Evidence summaries](EVIDENCE-SUMMARIES.md) |
+| Guest pacing and pressure | Stock 00.14/00.15 observe gated IRQ progress. The older 00.17 byte-pressure fixture passed 46 host checks in each of five runs. The recovered stock log also shows 46 checks and bounded IRQ/guest stalls under byte denial. This fixture is distinct from X-B02 00.17. [Recovered characterization](research/GIF-DMA-ADMISSION.md) |
+| X-B02 / X-C01 | Checkpoints preserve extracted-data boot, integrated rendering and observed experimental gameplay progression. X-C01 00.01 Test 01A recorded zero matched GS consumer streams out of 33,140 attempts. The 00.02 side build tightens kick identity and lifetime and passed a host oracle. Keep each build and its own evidence separate. [X-C01 checkpoint](https://github.com/chiefuschrist/REO-Vita-Development/blob/99f9b7e203c1eb00bfe449730a4ece1ea8606a3a/experimental/x-c01/source/00.01/HARDWARE-RESULT.md) |
+| X-C03 / X-G01 | Scheduler and R04 platform/probe work preserved independently. The standalone fiber probe passed 81 scoped checkpoints on device. Wake races, stack sizing, strict clocks and retail fiber eligibility remain open. A1-F and deferred pacing both demonstrated physical feasibility, with no established gameplay gain. Preserve the A0-L2 restart-before-readmission review failure and keep that overlay separate from A1-F. [Fiber probe](https://github.com/chiefuschrist/REO-Vita-Development/blob/1132316430b8dd7b41ce93ee9db97695976ea60c/diagnostics/x-c03-fiber/README.md) · [Physical fiber result](https://github.com/chiefuschrist/REO-Vita-Development/issues/9#issuecomment-7534397891) · [A1-F result](https://github.com/chiefuschrist/REO-Vita-Development/issues/9#issuecomment-7537924021) · [Pacing result](https://github.com/chiefuschrist/REO-Vita-Development/issues/12#issuecomment-7539116838) |
+| X-S01 | Preserve the rejected R03 and the corrected C1. C1 passed independent review for host instrumentation and retained 16 frozen lines plus identical route counts/areas. Representative retail attribution still requires ordered GS capture and replay compatibility through RDR. [Issue 13](https://github.com/chiefuschrist/REO-Vita-Development/issues/13) |
+| X-C04 | Shared native-media research demonstrated standalone video. Opening integration is tracked separately. Local X-C04-R01 suppression/affinity runs are exploratory rendering-ceiling evidence with workload, visibility and clock limits. [Issue 16](https://github.com/chiefuschrist/REO-Vita-Development/issues/16) |
+| X-INF02 / X-P02 | INF02 physical logs show completed CPU3 row work. Both approximately 60-second runs admitted 26 steps, with 53 versus 49 new presents. Matched speed and full visual acceptance remain open. X-P02 asynchronous projection is rejected. The launcher-only patch remains eligible for separate validation. [Independent evidence review](research/X-P02-R01.md) |
+| RDR | Desktop relink and capture/replay evidence is available for reuse. R06 full-table passed 64/64 and the default selector gate failed. The later R07 disposition identifies 61/64 selected, with three exclusions. ARM and Vita gameplay require separate evidence. [Research index](RESEARCH_INDEX.md) |
 
-See the [evidence summaries](EVIDENCE-SUMMARIES.md), [H1 dependency record](patches/sse2neon/README.md), and [roadmap](ROADMAP.md).
-
-## Takeover checkpoint
-
-Both original archives are recovered. Their digests, the seven nested stage manifests and the archived H0/H1 packages match the recorded identities. The present H2 stock candidate is version 00.08, SHA-256 `ad953c9b10331004b42b656878099483e41c8342cf20816a1f875c0d67fc467f`. Fresh Mac host runs passed 32/32 and 43/43 in Release and under ASan/UBSan after a private logging variable rename. The stock hardware log confirms the H2 three-core path. Integrated runtime, GPU rendering and gameplay remain open.
-
-[Source recovery](upstream/README.md) · [Archived test records](EVIDENCE-SUMMARIES.md)
-
-## Repository layout
-
-| Path | Role |
-|---|---|
-| imports/ | Selected historical source headers and manifests. Complete releases and raw results are in the private archive. |
-| upstream/ | Verified original archive identities and provenance. |
-| diagnostics/ | Active diagnostic work after review. Historical source stays under imports/. |
-| port/ | Future integrated Vita runtime work using the recovered matching sources. |
-| patches/ | Reviewable dependency changes with base revisions and validation. |
-| EVIDENCE-SUMMARIES.md | Archived evidence identities and reviewed summaries. |
-| build/ | Local generated outputs. |
-| local/ | Private retail inputs and generated retail material, excluded from Git. |
-
-## First local Git baseline
-
-The initial local baseline commit is `63bfec4` (94 files). Its path list is preserved in the local workspace. It covers project instructions, active diagnostics, documentation, raw engineering evidence, patch records, migration manifests and the reviewed text members of the three diagnostic imports. Keep the release ZIPs, extracted upstream trees, local dependency checkout, build products and retail inputs on disk outside the commit.
-
-## Stock C++ threading checkpoint
-
-The C++ threading diagnostic passed 20 Mac Release runs and a sanitizer run. The stock ARM target linked with the SDK pthread implementation and produced a verified VPK. The physical stock log passed all four checks. Runtime integration remains open.
-
-## GS worker component checkpoint
-
-The recovered software GS queue passed 10/10 on the Mac across 20 Release runs and three ASan/UBSan runs. The stock 00.10 log passes nine of the ten planned checks; the packaged binary omits the pre-stop parked-target observation. The build required explicit R5900Context member alignment to restore the source-defined ABI. The candidate retains the runtime worker and queue implementation. The stock 00.11 log completes all ten checks. Later runtime fixture results are recorded below.
-
-## Recovered development after GS Worker 00.11
-
-- Stock 00.14 guest pacing records gated IRQ progress, cancellation and restart with zero failures. The matching VPK digest remains unresolved.
-- Stock 00.15 records gated IRQ progress in three sessions and clean return. The raw log and memory audit are preserved locally.
-- The 00.16 queue budget and 00.17 guest byte-pressure diagnostics characterize queue admission. Five final 00.17 host runs passed 46 characterization assertions each. In saturated observations, IRQ and unrelated guest progress stalled during the observation window. The next hardware check is to reproduce the byte-pressure experiment and record the exact VPK digest and result.
-
-Earlier Windows/WSL and Mac compilation stalls recorded in GitHub's initialization status were historical reports. Future diagnosis should use a current build transcript. Gameplay validation remains open.
-
-The snapshot carries evidence summaries. Raw stock logs and build transcripts are preserved in the local archive. No new physical tests were conducted for migration.
+Historical engineering claims remain at the [original shared status revision](https://github.com/chiefuschrist/REO-Vita-Development/blob/b0e3db1a5210b3939ef9d9cd9fa4963a68f906cd/PROJECT_STATUS.md). Use the [artifact index](research/ARTIFACTS.md) and [workspace guide](development-core/WORKSPACES.md) to recover exact evidence.

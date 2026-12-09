@@ -15,7 +15,7 @@ Distinguish source, host, native build, emulator, hardware and integrated gamepl
 - [ ] Scope and acceptance criteria addressed; unresolved items explicitly listed.
 - [ ] Prior validated baseline and test oracles preserved.
 - [ ] Newly reachable paths/blobs audited for secrets, retail data, restricted content and upstream notices.
-- [ ] Documentation, dependencies and reproducibility updated as applicable.
+- [ ] [Continuous Project Synchronization](https://github.com/chiefuschrist/AI-Development-Core/blob/0534d8fb534ac34b751c438dec25b3a1a4132547/ENGINEERING_POLICY.md#definition-of-done) verified. The `SYNC` result records the applicable authoritative records, evidence fingerprints and branch disposition.
 - [ ] Expected head/base verified; no unapproved destructive changes or external actions.
 - [ ] Independent review and explicit owner merge authorization recorded before merge.
 
