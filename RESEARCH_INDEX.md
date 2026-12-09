@@ -10,6 +10,7 @@ Canonical entry point for reusable research. Use [research/TEMPLATE.md](research
 | ARM ABI and NEON | [SSE2NEON patch record](patches/sse2neon/README.md), imported headers, alignment patches | Integrated ABI coverage |
 | Recompilation and dependencies | [Upstream identities](upstream/README.md), [provenance](PROVENANCE.tsv) | Runtime linkage, VU coverage and reproducibility |
 | Hardware rendering / retail | [Roadmap](ROADMAP.md) | Native GPU completion/readback, integrated boot and gameplay |
+| X-C01 experimental rendering | [2026-12-09 source review and aggregate telemetry](research/2026-12-09-xc01-native-rendering.md) (investigating; base `b0e3db1`) | Sprite path qualification, GS coherency, resource lifetime, resident geometry and pose identity; no integration or physical qualification |
 
 The 00.17 host result is characterization of a bounded stall, not a fix. Several diagnostics are incomplete in GitHub and must be researched/tested in the preserved local workspace. Consult publication decisions before moving any evidence.
 
