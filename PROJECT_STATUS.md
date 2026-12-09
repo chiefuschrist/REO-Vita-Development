@@ -53,3 +53,7 @@ The recovered software GS queue passed 10/10 on the Mac across 20 Release runs a
 Earlier Windows/WSL and Mac compilation stalls recorded in GitHub's initialization status were historical reports. Future diagnosis should use a current build transcript. Gameplay validation remains open.
 
 The snapshot carries evidence summaries. Raw stock logs and build transcripts are preserved in the local archive. No new physical tests were conducted for migration.
+
+## X-C04 experimental native media checkpoint (2026-12-09)
+
+See [research record](research/2026-12-09-x-c04-native-media.md) and [issue #16](https://github.com/chiefuschrist/REO-Vita-Development/issues/16). Standalone native decoding and GPU presentation demonstrated on physical Vita (P01-B 420/420); full opening visually completed (P01-C reported 6210/6210, partial trace, final diagnostic teardown incomplete). Integrated movie playback and gameplay are not qualified by these tests. P02 interface acquisition and reference review in progress; preserve baseline. This branch-specific checkpoint does not replace other experimental workstream status.

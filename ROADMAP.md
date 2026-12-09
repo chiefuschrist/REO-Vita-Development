@@ -7,3 +7,8 @@
 5. Use locally verified executable and overlays for extracted-data boot and gameplay validation. Capture representative GS/VU workloads before choosing optimization or core placement.
 
 6. H3 should establish native GPU draw, completion and readback before H4 connects the ordered GS path. H5 requires an integrated runtime initialization record. H6 requires verified File #2 input, game execution and separately documented gameplay. Restore the P0.5 launcher validation path after extracted-data boot.
+
+
+## Parallel experimental X-C04 native media
+
+[Issue #16](https://github.com/chiefuschrist/REO-Vita-Development/issues/16) and [research checkpoint](research/2026-12-09-x-c04-native-media.md): standalone native video feasibility demonstrated. Next: exact File #2 lifecycle, real runtime memory budget, shared renderer ownership, color/audio oracle, cancellation/cleanup, then isolated opening-only native candidate with natural title transition. Retain original and explicit skip modes. Independent review before integration promotion. No change to main roadmap gates.
