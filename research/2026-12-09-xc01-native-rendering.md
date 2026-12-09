@@ -69,3 +69,30 @@ Before selecting a substantial rendering/runtime implementation, seek an existin
 ## Continuity
 
 Proposed next local task: read-only X-C01 GPU synchronization/resource lifetime and sprite path census; reconcile existing identifiers before assignment. Follow with geometry/pose identity census only if relevant. Desktop reference work continues independently (RDR-00). This record is a publication-safe research summary, not production code, a VPK, a main roadmap change, or an agent assignment. Review before merging.
+
+
+## 2026-12-09 follow-up: scheduling A/B/A and gameplay-only rendering costs
+
+Status: investigating; supplements and revises the earlier lifetime-counter priority, without promoting an implementation. Canonical [physical results](https://github.com/chiefuschrist/REO-Vita-Development/issues/9#issuecomment-7537924021) and [package qualification](https://github.com/chiefuschrist/REO-Vita-Development/issues/9#issuecomment-7536946781) checked against three archived hardware logs. Original XC01 00.01 lineage with CPU Native sprites and resident GXM; not identical to XC01 00.02. Stock clock selections; CPU 333 MHz, reported GPU 111 MHz after initial unavailable reading; default affinity. Reference/A1-F/reference, 110.17/110.20/110.23 s windows, 34 admitted simulation steps each. A1-F substantially reduces retries/broadcasts and mean latency, no demonstrated gameplay gain. Preserve A1-F and R04; pause A0 lifecycle corrections, A1, A2 and fibers. Inherited correctness and native unwind qualification remain open (issue #9).
+
+Fresh endpoint-delta analysis (seconds unless otherwise noted; timestamps of individual counters slightly offset within each periodic sample; timers overlap):
+
+| Metric | Reference A | A1-F | Reference C |
+|---|---:|---:|---:|
+| Seed | 13.100 | 13.303 | 13.098 |
+| Submit | 0.112 | 0.114 | 0.111 |
+| Wait | 16.641 | 17.084 | 16.668 |
+| Resolve | 13.764 | 14.052 | 13.799 |
+| Sum of recorded phase counters | 43.618 | 44.553 | 43.676 |
+| Readbacks | 296 | 305 | 301 |
+| Mapped read MiB | 153.91 | 157.04 | 154.41 |
+| Software sprite | 13.854 | 13.869 | 13.809 |
+| Ordered solid sprite | 16.224 | 16.593 | 16.258 |
+| Live textured sprite | 0.105 | 0.151 | 0.121 |
+| GS producer pacing | 30.880 | 35.265 | 34.042 |
+
+Endpoint anchors: A lines 6738 and 8366 onward, B 6741 and 8369 onward, C 6739 and 8368 onward; canonical comment identifies full raw log hashes. Raw files remain local; no trace or retail identifiers copied beyond aggregate summary. No new hardware runs. Same 34 steps in all runs, but B starts one step later; no exact input replay. Aggregate counters cannot establish causal critical path or exclusive wall time. Submission is a small measured component; readbacks average 8.7–9.0 per admitted step. Texture uploads increased only 5/3/5. Resource record-walk and copy counters unchanged within windows; earlier cumulative record-walk totals include loading. Thus defer textured UI, resource construction and skinning as immediate gameplay priorities, while retaining them for other stages. Prior 00.02 telemetry and this 00.01-lineage experiment are not a controlled cross-version comparison.
+
+Late-phase slowdown: early vs late distinct presents/s 0.626→0.399, 0.639→0.285, 0.612→0.399; early 24 steps vs late 10 in each run. Resident triangles per admitted step early approximately 4942/4977/4925, late 5131/5127/5166. Presents per step 1.96→1.40, 2.00→1.00, 1.92→1.40. Early/late partition is an observed interval, not a timestamped Attention event. No causal attribution to message, UI or AI; capture aligned inputs and owner-visible event markers in next physical experiment. The counter totals alone cannot explain presentation loss.
+
+Next hypothesis: GS producer pacing is exposed as a possible dependency linking costly resident rendering to guest progress. Current logs report zero space-wait counter delta, nonzero pace delay and nonempty FIFO at sample times. Do not equate pacing delay with scheduler overhead or assume queue capacity is causal. Existing launcher has a producer pacing selector and current effective defer flag is off; prior project handoff mentions deferred pacing support. No confirmed matched deferred-mode physical result recovered in this review. First perform a bounded read-only local source/history census of existing selector, exact binary/lineage, wait sites, ownership, debt repayment, visibility barriers, event completion, stop behavior, previous comparisons and actual eligibility. If existing mode is valid for isolated physical diagnosis and not already adequately tested, propose one no-rebuild reference/deferred/reference comparison using the same package, effective reference scheduler, identical other settings and matched scenario/input, at least 150 s gameplay if feasible. Reject apparent acceleration through dropping work, debt accumulation, invalid visibility, missing events, or loss of correctness. No instruction to run selector yet; owner test approval and source qualification required. If unavailable or previously tested without benefit, do not create a new pacing architecture: next census of resident target ownership/resolve reasons and previously qualified overwrite/disjoint paths. Reuse upstream frame-resource and dependency mechanisms only after mechanism-specific physical use evidence per adoption gate. No new implementation or agent launch. Desktop RDR continues separately; no verified runnable x86-64 reference yet.
