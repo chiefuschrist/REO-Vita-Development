@@ -53,3 +53,7 @@ The recovered software GS queue passed 10/10 on the Mac across 20 Release runs a
 Earlier Windows/WSL and Mac compilation stalls recorded in GitHub's initialization status were historical reports. Future diagnosis should use a current build transcript. Gameplay validation remains open.
 
 The snapshot carries evidence summaries. Raw stock logs and build transcripts are preserved in the local archive. No new physical tests were conducted for migration.
+
+## Desktop validation checkpoint — 2026-12-09 (issue #14)
+
+Separate from the historical Vita results above: owner-operated Windows/WSL reference and independently relinked RDR-DEV-0001 passed manual gameplay smoke (audio not tested). Link-only 1.243 s. RDR-10A reconstructed sources and reproduced the unchanged runtime91 object byte-for-byte, 2463/2464 units reused, no unexpected compile attempts. RDR-10B rebuilt executable exited normally and produced 64 structurally valid captures; explicit gameplay observation remains pending. RDR-10C full-table VU oracle passed 64/64 captured comparisons and selections; RDR-10D default table failed selection (coverage unknown; no reported output mismatch). No Vita promotion or physical performance claim. See [RDR research index](RESEARCH_INDEX.md#desktop-runtime-validation-rdr-issue-14). Preserve immutable baselines and local-only artifacts. Qwen remains unqualified; no unattended dispatch. Other active workstreams are not superseded by this checkpoint.
