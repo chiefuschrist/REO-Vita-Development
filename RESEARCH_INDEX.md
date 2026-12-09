@@ -14,3 +14,16 @@ Canonical entry point for reusable research. Use [research/TEMPLATE.md](research
 The 00.17 host result is characterization of a bounded stall, not a fix. Several diagnostics are incomplete in GitHub and must be researched/tested in the preserved local workspace. Consult publication decisions before moving any evidence.
 
 Add new research records under research/ with a descriptive topic name, date, status, revision and a link here. Mark superseded records rather than silently deleting them.
+
+## Desktop runtime validation (RDR; issue #14)
+
+| Record | Current evidence | Remaining limitation |
+|---|---|---|
+| [RDR-R01](research/2026-12-09-rdr-r01-reference.md) | Windows reference functional | Exact upstream commit mapping |
+| [RDR-R02](research/2026-12-09-rdr-r02-telemetry.md) | Instrumentation and renderer screening | Matched workload and causal attribution |
+| [RDR-R03](research/2026-12-09-rdr-r03-source-oracles.md) | Source correspondence and reusable oracle | Actual VPK source binding; ARM qualification |
+| [RDR-R04](research/2026-12-09-rdr-r04-relink.md) | Independent relink and paired gameplay smoke | Audio, deterministic equivalence |
+| [RDR-R05](research/2026-12-09-rdr-r05-incremental.md) | 2463/2464 units reused; exact VU object | Warm iteration cost; explicit rebuilt gameplay observation |
+| [RDR-R06](research/2026-12-09-rdr-r06-capture-replay.md) | 64/64 full-table comparisons; default selection FAIL | Per-image/entry eligibility, independent interpreter reference |
+
+Desktop results do not establish physical Vita correctness or performance. Raw captures and generated inputs remain local. Coordinate with issues #9, #12 and #13.
