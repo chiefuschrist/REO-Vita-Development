@@ -1,0 +1,67 @@
+# Research: X-C01 native rendering, coherency and resident geometry
+
+- Status: investigating (source findings verified within stated scope; integration unqualified)
+- Date: 2026-12-09; researcher: ChatGPT; shared base: b0e3db1a5210b3939ef9d9cd9fa4963a68f906cd.
+- Scope: publication-safe synthesis of Experimental Lab V2. No private retail source, generated code, raw trace, game asset, or upstream implementation copied.
+- Prior research checked: RESEARCH_INDEX.md, AGENTS.md, ENGINEERING_POLICY.md, AI_WORKFLOW.md, PROJECT_STATUS.md, ROADMAP.md, PUBLICATION-DECISIONS.tsv; earlier experimental rendering research and archived 00.02 telemetry.
+- Related issues: #5 (H3 hardware validation), #4 (runtime compatibility); #9 scheduling is independent. Proposed X-C01 research identifiers are not new agent assignments.
+
+## Question and decision needed
+
+Which existing native rendering mechanisms can improve File #2 on stock Vita with measurable benefit and preserved guest semantics? Prefer the smallest qualified adaptation of existing paths; retain main and experimental references. Do not replace the GS backend wholesale.
+
+## Source inventory
+
+Inspected public source, 2026-12-09; commit-addressed references unless noted.
+
+- DuskOnVita (MIT top-level; dependency licenses separate), b2ed4be586cf07f13e9c7c509fe8bd31cf1a69b2: [GXM backend](https://github.com/NathanKneT/DuskOnVita/blob/b2ed4be586cf07f13e9c7c509fe8bd31cf1a69b2/platform/vita/gfx_gxm/gxm_backend.cpp), [draw merger](https://github.com/NathanKneT/DuskOnVita/blob/b2ed4be586cf07f13e9c7c509fe8bd31cf1a69b2/platform/vita/gfx_vgl/draw_merge.hpp), [host tests](https://github.com/NathanKneT/DuskOnVita/blob/b2ed4be586cf07f13e9c7c509fe8bd31cf1a69b2/tests/draw_merge_test.cpp). Earlier inspection: completion notifications, frame-ring reuse, texture versioning, deferred retirement.
+- paraLLEl-GS, cc6184af7e0c03da603045ca371ffa5dae9b0655: [page tracker](https://github.com/Arntzen-Software/parallel-gs/blob/cc6184af7e0c03da603045ca371ffa5dae9b0655/gs/page_tracker.hpp), [hazards](https://github.com/Arntzen-Software/parallel-gs/blob/cc6184af7e0c03da603045ca371ffa5dae9b0655/gs/page_tracker.cpp). Inspected header LGPL-3.0+; page/block/channel tracking.
+- PCSX2, 90d95dd5a695e716177ea94d38af577c6f676f75: [texture cache](https://github.com/PCSX2/pcsx2/blob/90d95dd5a695e716177ea94d38af577c6f676f75/pcsx2/GS/Renderers/HW/GSTextureCache.cpp). GPL context; per-file terms must be checked before reuse. Dirty rectangles, readback and format/channel-aware preservation.
+- libvita2d, a8f15ab09d5233f0a4e4ad0e8f6ade0da888cbed: [texture drawing](https://github.com/xerpi/libvita2d/blob/a8f15ab09d5233f0a4e4ad0e8f6ade0da888cbed/libvita2d/source/vita2d_texture.c). Textured quad path; license audit pending any adoption.
+- vitaGL, a226645aa83088ec6824b3e2c695c9bdf5b51217 (revision used for retrieval): [batch example](https://github.com/Rinnegatamante/vitaGL/blob/a226645aa83088ec6824b3e2c695c9bdf5b51217/samples/draw_batching/main.c). Illustrative buffer preparation and multidraw; not a performance result. License audit pending.
+- JAVITA, 06de1e2c3f89f818c2a267cea1fee1d967d84c05: [skin implementation](https://github.com/NDRWhun/JAVITA/blob/06de1e2c3f89f818c2a267cea1fee1d967d84c05/src/rd-gxm/gxm_skin.cpp) blob 911c0bdd2b8bdbafb25b8ec16294a0b99ea7b752; [shader](https://github.com/NDRWhun/JAVITA/blob/06de1e2c3f89f818c2a267cea1fee1d967d84c05/src/rd-gxm/shaders/skin_v.cg) blob a4045234178e2cdaf4494692e8abef6dd4c44208; [mesh](https://github.com/NDRWhun/JAVITA/blob/06de1e2c3f89f818c2a267cea1fee1d967d84c05/src/rd-gxm/gxm_mesh.cpp) blob 806739326bea688ab66a5c3f28581003017c7a7c. Shader notice explicitly GPL version 2, not stated or-later; no copying or compatibility assumption.
+- Celosia, 6904e0fe8068cbaeee4b00e524c5c1b1a0ae2837: [model mapping](https://github.com/HenryKun55/celosia/blob/6904e0fe8068cbaeee4b00e524c5c1b1a0ae2837/docs/native_renderer_map.md) blob 71b2ca89aa06ab9d4b081ce59237b7e5253e8e2c; [native frontend](https://github.com/HenryKun55/celosia/blob/6904e0fe8068cbaeee4b00e524c5c1b1a0ae2837/PS2Recomp/ps2xRuntime/src/lib/native/native_renderer.cpp) blob 9996e3f6a7ee3500847e061a3b655367f7ac799d; [GL backend](https://github.com/HenryKun55/celosia/blob/6904e0fe8068cbaeee4b00e524c5c1b1a0ae2837/PS2Recomp/ps2xRuntime/src/lib/native/native_renderer_gl.cpp) blob 7260c113506de65834eb8d598d057480ef9e7431. GPL context; per-file and dependency review before adoption. Documentation describes game-specific data, not interchangeable with Outbreak.
+- Outbreak Modern: [architecture](https://github.com/JohnnyCollado/outbreak-modern/blob/main/docs/ARCHITECTURE.md) blob 24a7dce13f515521002d2877ed126dd5ceb0a13e; [build](https://github.com/JohnnyCollado/outbreak-modern/blob/main/docs/ops/build.md) blob c5071b7f8f746b522bc24323696f96a6963e3f22; [patch inventory](https://github.com/JohnnyCollado/outbreak-modern/blob/main/upstream/ps2recomp/README.md) blob 5feecf2ba55f24fccd8dae329bd75c36cb3a2bf6. Main-ref retrieval only; commit-addressed file retrieval failed. File #1 reference; separate desktop workstream owns full desktop feasibility.
+
+## Findings
+
+### Verified public source facts
+
+1. Dusk uses completion-scoped frame storage, resident geometry and delayed resource recycling. Its draw merger keeps ordering, checks identical state/samplers and contiguous vertex storage, caps size, and supports a verify mode that defers but does not merge draws. Its source tests are present, not run in this review. The raw frame-notification and failure paths need target-specific validation.
+2. paraLLEl-GS distinguishes page, block and bit overlap, tracks host timelines and cached references. PCSX2 tracks dirty rectangles and channels and limits readback when preservation is unnecessary. A logical GS memory dependency and a physical GXM resource-lifetime dependency are different. Neither desktop GPU backend is a drop-in Vita renderer.
+3. JAVITA uploads persistent model data, chooses 1/2/4-influence shaders, uses packed attributes and 16-bit indices, stores meshes in uncached system memory, and copies 48-byte-per-bone palettes into a frame ring. Shader bone limit 86 arises from that implementation's byte-encoded row indices; it is not an Outbreak requirement or general GXM limit. Its palette lookup keys on pointer and frame serial. Reuse for a different title requires proving immutability of contents and extent, not just pointer equality; inspect producer and retirement callers before claiming defects or copying a design. Shader normal handling is game-specific.
+4. Celosia's native renderer exposes static/skinned mesh upload, palette submission and rewrite, backend capability checks, CPU fallback when the skin shader is unavailable, and draw recording. Its model/packet layout, clipping and lighting are SOTC-specific. The GL backend has a palette-aware skinned path. No physical result inferred from code presence.
+5. Existing sprite libraries demonstrate quad submission, not PS2 TEST/DATE/blend/depth semantics. Preserve ordered per-pixel side effects, including depth-only effects of alpha-test failure. Use only qualified state subsets.
+
+### Prior physical run cross-check (archived telemetry; no new hardware run)
+
+Selected final snapshot of experimental 00.02, around 668 s, inspected in retained private log. Raw evidence remains private; exact source/build lineage and counter definitions require local requalification. Aggregate recorded timings: live textured sprites 145.49 s, resident seed 24.12 s, wait 20.07 s, resolve 23.53 s, submission 0.197 s. These durations are cumulative instrumented measurements, not necessarily disjoint wall time. Resident readbacks 570, materializations 291, clean-read counter zero, texture hits/uploads 5596/24. Geometry counters indicate existing producer, transform and immutable-resource reuse paths. Do not infer cache semantics, true hit rate or realized savings without caller audit. Multi and rigid loop counters together record about 3.28 s, versus 14.76 s static; not a complete attribution of skinning costs. Prioritize sprites and coherency before a large GPU skinning rewrite.
+
+### Tests and unknowns
+
+No upstream tests, new runtime builds, Vita tests or private source inspection in this review. Previous standalone synthetic oracle was reported in chat; its execution and artifact identity have not been independently requalified in this record. Do not treat prior chat summaries as test certification. No raw log copied. Main status is older than private experimental evidence; no main milestone is promoted.
+
+## Alternatives and trade-offs
+
+- Retain CPU-native sprite/reference paths; recover matched configuration and measured workload. Lowest risk.
+- Adapt ordered verify/on batching and bounded generation-aware resources to the existing renderer. Potentially lower seed/resolve and draw overhead; requires exact barriers and GS state semantics.
+- Persist immutable geometry first, then evaluate selected rigid transforms and skinning only after producer identity and actual cost are established. System-memory vs CDRAM allocation is workload-specific; no pool size or precision change without measurements.
+- Whole renderer replacement or external desktop GS transplant: high risk, not justified by current evidence. No new runtime dependencies. GPLv2-only shader copying would require separate compatibility clearance; use independently authored techniques rather than imported code.
+- Desktop reference is a supporting parallel workstream, not a prerequisite for local synthetic testing and not a replacement for stock Vita hardware validation.
+
+## Recommendation
+
+Retain current X-C01 reference and scheduling boundaries. First audit existing sprite configuration and GPU ownership/resolve paths, then inspect geometry identity and pose semantics. No implementation or agent launch authorized by this note. Make a source-backed decision on one smallest candidate after private inventory. Major architecture change requires ADR/owner approval.
+
+## Validation plan
+
+- Pin candidate source and artifact lineage; recover existing matched sprite run and all active flags. Fail closed if provenance is unresolved.
+- Inventory actual GS barriers, CPU reads/writes, seed/resolve callers and lifetime transitions. Instrument bounded aggregate counters only where current evidence is inadequate.
+- For batching, off/verify/on with exact ordered primitive/state/texture-generation replay, transfer/readback/flush/shutdown boundaries, capacity limits and unsupported fallback; compare color, alpha, depth, guest memory and events to independent reference, not only draw count.
+- For resident geometry, test address reuse, content changes, alias writes, generation invalidation, independent instances, multiple poses within one frame, palette extent, animation and normal/light/fog/clip semantics, allocation failure and GPU completion. Preserve reference for uncertain cases; do not assume pointer or frame ID is sufficient.
+- For GPU skinning, establish CPU/VU outputs for selected eligible producer workloads first; compare transforms and final pixels with explicit numeric tolerances and edge cases. Measure matrix/vertex traffic, CPU cost, GPU cost, memory and stock Vita gameplay. No predicted performance from upstream.
+- Host tests and native GXM tests are separate. Respect H3 issue #5; no duplication of X-C03 issue #9. Stop after unresolved required inputs or two materially unsuccessful implementation attempts per agent contract.
+
+## Continuity
+
+Proposed next local task: read-only X-C01 GPU synchronization/resource lifetime and sprite path census; reconcile existing identifiers before assignment. Follow with geometry/pose identity census only if relevant. Desktop reference work continues independently (RDR-00). This record is a publication-safe research summary, not production code, a VPK, a main roadmap change, or an agent assignment. Review before merging.
