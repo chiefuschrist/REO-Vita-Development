@@ -53,6 +53,10 @@ No upstream tests, new runtime builds, Vita tests or private source inspection i
 
 Retain current X-C01 reference and scheduling boundaries. First audit existing sprite configuration and GPU ownership/resolve paths, then inspect geometry identity and pose semantics. No implementation or agent launch authorized by this note. Make a source-backed decision on one smallest candidate after private inventory. Major architecture change requires ADR/owner approval.
 
+## Comparable-port adoption gate (owner direction, 2026-12-09)
+
+Before selecting a substantial rendering/runtime implementation, seek an existing solution actually used by comparable Vita ports or PS2 static recompilation projects. Distinguish (1) documented concept, (2) inspected implementation, (3) upstream test evidence, (4) upstream physical-device evidence for the mechanism enabled, and (5) independently qualified behavior in REO. A repository containing code, an emulator-only demonstration, or a released port without evidence that the specific mechanism is enabled is not equivalent to tested physical operation. Prefer current maintained implementations with pinned revision, call-site/default-mode evidence, tests and relevant hardware/playability records. Record target architecture, three-core compatibility, workload, enabled settings, reproducible evidence, known regressions, resource costs and licensing before adoption. Do not transplant title-specific semantics. When evidence is incomplete, keep the candidate research-only and seek the missing evidence; if no comparable proven solution fits, present the gap and bounded alternatives for owner decision before substantial custom implementation. Independently qualify the selected adaptation on REO with matched control, negative witnesses, correctness and performance gates; upstream success is not REO success. This is a workstream-specific application of ENGINEERING_POLICY.md, not an authorization to implement, merge, spend or disclose private inputs.
+
 ## Validation plan
 
 - Pin candidate source and artifact lineage; recover existing matched sprite run and all active flags. Fail closed if provenance is unresolved.
