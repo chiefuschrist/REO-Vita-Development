@@ -19,12 +19,25 @@
       "status": "not_run",
       "observed": "Illustrative record; no real task was executed.",
       "evidence_ref": null
+    },
+    {
+      "command": "Reconcile the handoff against the pinned task and research index.",
+      "environment": "not established",
+      "evidence_class": "source_inspection",
+      "status": "blocked",
+      "observed": "There is no authorized task or candidate branch to reconcile.",
+      "evidence_ref": null
     }
   ],
   "acceptance": [
     {
       "id": "A1",
       "status": "not_run",
+      "evidence_ref": null
+    },
+    {
+      "id": "SYNC",
+      "status": "blocked",
       "evidence_ref": null
     }
   ],

@@ -1,6 +1,10 @@
 # Development core
 
-Follow the [canonical AI Development Core Vita policy](https://github.com/chiefuschrist/AI-Development-Core/blob/eac93508f01ae4c51f7c8420fd16104f96a0530e/platform/vita/TOOLCHAIN.md) and the REO [engineering policy](../ENGINEERING_POLICY.md), [agent instructions](../AGENTS.md) and [handoff workflow](../AI_WORKFLOW.md). The policy link targets the companion AI Development Core review commit and becomes available when that commit is published. Include both policy and project revisions in each task.
+Follow the [canonical AI Development Core Vita policy](https://github.com/chiefuschrist/AI-Development-Core/blob/0534d8fb534ac34b751c438dec25b3a1a4132547/platform/vita/TOOLCHAIN.md) and the REO [engineering policy](../ENGINEERING_POLICY.md), [agent instructions](../AGENTS.md) and [handoff workflow](../AI_WORKFLOW.md). The Core links target the companion review commit. Include both policy and project revisions in each task.
+
+## Continuous Project Synchronization
+
+Apply the canonical [Continuous Project Synchronization policy](https://github.com/chiefuschrist/AI-Development-Core/blob/0534d8fb534ac34b751c438dec25b3a1a4132547/ENGINEERING_POLICY.md#continuous-project-synchronization). The [REO dashboard](../README.md) leads to the authoritative project records, and the [agent contract](../agents/CONTRACT.md) applies the required `SYNC` check at handoff and completion.
 
 ## REO requirements
 
